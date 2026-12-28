@@ -462,6 +462,10 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <div class="cta-row">
+      <a class="btn btn-blue" href="QTAgentBench_paper.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="en">Read Paper (48 pp. PDF) ↗</span>
+        <span class="zh">阅读完整论文 (48 页 PDF) ↗</span>
+      </a>
       <a class="btn btn-primary" href="https://github.com/xhyccc/QTAgentBench" target="_blank" rel="noopener noreferrer">
         <span class="en">GitHub Repository (v1.0.0) ↗</span>
         <span class="zh">GitHub 代码仓库 (v1.0.0) ↗</span>
@@ -625,6 +629,46 @@ footer a:hover { text-decoration: underline; }
         </figcaption>
       </figure>
     </div>
+
+    <details class="coverage-box" style="margin-top:20px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);">
+      <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink);">
+        <span class="en">Coverage &amp; Retrieval Boundaries: Remaining 13 Unretrieved KDD Papers &amp; External Cohorts (click to expand)</span>
+        <span class="zh">覆盖范围与检索边界：剩余 13 篇未获取 KDD 文献及外部对照说明（点击展开明细）</span>
+      </summary>
+      <p style="margin:10px 0 12px;font-size:13.8px;color:var(--muted);">
+        <span class="en">Five of six flagship conferences achieved <strong>100% full-text retrieval</strong> (NeurIPS 12/12, ICML 12/12, ICLR 10/10, IJCAI 21/21, AAAI 25/25). All <strong>13 remaining unretrieved papers</strong> belong to KDD (29/42 = 69.0%, ACM Digital Library HTTP 403 without public arXiv/author copies; accounted for at worst-case extremes in the 73.9–85.2% offline bound). Outside the 6-conference primary frame, 19/26 paywalled journal hits (TKDE 14, JASA 2, TKDD 2, AIJ 1), 18 ACL Anthology comparisons, and 31 adjacent-venue comparisons (E<sub>venues</sub>) are tracked separately (search cutoff: 16 December 2026).</span>
+        <span class="zh">六大顶会中已有五个达到 <strong>100% 全文覆盖</strong>（NeurIPS 12/12、ICML 12/12、ICLR 10/10、IJCAI 21/21、AAAI 25/25）。尚未获取的 <strong>13 篇文献全部集中在 KDD</strong>（29/42 = 69.0%，托管于 ACM Digital Library，无公开 arXiv/作者副本；离线占比缺失界 73.9–85.2% 已将这 13 篇按最极端情况全部纳入）。主框架之外，9 本付费期刊中的 19 篇付费墙文献（TKDE 14、JASA 2、TKDD 2、AIJ 1）、18 篇 ACL Anthology 对照与 31 篇跨领域期刊/会议对照（E<sub>venues</sub>）均单独归档不混入主池（检索截止：2026 年 12 月 16 日）。</span>
+      </p>
+      <div class="tbl-wrap" style="margin:0;">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th class="num">ID</th>
+              <th><span class="en">Venue</span><span class="zh">会议年份</span></th>
+              <th><span class="en">Title</span><span class="zh">论文标题</span></th>
+              <th>DOI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">123</td><td>KDD 2023</td><td>Efficient Continuous Space Policy Optimization for High-frequency Trading</td><td><a href="https://doi.org/10.1145/3580305.3599813" target="_blank" rel="noopener noreferrer">10.1145/3580305.3599813</a></td></tr>
+            <tr><td class="num">2</td><td class="num">149</td><td>KDD 2024</td><td>Money Never Sleeps: Maximizing Liquidity Mining Yields in Decentralized Finance</td><td><a href="https://doi.org/10.1145/3637528.3671942" target="_blank" rel="noopener noreferrer">10.1145/3637528.3671942</a></td></tr>
+            <tr><td class="num">3</td><td class="num">169</td><td>KDD 2025</td><td>Enhancer: A Distribution-Aware Framework with Temporal-Relational Meta-Learning for Stock Prediction</td><td><a href="https://doi.org/10.1145/3711896.3736934" target="_blank" rel="noopener noreferrer">10.1145/3711896.3736934</a></td></tr>
+            <tr><td class="num">4</td><td class="num">173</td><td>KDD 2025</td><td>CryptoMixer: Fine-grained market information-aware MLP Networks for Individual Cryptocurrency Trading Prediction</td><td><a href="https://doi.org/10.1145/3711896.3736900" target="_blank" rel="noopener noreferrer">10.1145/3711896.3736900</a></td></tr>
+            <tr><td class="num">5</td><td class="num">177</td><td>KDD 2025</td><td>Progressive Dependency Representation Learning for Stock Ranking in Uncertain Risk Contrasting</td><td><a href="https://doi.org/10.1145/3690624.3709189" target="_blank" rel="noopener noreferrer">10.1145/3690624.3709189</a></td></tr>
+            <tr><td class="num">6</td><td class="num">199</td><td>KDD 2026</td><td>FinBench: A Benchmarking Framework for Stock Market Prediction and Portfolio Allocation</td><td><a href="https://doi.org/10.1145/3770855.3817595" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817595</a></td></tr>
+            <tr><td class="num">7</td><td class="num">200</td><td>KDD 2026</td><td>AlphaMaster: Dual-Chain Feedback for Scalable and Diverse Alpha Factor Discovery</td><td><a href="https://doi.org/10.1145/3770855.3818120" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818120</a></td></tr>
+            <tr><td class="num">8</td><td class="num">201</td><td>KDD 2026</td><td>Causal-DFM: Diffusion-Based Causal-Invariant Dynamic Factor Model for Stock Return Prediction</td><td><a href="https://doi.org/10.1145/3770855.3818050" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818050</a></td></tr>
+            <tr><td class="num">9</td><td class="num">202</td><td>KDD 2026</td><td>Chat2Trade: Automating Financial RFQ Parsing with Fine-Tuned LLMs</td><td><a href="https://doi.org/10.1145/3770854.3783923" target="_blank" rel="noopener noreferrer">10.1145/3770854.3783923</a></td></tr>
+            <tr><td class="num">10</td><td class="num">206</td><td>KDD 2026</td><td>AlphaSearch: Agentic AI for Price Arbitrage in Energy Systems</td><td><a href="https://doi.org/10.1145/3770855.3818957" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818957</a></td></tr>
+            <tr><td class="num">11</td><td class="num">212</td><td>KDD 2026</td><td>ResDIF: A Residual Disentanglement Framework for Interpretable Financial Time Series Forecasting via Spectrally-Enhanced Temporal Encoding</td><td><a href="https://doi.org/10.1145/3770855.3818080" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818080</a></td></tr>
+            <tr><td class="num">12</td><td class="num">219</td><td>KDD 2026</td><td>Lifting the Veil of Non-Stationarity in Financial Market</td><td><a href="https://doi.org/10.1145/3770855.3817881" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817881</a></td></tr>
+            <tr><td class="num">13</td><td class="num">220</td><td>KDD 2026</td><td>Disentangled Dual-Granularity Learning for Market-Adaptive Stock Return Forecasting under Non-Stationary Environments</td><td><a href="https://doi.org/10.1145/3770855.3817765" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817765</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
   </div>
 </section>
 
@@ -904,6 +948,7 @@ python3 -B scripts/adjudication_irr.py</pre>
       <span class="zh">Haoyi Xiong, Peng Diao, Yinjie Yaowang, Yuchen Li（2026）· MITNC-1.0</span>
     </div>
     <div>
+      <a href="QTAgentBench_paper.pdf" target="_blank" rel="noopener noreferrer"><span class="en">Paper PDF</span><span class="zh">论文 PDF</span></a> ·
       <a href="https://github.com/xhyccc/QTAgentBench" target="_blank" rel="noopener noreferrer">GitHub</a> ·
       <a href="https://github.com/xhyccc/QTAgentBench/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0</a> ·
       <a href="https://github.com/xhyccc/QTAgentBench/actions" target="_blank" rel="noopener noreferrer">CI</a> ·

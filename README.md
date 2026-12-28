@@ -6,6 +6,7 @@
 **Authors:** Haoyi Xiong, Peng Diao, Yinjie Yaowang, and Yuchen Li
 
 [![Project Website](https://img.shields.io/badge/Website-xhyccc.github.io%2FQTAgentBench-0969da.svg)](https://xhyccc.github.io/QTAgentBench/)
+[![Paper PDF](https://img.shields.io/badge/Paper-48%20pp.%20PDF-b91c1c.svg)](https://xhyccc.github.io/QTAgentBench/QTAgentBench_paper.pdf)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0%20(MIT%20DeClaude)-d97706.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](pyproject.toml)
 [![Offline Tests](https://img.shields.io/badge/Offline%20Tests-125%20passing-1a7f37.svg)](#offline-reproduction)
