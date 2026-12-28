@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "status": "Targeted external diagnostic fixed before extracting sample outcomes, after simulator development. Not registered, not model input, not a calibration or a causal intervention.",
+  "source": "LOBSTER public samples based on the NASDAQ Historical TotalView-ITCH sample, level 1",
+  "catalog": "https://php.lobsterdata.com/info/DataSamples.php",
+  "schema": "https://php.lobsterdata.com/info/DataStructure.php",
+  "archive": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_{symbol}_2012-06-21_1.zip",
+  "session": "2012-06-21",
+  "symbols": ["AMZN", "AAPL", "GOOG", "INTC", "MSFT"],
+  "hours": [10, 11, 12, 13, 14, 15],
+  "rows": 150,
+  "horizons": [0, 1, 5, 20],
+  "primary": "Five recorded updates after a visible execution at the previous same-side best; hypothetical immediate opposite order of the previous displayed size with that price limit. Compare absolute error in the displayed fraction accessible from the then-best level alone, frozen minus subtract-execution (positive favors subtraction). Equal weight per eligible execution. Also report per-stock means and leave-one-stock-out range; one date, no population inference.",
+  "anchors": "Read the first 150 synchronized message and level-1 book rows at or after each exchange-clock hour in the sample; no overlapping blocks. Within each block compare rows 2..130 (one prior and a full 20-update horizon). Require type 4, its price equal to the prior best for the executed resting side and size in 1..best size. Log other cases. Use post-event book rows as documented. Do not infer separate aggressors or a broker's position.",
+  "comparisons": "Zero horizon checks reconstruction only. Include h=1 and h=20, a fixed 100-share probe, and a benchmark subtracting 100 rather than the observed size, floored at zero. Report all anchors, anchors without timestamps tied to either neighbor and a greedy disjoint sensitivity (retain the first eligible anchor and require its entire previous-through-20 interval to end before the next interval). No deletion based on outcomes.",
+  "distribution": "No message or book files redistributed. Publish archive and member digests and non-invertible aggregated losses/counts per block. A separate, opt-in network command can re-extract them. Standard evaluation runs on the archived sufficient statistics."
+}

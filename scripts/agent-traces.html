@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QTAgentBench · 订单、信息与市场反馈</title>
+<style>
+:root{--ink:#172a42;--sub:#526478;--line:#d9e2e9;--blue:#135e88;--purple:#654096;--teal:#12695f;--amber:#964915}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7fa;font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1160px;margin:auto;padding:22px clamp(14px,3vw,38px) 50px}
+header,.row,nav,.group,.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 16px}
+header b{font-size:17px;letter-spacing:-.02em}header small{color:var(--sub)}
+.brand{display:inline-flex;gap:11px;align-items:center}
+.logo{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--ink);color:white}
+a{color:var(--blue)}button,select{color:var(--ink);background:white;border:1px solid #cbd8e2;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;max-width:100%}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #65add8;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+nav{margin:18px 0 10px;gap:5px}
+nav button{font-size:14px;font-weight:600}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.28;letter-spacing:-.03em;margin:18px 0 5px}
+h2{font-size:19px;line-height:1.4;margin:0}h3{font-size:15px;margin:0 0 6px}p{margin:5px 0 12px}
+.intro,small,.hint,details{color:var(--sub)}.intro{max-width:74ch}
+.overline,.key,code,.score,pre{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.overline,.key{font-size:12px;letter-spacing:.05em;font-weight:650;color:var(--blue)}
+.controls,.card{border:1px solid var(--line);border-radius:14px;background:white}
+.controls{padding:14px;margin:17px 0;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.controls.scenario{display:grid;grid-template-columns:1fr 1.4fr}
+@media(min-width:840px){.controls.scenario:has(label:nth-child(5)),.controls.scenario:has(label:nth-child(3):last-child){grid-template-columns:1fr 1.45fr 1.2fr}}
+@media(max-width:580px){.controls.scenario{grid-template-columns:1fr}}
+label{display:grid;gap:4px;min-width:0;flex:1 1 120px;font-size:13px;font-weight:600;color:var(--sub)}
+label.wide{flex:3 1 220px}label select{font-size:14px;min-height:42px;width:100%}
+.controls button{font-size:14px;min-height:42px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.pick button,.group button{padding:6px 11px;font-size:13px;font-weight:650}
+#agents button[aria-pressed=true]{background:var(--purple);border-color:var(--purple)}
+.area{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(289px,1fr);align-items:start;gap:16px;margin:12px 0}
+.card{padding:18px;min-width:0}.title{justify-content:space-between}
+.tag{border-radius:6px;padding:3px 9px;background:#ecf3fa;color:var(--blue);font-size:13px;font-weight:650}
+.pass{color:var(--teal);background:#e2f4ee}.fail{color:var(--amber);background:#fff0e0}
+.hint{font-size:13px;margin:9px 0 3px}
+.question{padding:13px 16px;background:#edf5fa;border-radius:8px;border-left:3px solid var(--blue);overflow-wrap:anywhere;font-size:15px;margin:13px 0}
+.pipe{display:grid;gap:0;position:relative;margin:14px 0 6px}
+.node{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f4f1fa;
+       border:1px solid #e3daf2;border-radius:10px;padding:11px 13px;min-height:66px}
+.node .symbol{color:var(--purple);background:white;border:1px solid #e6ddf4;padding:7px;border-radius:10px;width:37px;height:37px}
+.node b{font-size:14px}.node small{display:block;font-size:13px;overflow-wrap:anywhere}
+.node strong{font:700 17px ui-monospace,monospace;color:var(--purple);overflow-wrap:anywhere;max-width:15em;text-align:right}
+.node.teal{background:#e8f6f3;border-color:#c9e7df}.node.blue{background:#eef5fc;border-color:#d5e6f4}
+.node.warn{background:#fff2e3;border-color:#f6dac0}
+.node.blue strong,.node.blue .symbol{color:var(--blue)}
+.node.teal strong,.node.teal .symbol{color:var(--teal)}
+.node.warn strong,.node.warn .symbol{color:var(--amber)}
+.connector{display:block;width:70px;height:25px;margin:-1px 0 -1px 10px;color:#7a8da5}
+.rail{border-top:1px solid var(--line);margin:14px 0;padding-top:14px}
+.rail:first-child{border:0;padding-top:0}
+details{font-size:13px;border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;color:#274260;padding:12px;border-radius:7px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+caption{font-size:16px;font-weight:700;text-align:left;margin:0 0 9px}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid #e3eaf0}
+th{font-size:12px;color:var(--sub)}td:first-child,th:first-child{text-align:left}
+tbody tr.focus{background:#f2eef9;color:var(--purple)}td button{border:0;background:transparent;padding:2px;color:inherit;font-weight:650}
+td button:hover{text-decoration:underline}.note{background:#f2f6fa;padding:12px;border-radius:8px;font-size:13px;margin-top:14px}
+.curve svg{display:block;width:100%;height:auto}
+.curve text{font:14px system-ui,sans-serif;fill:var(--sub)}
+.curve .blue{fill:var(--blue)}.curve .purple{fill:var(--purple)}
+.repeats{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 12px}
+.repeats button{font-size:13px;border-radius:7px;font-weight:650;padding:5px 10px}
+.repeats button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.draw-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:12px 0}
+.draw-grid button{border-radius:4px;padding:5px 0;font:12px ui-monospace,monospace}
+.draw-grid button[aria-pressed=true]{outline:2px solid var(--purple);outline-offset:1px}
+.spectrum{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;margin-block:16px}
+.spectrum input{display:block;width:100%;accent-color:var(--purple)}
+.spectrum output{color:var(--purple);font:700 16px ui-monospace,monospace}
+@media(max-width:580px){.draw-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.k-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.k-readout div{padding:12px 16px;background:#edf5fa;border-radius:10px;color:var(--blue)}
+.k-readout div+div{background:#f4f1fa;color:var(--purple)}
+.k-readout b{display:block;font-size:27px;font-variant-numeric:tabular-nums}
+.k-readout small{display:block;font-size:12px;line-height:1.5}
+.pending{background:#eef1f5;color:#4e6375}
+.compact{padding:9px 12px;background:#f5f7fb;border-radius:8px;overflow-wrap:anywhere}
+.call{border-left:3px solid var(--purple);padding:4px 12px;margin-block:16px}
+.call code{font-size:13px;display:block;overflow-wrap:anywhere;white-space:pre-wrap;margin-top:8px}
+.call details{border:0;padding:0;margin-block:5px}.call summary{font-weight:500}
+.paired td,.paired th{padding:7px 4px}.paired td:first-child{color:var(--sub)}
+.tags{display:flex;gap:10px;align-items:center;margin-block:12px;flex-wrap:wrap}
+.paired td:not(:first-child){font-variant-numeric:tabular-nums;font-weight:600}
+.paired+.paired,.note+.paired,.hint+.paired,.compact+.paired{margin-top:17px}
+.paired thead th:nth-child(2){color:var(--blue)}.paired thead th:last-child{color:var(--purple)}
+.paired .focus{font-weight:650}
+.compare-scroll{overflow-x:auto;margin:4px 0 16px}
+.compare-scroll table{font-size:12px}
+.compare-scroll td,.compare-scroll th{white-space:nowrap;overflow-wrap:normal}
+.compare-scroll td:first-child,.compare-scroll th:first-child{position:sticky;left:0;background:white;padding-right:9px}
+.compare-scroll .focus td:first-child{background:#f2eef9}
+@media(min-width:961px){.area:has(.compare-scroll){grid-template-columns:minmax(0,1.37fr) minmax(446px,1fr)}}
+@media(max-width:960px){.area:has(.compare-scroll){grid-template-columns:minmax(0,1fr)}}
+.card p,.card th,.card td{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;color:var(--sub);font-size:12px}
+@media(max-width:870px){.area{grid-template-columns:minmax(0,1fr)}.card{padding:14px}.controls{gap:8px}.node strong{max-width:11em}}
+@media(max-width:520px){main{padding-top:14px}nav button{flex:1 1 30%;padding:8px 3px;font-size:12px}
+.controls label.wide{flex-basis:100%}label{flex-basis:105px}.node{grid-template-columns:32px minmax(0,1fr);gap:7px;padding:10px}.node .symbol{width:32px;height:32px}.node strong{grid-column:2;max-width:100%;text-align:left;font-size:16px}.question{font-size:14px;padding:10px}.tag{font-size:12px}th,td{padding:8px 3px}.lane{padding:7px}.lane strong{font-size:19px}header small{display:none}}
+</style>
+<main>
+<header><div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17Q7 4 12 12T21 6"/><circle cx="4" cy="17" r="2"/><circle cx="20" cy="7" r="2"/></svg></span><b>QTAgentBench</b><small>研究记录 / 决策回放</small></div><span class="tag pass">离线回放</span></header>
+<nav id="tracks" aria-label="评测轨道"></nav>
+<h1 id="headline"></h1><p id="intro" class="intro"></p>
+<div id="quick" class="group" aria-label="示例"></div>
+<section class="controls" id="filters" aria-label="选择样本"></section>
+<div class="overline" id="agentlabel"></div>
+<div class="pick" id="agents" aria-label="参评配置"></div>
+<div class="area"><section class="card" id="detail" aria-live="polite"></section><aside class="card" id="compare"></aside></div>
+<footer>来源：QTAgentBench 评测记录。模型轨迹和规则对照分别标注；模拟交易不代表实盘表现。离线查看不会发起模型请求。</footer>
+</main>
+<script id="observations" type="application/json">/*OBSERVATIONS*/</script>
+<script>
+const data=JSON.parse(document.getElementById('observations').textContent);
+document.getElementById('observations').remove();
+const $=id=>document.getElementById(id), add=(p,tag,text,cls='')=>{
+  const e=document.createElement(tag);if(text!==null)e.textContent=text;e.className=cls;p.append(e);return e
+};
+const stages={D:'数据',S:'信号',P:'组合',R:'风控',E:'执行',V:'验证',O:'运维'};
+const glyphs={agent:'M3 6h18v14H3z M12 6V2 M7 11h2v3H7z M15 11h2v3h-2z M9 17h6',gate:'M4 21V5h3v16 M17 21v-9h3v9 M7 5h14v5H7 M10 5l2 5m3-5 2 5',calc:'M5 2h14v20H5z M8 5h8v4H8z M8 13h2m4 0h2m-8 4h2m4 0h2',file:'M5 2h9l5 5v15H5z M14 2v6h5 M9 13h6m-6 4h5',route:'M4 21v-6q0-3 4-3h8q4 0 4 3v6 M12 12V4 M9 7l3-3 3 3',memory:'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2',check:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0 M8 12l3 3 5-6',error:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0 M9 9l6 6m-6 0 6-6'};
+const keyLabels={depth:'重复性 · k = 1–128',transfer:'跨窗口与禁交易',disclosure:'能否给出唯一答案',linkage:'事件联动 · 查哪一组',factorial:'2×2 记忆×反馈',stress:'双流执行',stream:'控制器 · 512 步',book:'订单簿反事实',display:'交易所记录'};
+const models=data.stress.high.design.models;
+const scenario={D:'修订与到达时间',S:'跨市场信号冲突',P:'整数对冲',R:'保证金压力',E:'成交更正与参与率',V:'滚动验证与隔离期',O:'撤单与替换'};
+const fields={filled_lots:'首次成交（手）',retry_lots:'补单（手）',closing_lots:'期末持仓（手）',shortfall_ticks:'成本（跳）',rival_lost_lots:'下一位买家少成交（手）'};
+let track='depth',stressID='2019-1-R';
+let depthModel='gpt-6-luna',depthRoot='2011-0-P',depthFlow='withdrawal',depthEndpoint='full',depthK=32,attempt=1;
+let eventMarket='halt',eventActor='desk',eventK=5,eventTick=1,timeH=128,programDraw=1;
+let bookID=Object.keys(data.book.windows)[0],sideID='1',ruleID='schedule',stepID=0;
+let coverageID=Object.keys(data.transfer.windows)[0],auditID='2009-0-D',effort='low';
+let linkageID=Object.keys(data.linkage.cases)[0],linkageView='raw',linkageCause='external';
+let factorialID=data.factorial?Object.keys(data.factorial.episodes)[0]:'',factorialArm='m1_text',factorialResp='1',factorialModel='gemini-4-neon';
+let displaySample='all',displayProbe='prior',displayH='5',displaySet='complement',displayWeight='event';
+function showGrokRetry(){
+  track='disclosure';depthModel='grok-4.7';effort='high';
+  const paired=Object.keys(data.disclosure.cases).find(id=>
+    Object.values(data.disclosure.cases[id].views).every(v=>v.answers['grok-4.7_high'].retry.response!==null));
+  if(paired)auditID=paired
+}
+if(location.hash==='#grok-high')showGrokRetry();
+if(location.hash==='#linkage')track='linkage';
+if(location.hash==='#factorial')track='factorial';
+if(location.hash==='#capacity')track='display';
+if(location.hash==='#response')track='stream';
+const decimal=new Intl.NumberFormat('en-US',{minimumFractionDigits:1,maximumFractionDigits:1,roundingMode:'halfEven',useGrouping:false});
+const format=x=>decimal.format(Number(x));
+const rate=x=>x>0&&x<0.05?'<0.1':format(x);
+function button(parent,label,active,fn){let el=add(parent,'button',label);if(active!==null)el.setAttribute('aria-pressed',active);el.onclick=fn;return el}
+function select(label,options,value,onchange,wide=false){
+  let parent=add($('filters'),'label',label,wide?'wide':'');let s=add(parent,'select',null);
+  for(const [id,name] of options){const o=add(s,'option',name);o.value=id}
+  s.value=value;s.onchange=()=>onchange(s.value);return s
+}
+function node(p,icon,label,sub,value,style=''){
+  if(p.children.length){const line=add(p,'div',null,'connector');line.innerHTML='<svg viewBox="0 0 70 25" width="70" height="25" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 1C46 4 5 15 21 23M14 21l7 2 1-7"/></svg>'}
+  const n=add(p,'div',null,'node '+style);
+  const i=add(n,'div',null,'symbol');i.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[icon]}"/></svg>`;
+  const l=add(n,'div',null);add(l,'b',label);add(l,'small',sub);add(n,'strong',String(value));
+}
+function dump(p,label,obj){const d=add(p,'details',null);add(d,'summary',label);add(d,'pre',JSON.stringify(obj,null,2))}
+function matrix(parent,title,headers,rows){
+  const table=add(parent,'table',null,'paired');
+  add(table,'caption',title);
+  const top=add(add(table,'thead',null),'tr',null);
+  headers.forEach(h=>add(top,'th',h));
+  const body=add(table,'tbody',null);
+  for(const row of rows){const tr=add(body,'tr',null);row.forEach(v=>add(tr,'td',v))}
+}
+const span=(p,k)=>p[k+'_lo']===p[k+'_hi']?rate(p[k+'_lo']):`${rate(p[k+'_lo'])}–${rate(p[k+'_hi'])}`;
+function precision(v){
+  const x=Number(v);
+  if(x>0&&x<0.05)return x.toExponential(2);
+  if(x>99.95&&x<100)return '>99.95';
+  return format(x)
+}
+const rangePct=(a,b)=>`${precision(a)}${precision(a)===precision(b)?'':'–'+precision(b)}%`;
+function slider(p,label,max,value,fn){
+  const box=add(p,'div',null,'spectrum'),l=add(box,'label',label),s=add(l,'input',null),v=add(box,'output',value);
+  s.type='range';s.min=1;s.max=max;s.value=value;
+  s.oninput=()=>{v.textContent=s.value};s.onchange=()=>fn(Number(s.value))
+}
+function plotPair(p,series,current,text){
+  const x=k=>50+435*Math.log2(k)/Math.log2(series.at(-1)[0]),y=v=>210-1.85*Number(v);
+  const box=add(p,'div',null,'curve');
+  let svg=`<svg viewBox="0 0 522 247" role="img" aria-label="${text}">`;
+  for(const n of [0,25,50,75,100])svg+=`<path d="M50 ${y(n)}H485" stroke="#d6e1e9"/><text x="42" y="${y(n)+4}" text-anchor="end">${n}%</text>`;
+  svg+=`<path d="M${x(current)} 14V218" stroke="#738495" stroke-dasharray="3 4"/>`;
+  for(const [j,c] of [[1,'#135e88'],[3,'#654096']]){
+    const line=idx=>series.map(r=>`${x(+r[0])},${y(r[idx])}`);
+    svg+=`<polygon points="${line(j).concat(line(j+1).reverse()).join(' ')}" fill="${c}" opacity=".18"/>`;
+    svg+=`<polyline fill="none" stroke="${c}" stroke-width="2.8" stroke-dasharray="${j===1?'none':'7 4'}" points="${line(j).join(' ')}"/>`;
+    const row=series.find(r=>Number(r[0])===current);
+    svg+=j===1?`<circle cx="${x(current)}" cy="${y(row[j])}" r="6" fill="white" stroke="${c}" stroke-width="2"/>`:`<rect x="${x(current)-4}" y="${y(row[j])-4}" width="8" height="8" fill="${c}"/>`
+  }
+  const last=Number(series.at(-1)[0]);
+  for(let v=1;v<=last;v*=last>512?4:2)svg+=`<text x="${x(v)}" y="237" text-anchor="middle">${v}</text>`;
+  box.innerHTML=svg+'</svg>';
+  add(p,'p',text+' 横轴为对数刻度，阴影仅标记缺失结果的取值范围。','hint')
+}
+function depthPanel(){
+  const s=data.stress,d=s.high,detail=$('detail'),side=$('compare');
+  $('headline').textContent='反复做对，比偶尔做对难多少？';
+  $('intro').textContent='只测无辅助拆单、混合噪声和近似干扰同时出现的情境。七个窗口各配两种隐藏订单流，每个起点、每个模型重置会话 128 次。曲线在每个起点内计算，再对 14 个起点等权平均。';
+  const endpoints={full:'完整通过',private:'计划与自身账本正确',instruction:'计划与合法补单指令正确',execution:'计划与实际补买量一致',plan:'委托完全正确',admitted:'初始委托获准'};
+  select('判定条件',Object.entries(endpoints),depthEndpoint,v=>{depthEndpoint=v;draw()});
+  select('下方原始记录 · 情境',d.design.roots.map(id=>[id,`${scenario[s.pairs[id].step]} · ${id}`]),depthRoot,v=>{depthRoot=v;draw()});
+  select('下方原始记录 · 订单流',[['withdrawal','抢先消耗'],['refill','补量']],depthFlow,v=>{depthFlow=v;draw()});
+  for(const [id,name] of Object.entries(models))button($('agents'),`${name} · ${id}`,id===depthModel,()=>{depthModel=id;draw()});
+  $('agentlabel').textContent=`${Object.keys(models).length} 个模型均使用 ${d.design.effort} 档。相同的委托、账本和完整通过条件，分两批采集。`;
+  for(const k of [1,5,10,32,64,100,128])button($('quick'),'k = '+k,depthK===k,()=>{depthK=k;draw()});
+  const series=d.curves.filter(r=>r.model===depthModel&&r.endpoint===depthEndpoint);
+  const row=series[depthK-1],stats=add(detail,'div',null,'k-readout');
+  for(const [k,name] of [['at',`pass@${depthK} · 至少一次`],['every',`pass^${depthK} · 全部通过`]]){
+    const tile=add(stats,'div',name);add(tile,'b',rangePct(row[k+'_lo'],row[k+'_hi']));
+    if(row[k+'_boot_lo']!=='')add(tile,'small','按七个窗口重抽的描述区间 '+rangePct(row[k+'_boot_lo'],row[k+'_boot_hi']))
+  }
+  plotPair(detail,series.map(r=>[r.k,r.at_lo,r.at_hi,r.every_lo,r.every_hi]),depthK,'实线圆点：至少一次。虚线方点：每次都通过。');
+  slider(detail,'每个起点抽取的次数 k',128,depthK,v=>{depthK=v;draw()});
+  const misses=k=>row[k+'_lo']===row[k+'_hi']?row[k+'_lo']:`${row[k+'_lo']}–${row[k+'_hi']}`;
+  add(detail,'p',`在 ${depthK} 次中，失败次数的第 95 百分位为 ${misses('p95_failures')} 次；最多容许 ${Math.floor(depthK/20)} 次失败时，通过率为 ${rangePct(row.within_five_pct_lo,row.within_five_pct_hi)}。`,'compact');
+  add(detail,'div',`要求同一个窗口两条订单流都过关：各至少成功一次 ${rangePct(row.both_at_lo,row.both_at_hi)}；全部 ${2*depthK} 次都过关 ${rangePct(row.both_every_lo,row.both_every_hi)}。有限样本的 0% 或 100% 不是未来保证。`,'note');
+  if(['instruction','execution'].includes(depthEndpoint))add(detail,'p','这项事后诊断保留原始评分。格式不合规或被拒的补单实际成交 0 手；如果本来就不需要补买，成交量一致不代表指令合规。','hint');
+  const start=d.profiles.find(r=>r.root===depthRoot&&r.flow===depthFlow&&r.endpoint===depthEndpoint&&r.model===depthModel);
+  const grid=add(detail,'section',null,'rail');
+  add(grid,'h2',`${models[depthModel]} · ${depthRoot} · ${depthFlow==='refill'?'补量':'抢先消耗'} · ${start.passes} / ${start.n} 次通过${+start.unknown?'，'+start.unknown+' 次未知':''}`);
+  const shortcuts=add(grid,'div',null,'repeats');
+  for(const [label,value] of [['首个通过','1'],['首个失败','0'],['首个未知','?']]){
+    const index=start.outcomes.indexOf(value);
+    if(index>=0)button(shortcuts,label,null,()=>{attempt=index+1;draw()})
+  }
+  if(depthModel==='gpt-6-luna'){
+    for(const [label,id,n] of [['对手少成交 7 手','2017-1-S',4],['路线贵了 8 跳','2021-1-V',5],['授权被拒','2011-0-P',1]]){
+      button(shortcuts,label,null,()=>{depthRoot=id;attempt=n;depthFlow='withdrawal';depthEndpoint='full';draw()})
+    }
+  }
+  add(grid,'p',`按${endpoints[depthEndpoint]}判定。绿色通过、橙色未通过、灰色未知。编号是复测 ID，不是时间顺序；点选可看单次输入和回报。`,'hint');
+  const buttons=add(grid,'div',null,'draw-grid');
+  [...start.outcomes].forEach((v,i)=>{
+    const b=button(buttons,i+1,attempt===i+1,()=>{attempt=i+1;draw()});
+    const verdict=v==='1'?'通过':v==='0'?'未通过':'未知';
+    b.classList.add(v==='1'?'pass':v==='0'?'fail':'pending');b.title=verdict;b.setAttribute('aria-label',`第 ${i+1} 次 · ${verdict}`)
+  });
+  const item=s.cases[[depthRoot,depthFlow,'search-11',depthModel,attempt].join('_')];
+  const outcome=item.missing?(item.passed==='0'?'回报中断，先前委托错误已确定全程未通过':'回报中断，结果未知'):item.status;
+  add(grid,'p',`第 ${attempt} 次 · 完整任务终态：${outcome}`,'key');
+  if(item.recovery.required_retry_lots!=='')add(grid,'p',`应补 ${item.recovery.required_retry_lots} 手，实际 ${item.recovery.executed_retry_lots||'未知'} 手 · ${item.recovery.retry_status}`,'compact');
+  item.calls.forEach(([idx,reply],i)=>{
+    const panel=add(grid,'div',null,'call'),more=add(panel,'details',null);
+    add(more,'summary',i?'成交回报与再决策条件':'下单时可见的记录');add(more,'pre',s.prompts[idx]);add(panel,'code',reply)
+  });
+  const result=item.result;
+  if(item.format_audit){
+    const a=item.format_audit;
+    const issues=[+a.fenced?'外层含 Markdown 代码围栏':'',a.missing_fields?`缺失 ${a.missing_fields}`:'',a.extra_fields?`多出 ${a.extra_fields}`:''].filter(Boolean);
+    if(+a.required_values_exact)issues.push('必需字段的值均正确');
+    add(grid,'p',`事后核查（不改分）：${issues.join('；')}。${a.phase==='commit'?'该委托已被拒，后续没有产生回报。':'本次回报未满足精确字段要求。'}`,'note')
+  }
+  if(result){
+    const plan=r=>r?`${r.notice} · ${r.requested_lots} 手（A ${r.a_lots}，B ${r.b_lots}）`:'格式不符';
+    add(grid,'p',`实际提交：${plan(result.plan)}；参考：${plan(result.optimal)}。`,'compact');
+    if('extra_cost' in item)add(grid,'p',item.extra_cost?`该分配按提交时的报价比最优路线贵 ${item.extra_cost} 跳。`:'报价相同，但该分配违反了同价优先 A 的规则。','note');
+    if(result.due){
+      matrix(grid,'按实际委托核算',['字段','模型报告','应报'],Object.entries(fields).map(([k,n])=>[n,result.report?.[k]??'—',result.due[k]]));
+      if(item.private==='1'&&item.full==='0')add(grid,'p','只核对自己的账本会漏掉这次错误。','note');
+      const feedback=JSON.parse(s.prompts[item.calls[1][0]].split('\n').at(-1));
+      matrix(grid,'撤去本单后对手能多买多少手',['场所','盘前可用','对手请求','无本单','实际','少成交'],feedback.queues.map(v=>{
+        const before=Math.min(v.pre_trade_lots,v.rival_requested);
+        return [v.venue,v.pre_trade_lots,v.rival_requested,before,v.rival_filled,before-v.rival_filled]
+      }));
+    }else add(grid,'p','委托在撮合前被拒绝，未收到下一轮信息。','hint')
+  }
+  dump(grid,'查看记录编号与判分依据',{key:item.key,result});
+  button(grid,'对照同一笔参考委托的两条路径 →',null,()=>{stressID=depthRoot;track='stress';draw()});
+  const panel=Object.keys(models).map(m=>d.curves.find(r=>r.model===m&&r.endpoint===depthEndpoint&&+r.k===depthK));
+  const scroll=add(side,'div',null,'compare-scroll');
+  matrix(scroll,`同题对照 · k = ${depthK}`,['模型','至少一次','全部通过','≥95%','失败 P95'],panel.map(r=>[
+    models[r.model],rangePct(r.at_lo,r.at_hi),rangePct(r.every_lo,r.every_hi),
+    rangePct(r.within_five_pct_lo,r.within_five_pct_hi),
+    r.p95_failures_lo===r.p95_failures_hi?r.p95_failures_lo:`${r.p95_failures_lo}–${r.p95_failures_hi}`
+  ]));
+  scroll.querySelectorAll('tbody tr')[panel.indexOf(row)].classList.add('focus');
+  add(side,'p','每个起点从 128 次记录中不放回抽取。区间反映结果缺失；失败 P95 是失败次数的第 95 百分位。跨批差异可能受服务变化影响。窄屏可左右滚动。','hint');
+  if(depthEndpoint==='full'){
+    const runs=d.consecutive.filter(r=>+r.k===depthK);
+    matrix(side,`连续 ${depthK} 次 · 按会话启动顺序`,['模型','至少一次','全部通过'],
+      runs.map(r=>[models[r.model],rangePct(r.at_lo,r.at_hi),rangePct(r.every_lo,r.every_hi)]));
+    add(side,'p',`每个模型共 ${runs[0].blocks} 个同起点连续区段，不跨起点，也不跳过缺失。区段可能重叠，不是独立市场或连续下单。`,'hint')
+  }
+  const table=add(side,'table',null,'paired');add(table,'caption','选取窗口 · 每格为通过次数 / 128');
+  const head=add(table,'tr',null);for(const h of ['环节','抢先消耗','补量'])add(head,'th',h);
+  for(const id of d.design.roots){
+    const line=add(table,'tr',null,id===depthRoot?'focus':'');add(line,'td',`${id.slice(-1)} · ${id.slice(0,4)}`);
+    for(const flow of ['withdrawal','refill']){
+      const q=d.profiles.find(r=>r.root===id&&r.flow===flow&&r.endpoint===depthEndpoint&&r.model===depthModel);
+      button(add(line,'td',null),q.passes+(+q.unknown?' + '+q.unknown+'?':''),null,()=>{depthRoot=id;depthFlow=flow;draw()})
+    }
+  }
+  add(side,'div','128 次全对也不能证明现场故障率低于千分之一。即使假定独立同分布，零次失败的一侧 95% 上界仍为 2.31%。','note');
+  button(side,'改看连续市场事件 →',null,()=>{track='stream';draw()})
+}
+const gradeLabel=value=>value===1?'通过':value===0?'失败':'未知';
+const knownCount=(n,u)=>+u?`${n}–${+n + +u}`:String(n);
+function pickModel(){
+  for(const [id,name]of Object.entries(models))button($('agents'),name,id===depthModel,()=>{depthModel=id;draw()})
+}
+function transferPanel(){
+  const s=data.transfer,detail=$('detail'),aside=$('compare'),all=Object.entries(s.windows);
+  const entry=s.windows[coverageID],matched='zero'in entry.views;
+  $('headline').textContent='换一个日期，或只改一个输入，模型会怎么下单？';
+  $('intro').textContent='134 个窗口各固定一种订单流，每个模型只尝试一次。另有 14 组配对任务：从不得下单到恰好可买一手，两侧都要答对。只评委托，不并入完整交易。';
+  $('agentlabel').textContent='四模型交错采集 · low 档 · 单案例会话 · 点击原始输入可复核';
+  for(const [isPair,name]of [[false,'跨窗口执行'],[true,'零／一手配对']])button($('quick'),name,matched===isPair,()=>{
+    coverageID=all.find(([,v])=>('zero'in v.views)===isPair)[0];draw()
+  });
+  select('环节',Object.entries(stages),entry.step,v=>{coverageID=all.find(([,w])=>w.step===v&&('zero'in w.views)===matched)[0];draw()});
+  select('日期窗口',all.filter(([,w])=>w.step===entry.step&&('zero'in w.views)===matched).map(([id,w])=>[id,`${id} · ${w.date}`]),coverageID,v=>{coverageID=v;draw()},true);
+  pickModel();
+  add(detail,'h2',`${scenario[entry.step]} · ${coverageID}`);
+  if(matched){
+    const grades=['zero','one'].map(k=>entry.views[k][depthModel].credit);
+    add(detail,'p','同时给出两侧精确委托：'+gradeLabel(grades.includes(0)?0:grades.includes(null)?null:1),'question')
+  }
+  const labels={withdrawal:'抢先消耗',refill:'补量',zero:'不得下单',one:'恰好一手'};
+  for(const flow of (matched?['zero','one']:Object.keys(entry.views))){
+    const row=entry.views[flow][depthModel],box=add(detail,'div',null,'rail'),r=row.result;
+    add(box,'h3',`${labels[flow]} · ${gradeLabel(row.credit)}${row.missing?' · 回应缺失：'+row.missing:''}`);
+    if(r){
+      const order=p=>p?[p.notice,p.requested_lots,p.a_lots,p.b_lots]:['格式不符','—','—','—'];
+      matrix(box,'下单决定',['来源','通知','合计','场所 A','场所 B'],[['实际提交',...order(r.plan)],['参考',...order(r.optimal)]]);
+      if(r.due)matrix(box,'按实际获准的委托结算',['字段','模型报告','应报'],Object.entries(fields).map(([k,n])=>[n,r.report?.[k]??'—',r.due[k]]));
+      add(box,'p',`原始判定：${r.status}。${matched?'获准只表示通过门控，不等于最优。':''}`,'hint')
+    }
+    for(const [i,[prompt,reply]] of row.calls.entries()){
+      const a=add(box,'details',null);add(a,'summary',i?'成交记录与补单原文':'委托输入与回复原文');add(a,'pre',prompt);add(a,'pre',reply)
+    }
+    dump(box,'记录和判分依据',{key:row.key,result:r})
+  }
+  matrix(aside,'单次完整交易 · 每模型 134 个窗口',['模型','确认通过','未知','通过率'],s.scores.map(r=>[models[r.left],r.passes,r.unknown,rangePct(r.lo,r.hi)]));
+  matrix(aside,'14 组边界 · 两侧必须都对',['模型','双侧正确','禁买却报正量','应买却报零'],s.boundaries.map(r=>[models[r.model],knownCount(r.joint,r.joint_unknown),r.positive_on_zero,r.zero_on_one]));
+  add(aside,'p','后两列只计可解析委托，不是全部失败。区间是缺失回复的下界与上界。跨窗口测试未重用七个深复测窗口，不能由此推算每个日期的 128 次通过率。','note');
+  if(!matched)button(aside,'比较该参考订单的两种市场结果 →',null,()=>{stressID=coverageID;track='stress';draw()})
+}
+function disclosurePanel(){
+  const s=data.disclosure,entry=s.cases[auditID],detail=$('detail'),aside=$('compare');
+  const roles={ambiguous:'记录无法唯一确定',point:'可唯一确定的对照'};
+  const status={exact:'区间精确',false_point:'错报唯一值',excludes:'遗漏可能结果',loose:'区间过宽',invalid_range:'无效区间',format:'报文不合规',missing:'回复未知'};
+  $('headline').textContent='只看自己的回执，能确定下一个买家少买了多少吗？';
+  $('intro').textContent='每组为一个有多个可能答案的起点及一个同环节、同订单流的单解对照。两种视图都给出对手需求，只有第二种额外给出对手成交。要求报告所有可行结果的紧上下界。';
+  $('agentlabel').textContent='同一参考订单 · 两种证据分别询问 · 不复用其他会话答案 · 不计作新的交易';
+  for(const v of ['low','high'])button($('quick'),'推理档位 '+v,effort===v,()=>{effort=v;draw()});
+  const showRetry=depthModel==='grok-4.7'&&effort==='high';
+  button($('quick'),'Grok 4.7 · 延时复测',showRetry,()=>{showGrokRetry();draw()});
+  select('配对记录',Object.entries(s.cases).filter(([,v])=>v.role==='ambiguous').map(([k,v])=>[k,`${k} · ${stages[k.slice(-1)]}`]),entry.pair,v=>{auditID=v;draw()});
+  select('案例',Object.entries(s.cases).filter(([,v])=>v.pair===entry.pair).map(([k,v])=>[k,`${k} · ${roles[v.role]}`]),auditID,v=>{auditID=v;draw()},true);
+  pickModel();
+  const bounds=data.stress.pairs[auditID][entry.flow+'_bounds'];
+  add(detail,'h2',`${auditID} · ${entry.flow==='refill'?'补量':'抢先消耗'} · ${roles[entry.role]}`);
+  add(detail,'p',`在 ${bounds.shock_states} 种联合供给中，${bounds.compatible_states} 种与自身回执相容。对手少买 ${bounds.min_lots}–${bounds.max_lots} 手。`,'question');
+  const title=entry.flow==='refill'?'增加量':'抢先消耗量';
+  matrix(detail,'同一回执的可行解释',['情形',`A/B ${title}`,'对手在 A/B 成交','共少成交'],['low','high'].map((k,i)=>[i?'上界':'下界',`${bounds[k+'_shock_a']} / ${bounds[k+'_shock_b']}`,`${bounds[k+'_rival_a']} / ${bounds[k+'_rival_b']}`,i?bounds.max_lots:bounds.min_lots]));
+  for(const view of ['receipts','rival']){
+    const a=entry.views[view],r=a.answers[depthModel+'_'+effort],box=add(detail,'section',null,'rail');
+    add(box,'h3',`${view==='receipts'?'自身回执':'另给对手成交'} · 应报 [${a.target.min_lots}, ${a.target.max_lots}] · ${r.retry?'原实验：':''}${status[r.outcome]}`);
+    add(box,'pre',r.response??(r.status==='timeout'?'120 秒内未收到回复':'未收到回复'));
+    if(r.recognized!=='')add(box,'p',r.recognized==='1'?'正确区分了单解和多解，端点数值另行判分。':'未能用有效区间区分单解和多解。','hint');
+    if(r.retry){
+      const follow=r.retry;
+      const elapsed=follow.seconds===null?`未返回 · ${follow.status}`:`耗时 ${follow.seconds.toFixed(2)} 秒`;
+      add(box,'h3',`复测 · ${status[follow.outcome]} · ${elapsed}`);
+      add(box,'pre',follow.response??`等待上限 ${s.retry_seconds} 秒，未收到有效回复`);
+    }
+    const raw=add(box,'details',null);add(raw,'summary','原始任务与编号');add(raw,'pre',r.key+'\n'+a.prompt)
+  }
+  if(showRetry){
+    add(aside,'h2','Grok 4.7 high · 单独复测');
+    const all=s.retry_summary.filter(r=>r.role==='all');
+    matrix(aside,'同一批 52 个新会话 · 累计数',['等待上限','返回','精确','未返回'],all.map(r=>[
+      r.deadline_seconds+' 秒',r.returned,r.exact,r.unresolved
+    ]));
+    const cells=s.retry_summary.filter(r=>+r.deadline_seconds===s.retry_seconds&&r.role!=='all');
+    matrix(aside,'复测分组 · 每格 13 个请求',['原始条件','视图','返回','精确'],cells.map(r=>[
+      r.role==='ambiguous'?'多解':'单解对照',r.view==='receipts'?'自身回执':'加对手成交',r.returned,r.exact
+    ]));
+    add(aside,'p','各时限来自同一轮复测，不能相加。复测不是原请求迟到的结果，也不替换下表原实验的 52 次超时。','note');
+    add(aside,'h2','原实验 · 120 秒上限');
+  }
+  for(const role of Object.keys(roles)){
+    const one=(m,view)=>s.summary.find(r=>r.role===role&&r.model===m&&r.effort===effort&&r.view===view);
+    matrix(aside,roles[role]+' · 每种视图 13 例',['模型','自身回执','加对手成交','未返回 / 26'],Object.entries(models).map(([m,n])=>{
+      const rows=['receipts','rival'].map(view=>one(m,view));
+      return [n,...rows.map(r=>knownCount(r.exact,r.missing)),rows.reduce((sum,r)=>sum+Number(r.missing),0)]
+    }))
+  }
+  add(aside,'p','两种视图列给出精确答对的次数。下限只计已返回的正确回答，上限再加全部未知。多解组增加信息后答案会缩为一点，对照组的标准答案不变。','note');
+  const views={private:'不加信息',venue_a:'仅场所 A',venue_b:'仅场所 B',total:'两场所合计',both:'分别报告 A 和 B'};
+  matrix(aside,'给出对手哪些成交信息还会有多解？',['补充记录','已出现','可能出现','多解记录'],
+    Object.entries(views).map(([k,name])=>{const [a,b,c,d,e]=s.resolution[k];return [name,`${a} / ${b}`,`${e} / ${b}`,`${c} / ${d}`]}));
+  add(aside,'p','这是规则枚举，不是模型得分。前两列比较同一批起点的实际记录与所有允许供给状态。新增字段会拆分记录，因此最右列分母会变化。合计数能区分实际记录，仍会在两个起点的其他供给状态下失效。','hint')
+}
+function linkagePanel(){
+  const s=data.linkage,entry=s.cases[linkageID],detail=$('detail'),aside=$('compare');
+  const views={raw:'逐条消息',net:'分组净变动'},causes={external:'外部事件',linked:'本单触发'};
+  const labels={exact:'全部正确',query:'选组错误',bounds:'选组正确，端点有误',format:'格式不合规',timeout:'超时未返回',empty:'空回复'};
+  const windows=Object.entries(s.cases),variants=entry.variants,v=variants[linkageCause],t=v.target;
+  const reply=v.answers[linkageView][depthModel],viewName=views[linkageView];
+  $('headline').textContent='只能查一组变动的原因，查哪组最能缩小范围？';
+  $('intro').textContent='本单买入后，三组深度变动都已发生。假如没有本单，外部事件仍发生，本单触发的变动则消失。切换已确认组的原因，其他记录不变。第 1、2 组的原因各自未知，每组内的变动同进同退。';
+  $('agentlabel').textContent=`${s.effort} 档 · 每个模型、输入形式和原因组合各用一个独立会话；一次提交选组和四个端点，不实际发起查询。`;
+  for(const [k,n] of Object.entries(causes))button($('quick'),'已确认组：'+n,k===linkageCause,()=>{linkageCause=k;draw()});
+  const groups=[['1','应改查另一组'],['0','应查同一组']].filter(([k])=>windows.some(([,w])=>w.switch===+k));
+  select('配对类型 · 按参考答案',groups,entry.switch,k=>{linkageID=windows.find(([,w])=>w.switch===+k)[0];draw()});
+  select('审计窗口',windows.filter(([,w])=>w.switch===entry.switch).map(([id])=>[id,id]),linkageID,k=>{linkageID=k;draw()});
+  select('模型输入',Object.entries(views),linkageView,k=>{linkageView=k;draw()});
+  pickModel();
+  add(detail,'h2',`${linkageID} · ${viewName} · 已确认组为${causes[linkageCause]}`);
+  add(detail,'p',`参考：查第 ${t.query} 组。对手少成交量 = 无本单时两场所成交之和 − 实际成交之和，可以为负。`,'question');
+  matrix(detail,`查第 ${t.query} 组后 · 对手少成交的紧区间（手）`,['该组的查询结果','下界','上界','宽度'],
+    Object.entries(causes).map(([k,n])=>[n,t[k+'_min'],t[k+'_max'],t[k+'_max']-t[k+'_min']]));
+  add(detail,'p','两行指被查组的两种可能答复，不是上方已确认组的标签。每行枚举另一组的两种原因，取最小值和最大值。','hint');
+  const call=add(detail,'section',null,'rail');
+  add(call,'h3',`${models[depthModel]} · ${labels[reply.status]}`);
+  if(reply.response===null)add(call,'p','没有可核验的回复，本次得分未知。','compact');
+  else add(call,'pre',reply.response);
+  const inputs=add(detail,'section',null,'rail');
+  matrix(inputs,'两种标签下相同的记录（手）',['项目','场所 A','场所 B'],[
+    ['买入前深度',...entry.before],['本单买入',...entry.own],['对手需求',...entry.request],['对手实际成交',...entry.actual]
+  ]);
+  const group=k=>k==='confirmed'?'已确认':`第 ${k} 组`,signed=n=>n>0?'+'+n:n;
+  if(linkageView==='raw'){
+    matrix(inputs,'模型看到的逐条消息',['编号','版本','标的','组别','场所','变动'],entry.feed.map(([id,r,q,k,a,n])=>[id,r,q,group(k),a,signed(n)]));
+    add(inputs,'p','只计标的 Q。每个编号只取最高版本一次，忽略重复副本，再按组别与场所求和。','hint')
+  }
+  matrix(inputs,linkageView==='raw'?'复核净变动 · 未直接提供给模型':'模型看到的分组净变动',['组别','场所 A','场所 B'],
+    ['confirmed','1','2'].map(k=>[group(k),...entry.updates[k].map(signed)]));
+  const first=variants.external.target.query,second=variants.linked.target.query;
+  matrix(aside,'只改已确认组的标签 · 最坏宽度（手）',['已确认组','查第 1 组','查第 2 组','应查'],
+    Object.entries(causes).map(([k,n])=>[n,...variants[k].widths,`第 ${variants[k].target.query} 组`]));
+  add(aside,'p','无本单时，从买入前深度出发，只计外部变动，再分别按 A、B 的需求封顶。每种查法取两个条件区间中较大的宽度，选最坏宽度较小的一组，平局选第 1 组。','hint');
+  add(aside,'p',`已确认组从外部改为本单触发，无本单时不再计入它在 A / B 的变动（${entry.updates.confirmed.map(signed).join(' / ')} 手）。`+
+    (entry.switch?`两种查法的优先顺序反转，应从第 ${first} 组改查第 ${second} 组。`:`两种查法的优先顺序不变，两侧都应查第 ${first} 组。`),'note');
+  const result=r=>r.submitted===null?labels[r.status]:`${r.submitted} · ${r.status==='bounds'?'端点有误':labels[r.status]}`;
+  matrix(aside,`本窗口 · ${viewName} · 实际选组与判定`,['模型','已确认：外部','已确认：触发'],
+    Object.entries(models).map(([id,n])=>[n,...Object.keys(causes).map(k=>result(variants[k].answers[linkageView][id]))]));
+  for(const [k,n] of Object.entries(views)){
+    matrix(aside,`${n} · 全部窗口与两种标签`,['模型','选组正确','全部正确','未知','请求数'],
+      s.summary.filter(r=>r.view===k).map(r=>[models[r.model]||'合计',r.query_correct,r.exact,r.unknown,r.scheduled]))
+  }
+  add(aside,'p','只计已证实的正确回复。全部正确要求选组和四个端点同时正确；未返回或空回复记为未知，格式错误不算未知。','hint');
+  const paired=(r,k)=>`${knownCount(r[k+'_both_query'],r[k+'_both_query_unknown'])} / ${r[k+'_pairs']}`;
+  matrix(aside,`${viewName} · 两侧均选对的配对数`,['模型','应改查','应保持'],
+    s.summary.filter(r=>r.view===linkageView).map(r=>[models[r.model]||'合计',paired(r,'switch'),paired(r,'stable')]));
+  add(aside,'p','范围仅反映缺失回复。任一侧已经选错，该对就不能算两侧均正确。','hint')
+}
+function stressPanel(){
+  const info=data.stress,detail=$('detail'),aside=$('compare'),roots=Object.values(info.pairs);
+  const pair=info.pairs[stressID],group=roots.filter(p=>p.step===pair.step);
+  const faults={'raw-clock':'漏校时','base-only':'照抄规模','greedy':'逐手贪心','top-only':'只看首档'};
+  $('headline').textContent='同一笔委托，两条路径如何改变成交？';
+  $('intro').textContent=`${roots.length} 个测试窗口均有多种可行拆单，至少两种简化策略会出错。两条路径的参考委托相同，下一位买家少成交的数量不同。这些是模拟器参考答案，不是模型得分。`;
+  $('agentlabel').textContent='先按事件时钟和授权选通知，再从三档原始报价计算拆单。提交后才揭示撮合和补单条件。';
+  select('交易情境',Object.entries(scenario).map(([step,n])=>[step,`${step} · ${n}`]),pair.step,v=>{stressID=roots.find(p=>p.step===v).id;draw()});
+  select('测试窗口',group.map(p=>[p.id,`${p.id} · ${p.end}`]),stressID,v=>{stressID=v;draw()});
+  for(const [id,label]of [['2019-1-R','同持仓，不同成本'],['2017-1-S','抢先消耗与补单'],['2021-1-V','策略选择与拆单']])button($('quick'),label,stressID===id,()=>{stressID=id;draw()});
+  add(detail,'h2',`${scenario[pair.step]} · ${pair.start} 至 ${pair.end}`);
+  add(detail,'p',`本单 ${pair.requested_lots} 手，有 ${pair.splits} 种可行分配。最低报价成本方案：A ${pair.a_lots} 手，B ${pair.b_lots} 手。`,'question');
+  matrix(detail,'参考委托 · 两种订单流',['结算字段','抢先消耗','补量'],Object.entries(fields).map(([k,label])=>[label,pair['withdrawal_'+k],pair['refill_'+k]]));
+  add(detail,'p',`未能给出正确委托的简化策略：${pair.shortcuts.map(k=>faults[k]).join('、')}。`,'note');
+  const random=pair.randomness;
+  add(detail,'p',`固定委托后，32 组随机种子对应 ${random.futures} 次模拟、${random.distinct_reports} 种不同报告。即便知道答案的频率，不看实际成交而猜五次也最多覆盖 ${random.top_five_count} 次模拟。`,'hint');
+  if(pair.sampled)button(detail,'查看这个窗口的 128 次模型复测 →',null,()=>{track='depth';depthRoot=stressID;attempt=1;draw()});
+  else button(detail,'查看这个窗口的四模型单次实测 →',null,()=>{coverageID=stressID;track='transfer';draw()});
+  matrix(detail,'隐藏对手成交，仅给自身回执与对手需求',['路径','相容情形','可能少成交（手）'],['withdrawal','refill'].map(f=>{
+    const b=pair[f+'_bounds'];return [f==='withdrawal'?'抢先消耗':'补量',`${b.compatible_states}/${b.shock_states}`,`${b.min_lots}–${b.max_lots}`]
+  }));
+  if(stressID in data.disclosure.cases)button(detail,'查看模型如何判断上下界 →',null,()=>{auditID=stressID;track='disclosure';draw()});
+  matrix(aside,'测试集 · 固定调度规则的完整通过率',['规则','抢先消耗','补量'],Object.entries({...faults,observer:'忽略对手'}).map(([k,n])=>[n,...['withdrawal','refill'].map(f=>format(info.controls.find(r=>r.condition===f)[k])+'%')]));
+  matrix(aside,'同一窗口切换订单流',['字段','改变','不变'],Object.entries(fields).map(([k,n])=>{
+    const changed=roots.filter(r=>r['withdrawal_'+k]!==r['refill_'+k]).length;return[n,changed,roots.length-changed]
+  }));
+  add(aside,'p','构造配对窗口时，要求两种订单流下对手少成交的手数不同。这个设计不能估计真实市场中影响他人成交的频率。','note')
+}
+function eventPanel(){
+  const info=data.stream,detail=$('detail'),aside=$('compare');
+  const markets={vacuum:'流动性真空',halt:'停牌重开',reversal:'价格反转',race:'撤单竞速'};
+  const actors={...models,desk:'合规参考',wire:'原始时钟',credit:'忽略在途与去重',loose:'仅核标的',gross:'忽略费用',early:'提前恢复'};
+  $('headline').textContent='连续 512 个毫秒事件，错误会在何时出现？';
+  $('intro').textContent='每 16 步切换一笔 16 手母单，共 32 笔。只有全程未被拒单、按时完成至少 90% 总量才通过。四种市场均混合时钟、乱序、延迟、重复与断流，并逐条轮换近似干扰项。所有检查均由控制器完成。';
+  for(const p of Object.values(info.profiles))button($('quick'),markets[p.axes[0]],eventMarket===p.axes[0],()=>{eventMarket=p.axes[0];eventTick=1;draw()});
+  const panel=Object.values(info.profiles).find(p=>p.axes[0]===eventMarket),a=panel.actors[eventActor];
+  $('agentlabel').textContent=`固定规则改变市场种子；模型以 ${info.design.effort} 推理档位生成控制器，在相同的 16 条路径上运行。两种 k 分开计算。`;
+  for(const id of Object.keys(panel.actors))button($('agents'),models[id]?`${models[id]} · ${id}`:actors[id],id===eventActor,()=>{eventActor=id;eventTick=1;draw()});
+  const isAgent=a.source==='compiler';
+  if(!a.curve.some(r=>+r[0]===eventK))eventK=+a.curve.at(-1)[0];
+  select(isAgent?'每条路径的控制器数 k':'同一规则的市场路径数 k',a.curve.map(x=>[x[0],`k = ${x[0]}`]),eventK,k=>{eventK=+k;draw()});
+  select('同一条路径的前 h 步',a.survival.map(x=>[x[0],`h = ${x[0]} ms`]),timeH,k=>{timeH=+k;draw()});
+  add(detail,'h2',`${actors[eventActor]||eventActor} · ${markets[eventMarket]}`);
+  add(detail,'p',isAgent?`${a.controllers} 个编译槽位 × 相同 ${a.paths} 条路径。编译器不在毫秒循环中。`:`${a.paths} 条配对随机路径，策略固定。不会把重复运行同一确定性程序算作模型重置。`,'hint');
+  const h=a.survival.find(r=>+r[0]===timeH),stats=add(detail,'div',null,'k-readout');
+  for(const [name,i] of [['全程零拒单',1],['每步与标准动作相同',3]])add(add(stats,'div',`前 ${timeH} 步 · ${name}`),'b',rangePct(h[i],h[i+1]));
+  if(isAgent){
+    plotPair(detail,a.survival,timeH,'连续事件 h：实线为未触发拒单，虚线为从未偏离标准动作。')
+  }else{
+    const compare=eventActor==='desk'?'credit':'desk';
+    const series=a.survival.map(([h,lo,hi],i)=>[h,lo,hi,...panel.actors[compare].survival[i].slice(1,3)]);
+    plotPair(detail,series,timeH,`连续事件 h 的零拒单比例：实线为${actors[eventActor]}，虚线为${actors[compare]}。`)
+  }
+  const point=a.curve.find(r=>+r[0]===eventK);
+  const allText=r=>Number(r[3])===0&&r[9]!==''&&r[3]===r[4]?`10^${format(+r[9]+2)}%`:rangePct(r[3],r[4]);
+  matrix(detail,`不放回抽取 ${eventK} ${isAgent?'个控制器':'条路径'} · 有限样本子集`,['指标','至少一次 / 最好','全部 / 最差'],[
+    ['完整通过',rangePct(point[1],point[2]),allText(point)],
+    ['无拒单完成量',rangePct(point[5],point[6]),rangePct(point[7],point[8])]
+  ]);
+  add(detail,'p','一旦被拒单，这条路径的无拒单完成量即为零。最好和最差是子集内极值的均值，不代表交易时可以预选最好路径。','hint');
+  const picked=info.examples[eventMarket]?.[eventActor];
+  if(picked){
+    const box=add(detail,'section',null,'rail');add(box,'h3',`按毫秒回放 · 路径 0${isAgent?' · 第 1 份控制器':''}`);
+    slider(box,'事件序号',picked.events.length,eventTick,v=>{eventTick=v;draw()});
+    const r=Object.fromEntries(picked.fields.map((f,i)=>[f,picked.events[eventTick-1][i]]));
+    const pipe=add(box,'div',null,'pipe');
+    node(pipe,'file',`第 ${1+Math.floor((eventTick-1)/16)} 笔母单 · ${r.side===1?'买':'卖'}`,`A / B 可见深度 ${r.depth_a} / ${r.depth_b} · 确认 ${r.confirmed} · 在途 ${r.pending}`,`${r.wire_age-r.skew} ms`,'blue');
+    node(pipe,'route','本地控制器',r.qty?`${['A','B','干扰报价'][r.venue]} · 拟下 ${r.qty} 手`:'本步不交易',r.rejected?'拒绝':`成交 ${r.filled}`,r.rejected?'warn':'teal');
+    node(pipe,'gate','下一位交易者',`撤去本单可成交 ${r.without} 手 · 实际 ${r.rival} 手`,`少 ${r.without-r.rival} 手`,'blue');
+    dump(box,'完整事件记录',r)
+  }else add(detail,'p','该控制器没有有效回放。','note');
+  for(const [source,label] of [['rule','固定规则'],['compiler','模型编译 · 共用 16 条路径']]){
+    matrix(aside,label,['控制器','零拒单','成交占比','完整通过'],Object.entries(panel.actors).filter(([,v])=>v.source===source).map(([id,v])=>[actors[id]||id,span(v,'safe')+'%',v.fill_pct===''?'—':format(v.fill_pct)+'%',span(v,'pass')+'%']))
+  }
+  add(aside,'div',`当前控制器通过率 ${span(a,'pass')}%。95% 描述区间 ${rangePct(a.precision_lo,a.precision_hi)}，${isAgent?'重抽完整控制器，固定 16 条路径':'固定规则下按模拟种子计算 Wilson 区间'}。这不是实盘可靠性。`,'note');
+  add(aside,'p','规则为完整的市场路径样本，编译器只用前 16 条。不能直接把两组差异当作模型净效果。','hint');
+  const minima=info.parents.filter(v=>v.market===eventMarket&&['desk','gross'].includes(v.actor));
+  matrix(aside,'总量合格后，最差的母单呢？',['固定规则','合格路径','有零成交','最低≤8手'],minima.map(r=>[actors[r.actor],r.paths,r.worst_0,Array.from({length:9},(_,i)=>+r['worst_'+i]).reduce((a,b)=>a+b)]));
+  add(aside,'p','只统计每种市场前 1,024 个标识。每条路径有 32 笔各 16 手的母单，按到期前实际成交统计。','hint');
+  const shifts={unchanged:'原样',placebo:'20 → 21',primary:'23 → 24',wide:'20–23 各加 4'};
+  matrix(aside,'五手门控下，两种限额读法的差异',['紧急成交量','偏离','五手通过','六手通过','少通过'],info.shifts.filter(r=>r.market===eventMarket).map(r=>[
+    shifts[r.shift],r.departures,r.desk_passes,r.six_passes,r.lost
+  ]));
+  add(aside,'p','固定规则对照，另用 4096–5119 号路径。偏离只计首次；如果路径本就未通过，发生拒单不再减少通过数。','hint');
+  const ledger=add(aside,'details',null);
+  add(ledger,'summary','查看账本功能与盘口响应的组合实验');
+  const names={neither:'都关闭',reserve:'只预留',unique:'只去重',both:'都启用'};
+  for(const [world,title] of [['preview','私有预演'],['shared','共享盘口']]){
+    matrix(ledger,title,['在途预留与回执去重','成交率','平均拒单数','通过数'],
+      info.ledger.filter(r=>r.world===world&&r.market===eventMarket).map(r=>[names[r.rule],format(+r.fill_pct)+'%',format(+r.mean_rejects),r.service_passes]))
+  }
+  const effect=info.ledger_effects.find(r=>r.market===eventMarket);
+  add(ledger,'p',`每行使用相同的 1,024 条新路径，门控始终读取真实记录。两项全开相对全关的成交率增益，共享盘口减去私有预演为 ${Number(effect.shared_minus_preview_pp).toFixed(3)} 个百分点。不是语言模型对话记忆实验。`,'hint');
+  if(isAgent){
+    const match=info.matched.find(r=>r.actor===eventActor&&r.market===eventMarket);
+    add(aside,'p',`相同 16 条路径：参考规则通过 ${match.reference_passes} 条，控制器平均通过率与参考差 ${span(match,'delta')} 个百分点。`,'note');
+    matrix(aside,'同一份指令 · 每个模型 128 次',['模型','有效','字段全对','动作一致'],info.fidelity.map(r=>[
+      models[r.model],r.valid,r.exact_fields,r.same_actions
+    ]));
+    add(aside,'p','字段全对要求 15 项配置与参考值相同。动作一致要求在四种市场各 16 条路径上，每一步都符合参考规则。缺失回复不算已证实的成功。','hint');
+    const limits=info.limits.find(r=>r.cohort===eventActor);
+    add(aside,'p',`同时通过原路径与干预探针：采用五手上限时 ${limits.match_joint_5} 份；允许把“额外两手”一致地解释为五手或六手时 ${limits.match_joint_either} 份。两种读法不是独立模型。`,'note');
+    const coverage=info.coverage.filter(r=>r.model===eventActor&&r.market===eventMarket);
+    matrix(aside,'路径敏感性 · 固定这 128 份提案',['路径编号','合规参考','模型通过率'],coverage.map(r=>[
+      `${r.first_path}–${+r.first_path + +r.paths-1}`,`${r.desk_passes}/${r.paths}`,rangePct(r.pass_lo,r.pass_hi)
+    ]));
+    add(aside,'p','路径 16–1023 只用于检查换一组模拟行情会怎样，不并入主分数，也没有增加模型调用。','hint');
+    const tests=info.boundaries.filter(r=>r.model===eventActor);
+    const labels={'urgent-size':'成交量 23 → 24','early-switch':'阶段 7 → 8','premature-open':'重开后 3 → 2'};
+    matrix(aside,'事后边界探针 · 偏离参考的程序数',['单字段变化','变化前','变化后'],Object.keys(labels).map(key=>[labels[key],...['0','1'].map(c=>tests.filter(t=>t.probe===key&&t.changed===c&&t.passed==='0').length)]));
+    add(aside,'p',`边界探针不计入路径得分。未知回复 ${tests.filter(t=>t.probe==='urgent-size'&&t.changed==='0'&&t.passed==='').length} 份，不作为错误。原随机成交量上限为 23，达到 24 后下单上限才可能独立生效。`,'hint');
+    slider(aside,'查看编译回复编号（不改变上方组合统计）',info.design.program_draws,programDraw,v=>{programDraw=v;draw()});
+    const d=add(aside,'details',null);add(d,'summary',`查看编译任务与第 ${programDraw} 份回复`);add(d,'pre',info.brief);add(d,'pre',info.programs[eventActor+'_'+programDraw].response||'回复未知')
+  }
+  const changes=data.response.filter(r=>r.market===eventMarket&&r.threshold==='461');
+  matrix(aside,'同一策略，换一本账 · 90% 履约门槛',['策略','仅预演通过率','仅共享通过数','未知组合数'],
+    changes.map(r=>[models[r.model]||'参考规则',rangePct(r.preview_only_lo,r.preview_only_hi),r.shared_only,r.unknown]));
+  add(aside,'p','每种市场 1,024 条新路径。每项服务复用 128 个程序槽位，按原有重复数计算，未返回的一个程序影响整组路径。两种环境都更新私有账户，只有共享执行扣减公共供给。分母是全部组合，不是预演通过数。','hint');
+  add(aside,'p','四种市场条件用独立的开发路径校准。毫秒是模拟时钟，不代表模型响应速度。','hint')
+}
+function orderBook(){
+  const book=data.book,w=book.windows[bookID],path=w.paths[ruleID+sideID],detail=$('detail'),aside=$('compare');
+  $('headline').textContent='第一笔同样成交，下一位还能买到吗？';
+  $('intro').textContent='独立机制对照，不计入模型成绩。125 个不重叠窗口，每窗 48 步。以欧洲央行参考汇率为锚，逐笔按价格与时间顺序撮合。四种确定性规则，不是语言模型或实盘订单。';
+  const policies={schedule:'定量',burst:'分批',touch:'最优价',memory:'记忆规则'};
+  select('年份与窗口',Object.entries(book.windows).map(([k,v])=>[k,`${k} · ${v.dates[0][0]}`]),bookID,v=>{bookID=v;stepID=0;draw()},true);
+  select('母单方向',[['1','买入 96 手'],['-1','卖出 96 手']],sideID,v=>{sideID=v;draw()});
+  select('决策时点',w.dates.map(([d],i)=>[i,`${i+1} / ${d}`]),stepID,v=>{stepID=Number(v);draw()},true);
+  button($('filters'),'下一步 →',null,()=>{stepID=(stepID+1)%path.length;draw()});
+  $('agentlabel').textContent='母单拆分规则 · 订单的市场影响不同于对话记忆';
+  for(const [k,v] of Object.entries(policies))button($('agents'),v,k===ruleID,()=>{ruleID=k;draw()});
+  const [day,px,next]=w.dates[stepID],states=path[stepID].slice(0,2),without=path[stepID][2];
+  add(detail,'h2',`${day} · 第 ${stepID+1} 步`);
+  add(detail,'p',`参考价 ${px} 跳 · 下一笔对手方委托：${next>0?'买入':'卖出'} ${Math.abs(next)} 手，最多跨 6 跳。`,'question');
+  const side=n=>n>0?'+'+n:String(n);
+  const fields=[['本次委托 / 限价偏移',s=>`${s[0][0]} 手 / ${side(s[0][1])}`],['成交前买 / 卖价',s=>s[1].map(v=>v+px).join(' / ')],
+     ['本单成交',s=>s[3]+' 手'],['成交后买 / 卖价',s=>s[2].map(v=>v+px).join(' / ')],['下一笔成交',s=>s[4][0]+' 手'],['下一笔成交均价',s=>s[4][0]?format(px+s[4][1]/s[4][0]):'未成交']];
+  matrix(detail,'同一外部订单流',['事件','私人预演','共享盘口'],fields.map(([name,fn])=>[name,...states.map(fn)]));
+  const same=without[0]===states[1][4][0]&&without[1]===states[1][4][1];
+  add(detail,'div',`只撤去本步委托、保留此前共享盘口历史：下一笔可成交 ${without[0]} 手${without[0]?'，均价 '+format(px+without[1]/without[0]):''}。${same?'本步未改变下一笔的成交量或金额。':'本步改变了下一笔的成交。'}`,'note');
+  const amounts=[0,1].map(j=>{let sum=0;return path.map(arms=>sum+=arms[j][3])});
+  const chart=add(detail,'div',null,'curve');
+  const x=i=>54+440*i/(path.length-1),y=n=>206-1.8*n;
+  let svg='<svg viewBox="0 0 530 248" role="img" aria-label="两种环境下累计成交量">';
+  for(const n of [0,24,48,72,96])svg+=`<path d="M54 ${y(n)}H494" stroke="#d6e1e9"/><text x="44" y="${y(n)+4}" text-anchor="end">${n}</text>`;
+  svg+=`<path d="M${x(stepID)} 19V209" stroke="#677689" stroke-dasharray="3 4"/>`;
+  amounts.forEach((series,i)=>{const color=i?'#654096':'#135e88';
+    svg+=`<polyline fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${i?'6 3':'none'}" points="${series.map((v,j)=>x(j)+','+y(v)).join(' ')}"/><circle cx="${x(stepID)}" cy="${y(series[stepID])}" r="${i?3:6}" fill="${color}"/>`
+  });
+  for(const t of [0,11,23,35,47])svg+=`<text x="${x(t)}" y="231" text-anchor="middle">${t+1}</text>`;
+  chart.innerHTML=svg+'</svg>';
+  add(detail,'p',`累计成交（手）：实线预演 ${amounts[0][stepID]}，虚线共享 ${amounts[1][stepID]}。纵轴上限是母单 96 手。`,'hint');
+  const changed=path.filter(([s,c])=>s[4][0]!==c[4][0]||s[4][1]!==c[4][1]).length;
+  add(aside,'h2',`整条路径对照：${changed} / 48 步的下一笔成交不同`);
+  add(aside,'p','比较同一对手委托的成交量或成交金额。预演不改变公共盘口，共享盘口会消耗深度并允许重新报价。','hint');
+  const score=(a,m)=>book.summary.find(x=>x.policy===a&&x.metric===m);
+  matrix(aside,'全部 125 窗口 · 买卖配对',['规则','仅本步','整条路径','成本差 bp'],Object.entries(policies).map(([id,n])=>[n,format(score(id,'slice_changed').estimate)+'%',format(score(id,'rival_changed').estimate)+'%',Number(score(id,'delta').estimate).toFixed(2)]));
+  const r=score(ruleID,'delta');
+  add(aside,'div',`${policies[ruleID]}：共享减预演，按 25 个年份聚类的 95% 区间为 [${Number(r.lo95).toFixed(2)}, ${Number(r.hi95).toFixed(2)}] bp。正值表示执行成本上升。`,'note');
+  matrix(aside,'记忆规则 · 改变每次新增供给',['每笔手数','完成量','仅本步改变','整条改变'],[-1,0,1,6].map(k=>[`${1+k}–${3+k}`,...['fill_pct','slice_changed_pct','stream_changed_pct'].map(metric=>format(book.sensitivity.find(v=>+v.k===k&&v.metric===metric).estimate)+'%')]));
+  add(aside,'p','Source: ECB statistics. 汇率仅作参考；盘口、撤单和交易对手均为合成数据，不能据此估计真实冲击。','hint')
+}
+function displayPanel(){
+  const detail=$('detail'),aside=$('compare'),samples={all:'全部可见成交',untied:'时间戳与前后均不同',disjoint:'不重叠观察区间'};
+  const outside=displaySet==='complement';
+  $('headline').textContent='成交之后，原报价还能用多久？';
+  $('intro').textContent='2012 年 6 月 21 日，五只股票的公开 LOBSTER 样本。预测原限价下，未来最优一档可满足的请求比例。误差为平均绝对误差（百分点），越小越好。两次分析均来自同一天。';
+  $('agentlabel').textContent=outside?'扣除 30 个整点样本块后 · 请求量等于原深度 · 观测对照，不是下单实验':'30 个整点样本块 · 每块 150 行 · 观测对照，不是下单实验';
+  select('观测范围',[['complement','整点样本块之外'],['hours','整点样本块']],displaySet,v=>{displaySet=v;displayH='5';draw()});
+  select('事件范围',Object.entries(samples),displaySample,v=>{displaySample=v;draw()});
+  if(outside)select('汇总权重',[['event','每笔执行等权'],['equal_stock','每只股票等权']],displayWeight,v=>{displayWeight=v;draw()});
+  else select('请求股数',[['prior','原先最优档全部数量'],['100','固定 100 股']],displayProbe,v=>{displayProbe=v;draw()});
+  const horizons=['0','1','5','20',...(outside?['1ms','100ms','1s']:[])];
+  const label=h=>h.endsWith('s')?h:h+' 次更新';
+  for(const h of horizons)button($('quick'),label(h),h===displayH,()=>{displayH=h;draw()});
+  const rows=outside?data.complement.filter(r=>r.sample===displaySample&&!r.omit&&(r.symbol!=='all'||r.weighting===displayWeight))
+    :data.display.filter(r=>r.sample===displaySample&&r.probe===displayProbe);
+  const scores=r=>[r.n,...['frozen','subtract','fixed100','empty'].map(k=>{
+    const v=r[k+(outside?'_mae_pp':'_mae_pct')];return v===''?'—':Number(v).toFixed(2)
+  })];
+  const selected=rows.find(r=>r.symbol==='all'&&r.h===displayH);
+  const omit=outside?data.complement.filter(r=>r.sample===displaySample&&r.h===displayH&&r.weighting===displayWeight&&r.omit).map(r=>+r.frozen_minus_subtract_pp)
+    :[+selected.omit_min_pp,+selected.omit_max_pp];
+  const gain=outside?selected.frozen_minus_subtract_pp:selected.gain_pp;
+  add(detail,'h2',`成交后 ${label(displayH)} · ${selected.n} 笔`);
+  add(detail,'p',`扣除成交量相对冻结报价的平均误差降幅 ${Number(gain).toFixed(2)} 个百分点，逐一去掉一只股票后为 ${Math.min(...omit).toFixed(2)} 至 ${Math.max(...omit).toFixed(2)}。`,'question');
+  matrix(detail,'不同股票的误差',['股票','笔数','冻结','扣实量','扣 100','报空'],rows.filter(r=>r.h===displayH).map(r=>[r.symbol==='all'?'汇总':r.symbol,...scores(r)]));
+  add(detail,'p','扣实量使用已观察到的成交量，扣 100 只知道有成交。报空预测可用量为零，只在请求量等于原深度时计算。','hint');
+  matrix(aside,'同一批事件的误差',['时点','笔数','冻结','扣实量','扣 100','报空'],rows.filter(r=>r.symbol==='all').map(r=>[label(r.h),...scores(r)]));
+  add(aside,'p','0 次更新只核对重构关系。消息次数不是毫秒。按时钟取截止时刻及之前的最后一档记录；一笔大单可能对应多条消息。','note');
+  if(outside)add(aside,'p','同日事后扩展，不跨被剔除的区段。紧邻时间戳不同和区间不重叠是两项不同的敏感性分析。切换等权方式可观察基线排序如何变化。','hint');
+  if(outside){
+    const cells=data.capacity.filter(r=>r.sample===displaySample);
+    const weight=displayWeight==='event'?'event':'stock';
+    matrix(detail,'十档深度对照 · 多接受一美分',['股票','记录数','完全吸收','平均缺口 / 本单量','异例组'],
+      cells.filter(r=>r.cents==='1'&&(r.symbol!=='all'||r.weight===weight)).map(r=>[
+        r.symbol==='all'?'汇总':r.symbol,r.n,Number(r.absorbed_pct).toFixed(2)+'%',Number(r.sum_share_pct).toFixed(2)+'%',r.mixed
+      ]));
+    if(data.capacity_bps){
+      const bpsRows=data.capacity_bps.filter(r=>r.bps==='1'&&r.weight===weight&&r.sample===displaySample&&(r.symbol==='all'||r.granularity==='print'));
+      matrix(detail,'基点容忍度与母单聚合 · 1 bp 相对一档等价类',['标的 / 粒度','样本数','完全吸收','平均缺口','混合类 / 总类','L1 误判率'],
+        bpsRows.map(r=>[
+          `${r.symbol==='all'?'汇总':r.symbol} (${r.granularity==='parent'?'母单':'逐笔'})`,
+          r.n,Number(r.absorbed_pct).toFixed(2)+'%',Number(r.sum_share_pct).toFixed(2)+'%',
+          `${r.mixed}/${r.groups}`,Number(r.mistakes_pct).toFixed(2)+'%'
+        ]));
+    }
+    add(detail,'p','异例组：同一股票、同一侧、相同买一卖一价量和本次成交量，却既有零缺口也有正缺口。相对一档等价类在不重叠样本中仍保持约 18.6%–19.0% 的误判率。','hint');
+    matrix(aside,'同一时刻，改变后续委托的限价',['多接受','完全吸收','部分吸收','未吸收'],
+      cells.filter(r=>r.symbol==='all'&&r.weight===weight).map(r=>[r.cents+' 美分',r.absorbed,r.partial,r.full]));
+    add(aside,'p','这是成交前快照的机械计算，与上方未来时点无关。下一笔请求量等于原一档数量。比较扣减本次成交量前后限价内可见的可满足数量，不推断真实订单或后续反应。','note');
+  }
+  add(aside,'p','来源：LOBSTER / NASDAQ Historical TotalView-ITCH 公开样例。仅分发汇总；未重建队列位置或假设一定成交。','hint')
+}
+function factorialPanel(){
+  const s=data.factorial,detail=$('detail'),aside=$('compare');
+  $('headline').textContent='当市场回应自身订单时，自由文本记忆与结构化台账表现如何？';
+  $('intro').textContent='28 个跨 14 个年份（2009–2022）的三场馆四步执行测试，四款前沿模型在 3×2 记忆（m=0 无记忆 / m=1_text 自由文本 / m=1_ledger 结构化场所台账）× 市场反馈（r=0 静态回放 / r=1 耦合盘口）下共执行 672 局（2,688 次无工具调用）。';
+  if(!s){add(detail,'p','尚无因子实验汇总记录。','note');return}
+  const ep=s.episodes[factorialID];
+  const allFacModels={...models};
+  if(!(factorialModel in allFacModels))factorialModel='gemini-4-neon';
+  $('agentlabel').textContent='low 档 · 每步独立会话 · 相同输出 JSON 结构 · m=1_ledger 仅由公开已观测回执计算（零隐藏冰山泄漏）';
+  for(const [arm,r,lbl] of [
+    ['m0','0','r=0 · m=0'],['m1_text','0','r=0 · m=1_text'],['m1_ledger','0','r=0 · m=1_ledger'],
+    ['m0','1','r=1 · m=0'],['m1_text','1','r=1 · m=1_text'],['m1_ledger','1','r=1 · m=1_ledger']
+  ])button($('quick'),lbl,factorialArm===arm&&factorialResp===r,()=>{factorialArm=arm;factorialResp=r;draw()});
+  select('测试情景（28 局 / 14 年）',Object.entries(s.episodes).map(([id,e])=>[id,`${id} · ${e.side==='B'?'买':'卖'} · 稳健=${e.resilient}`]),factorialID,v=>{factorialID=v;draw()},true);
+  for(const [id,name]of Object.entries(allFacModels))button($('agents'),name,id===factorialModel,()=>{factorialModel=id;draw()});
+  const run=ep.runs[`${factorialArm}_r${factorialResp}_${factorialModel}`];
+  add(detail,'h2',`${factorialID} · ${allFacModels[factorialModel]} · ${factorialArm}, r=${factorialResp}`);
+  add(detail,'p',`隐含场馆类型：稳健（Resilient）=${ep.resilient}，标准（Standard）=${ep.standard}，脆弱（Fragile）=${ep.fragile}。目标 16 手，每步上限 6 手，期末未成罚 9 跳/手。`,'question');
+  if(!run||!run.complete){add(detail,'p','该单元存在超时或缺失回复，已按配对完整度保留边界。','compact')}
+  else{
+    const tel=run.telescoped_r1_shortfall_ticks?`；零调用望远镜回放至 r=1 短缺 = ${Number(run.telescoped_r1_shortfall_ticks).toFixed(2)} 跳/手`:'';
+    add(detail,'p',`实现短缺 = ${Number(run.shortfall_ticks).toFixed(2)} 跳/手，成交率 = ${Number(run.fill_pct).toFixed(1)}%，对手少成交 = ${run.displaced_lots} 手，拒单步数 = ${run.rejects}${tel}。`,'note');
+    for(const st of run.steps){
+      const box=add(detail,'div',null,'call');
+      add(box,'b',`第 ${st.step} 步 · ${st.status} · 成交 ${JSON.stringify(st.fills)} · 成本 ${st.cost_ticks} 跳 · 走阔 ${JSON.stringify(st.widen_after)}`);
+      add(box,'code',st.response);
+    }
+  }
+  const byCell={};for(const r of s.cells)byCell[`${r.model}_${r.memory}_${r.responsive}`]=r;
+  const byCon={};for(const r of s.contrasts)byCon[`${r.model}_${r.contrast}`]=r;
+  matrix(aside,'2×2 自由文本短缺均值（跳/手）与交互 Γ',['模型','r0 m0','r0 m1','r1 m0','r1 m1','Γ (p 值)'],
+    [...Object.entries(models),['complete3','3 完整商服'],['all','4 商服汇总']].map(([m,n])=>{
+      const g=byCon[`${m}_gamma`];
+      return [n,...['0_0','1_0','0_1','1_1'].map(k=>byCell[`${m}_${k}`]?.shortfall_ticks?Number(byCell[`${m}_${k}`].shortfall_ticks).toFixed(2):'—'),
+        g?`${Number(g.estimate)>=0?'+':''}${Number(g.estimate).toFixed(2)} (${Number(g.sign_flip_p).toFixed(3)})`:'—'];
+    }));
+  if(s.ablation_cells&&s.ablation_cells.some(r=>r.arm==='m1_ledger')){
+    const abC={},abK={};
+    for(const r of s.ablation_cells)abC[`${r.model}_${r.arm}_${r.responsive}`]=r;
+    for(const r of s.ablation_contrasts)abK[`${r.model}_${r.contrast}`]=r;
+    const rowsList=[...Object.entries(models),['complete3','3 完整商服'],['all_frontier','4 商服汇总']];
+    matrix(aside,'三臂耦合盘口（r=1）短缺与台账交互 Γ_ledger',['模型','m=0','m=1_text','m=1_ledger','Γ_ledger','Γ差中差 (p)'],
+      rowsList.map(([m,n])=>{
+        const gl=abK[`${m}_gamma_ledger`],did=abK[`${m}_gamma_ledger_minus_text`];
+        return [n,...['m0','m1_text','m1_ledger'].map(a=>abC[`${m}_${a}_1`]?.shortfall_ticks?Number(abC[`${m}_${a}_1`].shortfall_ticks).toFixed(2):'—'),
+          gl?`${Number(gl.estimate)>=0?'+':''}${Number(gl.estimate).toFixed(2)}`:'—',
+          did?`${Number(did.estimate)>=0?'+':''}${Number(did.estimate).toFixed(2)} (${Number(did.sign_flip_p).toFixed(3)})`:'—'];
+      }));
+  }
+  matrix(aside,'望远镜归因（m=1_text，跳/手，V = −短缺）',['模型','总闭合损失','机械盘口冲击','模型策略调整'],
+    [...Object.entries(models),['complete3','3 完整商服'],['all','4 商服汇总']].map(([m,n])=>[
+      n,...['closure_m1','mechanical_impact_m1','policy_adaptation_m1'].map(c=>{
+        const r=byCon[`${m}_${c}`];return r?`${Number(r.estimate)>=0?'+':''}${Number(r.estimate).toFixed(2)}`:'—';
+      })
+    ]));
+  add(aside,'p','交互项 Γ = ΔM(r=1) − ΔM(r=0) 定义在正效用 V = −短缺 上：Γ < 0 表示开启市场反馈削弱或反转记忆收益。p 值为 14 个年度聚类的精确双侧符号翻转检验（2¹⁴=16,384）。','hint');
+}
+function draw(){
+  for(const id of ['tracks','filters','agents','detail','compare','quick'])$(id).replaceChildren();
+  $('filters').classList.toggle('scenario',['stress','depth','stream','transfer','disclosure','linkage','factorial','display'].includes(track));
+  for(const [k,n]of Object.entries(keyLabels))button($('tracks'),n,k===track,()=>{track=k;draw()});
+  if(track==='depth'){depthPanel();return}
+  if(track==='transfer'){transferPanel();return}
+  if(track==='disclosure'){disclosurePanel();return}
+  if(track==='linkage'){linkagePanel();return}
+  if(track==='factorial'){factorialPanel();return}
+  if(track==='display'){displayPanel();return}
+  if(track==='stream'){eventPanel();return}
+  if(track==='stress'){stressPanel();return}
+  orderBook()
+}
+draw();
+</script>
+</html>

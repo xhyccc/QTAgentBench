@@ -1,0 +1,5 @@
+model,scheduled,valid,missing,invalid,distinct,exact_fields,same_actions,masked
+gpt-6-luna,128,128,0,0,4,119,126,7
+mai-code-2,128,128,0,0,2,116,128,12
+gemini-4-neon,128,128,0,0,1,128,128,0
+grok-4.7,128,127,1,0,2,126,126,0

@@ -1,0 +1,16 @@
+id|short|role|step|form|endpoint|pages|action|feedback_or_handoff
+226|ProFinAgent|Research|D|Resource|Research|2,4|Plan tool calls for instrument analysis|Tool outputs and stored cases inform analysis
+228|Merger arbitrage|Research|S|Method|Research|4,5|Retrieve evidence on deals|Research reports feed a completion forecast
+172|AlphaAgent|Discovery|S|Method|Replay|2,6|Propose and implement factors|Historical tests guide refinement and portfolio evaluation
+213|FactorMiner|Discovery|S|Method|Research|2,4,9|Search with reusable skills|Factor scores and experience memory
+249|AlphaBench|Discovery|V|Resource|Research|5,6,8|Search factor expressions over multiple turns|Factor evaluation and search budget
+255|AlphaAgentEvo|Discovery|S|Method|Replay|4,6,9|Revise proposals through tool calls|Backtest feedback and portfolio comparison
+217|BacktestBench|Backtesting|V|Resource|Research|2,4,6|Translate rules into SQL and code|Validated retrieval feeds execution and metric scoring
+152|FinAgent|Trading|P|Method|Replay|2,6,7|Choose trades using multimodal intelligence|Reflection over past and current observations
+158|FinBen|Trading|V|Resource|Replay|4,6,23|Run FinMem on historical stocks|Sequential decisions and simulated returns
+161|FinCon|Trading|P|Method|Replay|2,5,26|Combine analyst messages into manager decisions|Portfolio state and verbal reinforcement
+221|FinWorld|Trading|V|Resource|Replay|5,8,26,27|Test LLM backbones in FinAgent|Historical trading evaluation; paper interface separately described
+225|BizFinBench.v2|Trading|V|Resource|Paper|4,7,13,24|Choose hourly trades or skips|Updated holdings and online data; simulated funds
+252|TiMi|Trading|P|Method|Live claim|2,4,6,7,8|Design and tune bots that execute at minute frequency|Bot feedback; live comparison, funding unresolved
+233|MarketSim|Simulation|D|Resource|Shared book|2,5,9|Submit orders as simulated participants|Matching changes shared quotes and available depth
+261|TwinMarket|Simulation|D|Resource|Shared book|2,33,41|Generate interacting investor decisions|Order-driven matching and updated market indicators

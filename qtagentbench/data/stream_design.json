@@ -1,0 +1,29 @@
+{
+  "status": "Continuous control. Regimes were calibrated retrospectively on development paths. Profile IDs preserve the original evaluated cells. Exposure is synthetic, not real trading.",
+  "seed": 19122685,
+  "development_seed": 19122686,
+  "events": 512,
+  "bucket": 16,
+  "parent_lots": 16,
+  "miss_ticks": 10,
+  "service_pct": 90,
+  "service_sensitivity": [80, 90, 95],
+  "paths": 1024,
+  "deep_paths": 4096,
+  "deep_markets": ["halt"],
+  "program_paths": 16,
+  "program_draws": 128,
+  "program_seed": 19122687,
+  "program_models": ["gpt-6-luna", "mai-code-2"],
+  "effort": "low",
+  "milestones": [1, 2, 5, 10, 16, 32, 64, 100, 128, 256, 512],
+  "market": {"vacuum": "p011", "halt": "p017", "reversal": "p021", "race": "p023"},
+  "exposure": ["mixed", "rotating", "full"],
+  "calibration": {
+    "candidates": ["steady", "thin", "wide", "sweep", "refill", "vacuum", "migration", "fee-flip", "halt", "drift", "reversal", "race", "feedback", "linked", "auction", "cascade"],
+    "paths": 1024,
+    "lower_pct": 5,
+    "upper_pct": 95,
+    "criterion": "Use full control with simultaneous noise and rotating one-field mismatches. On development seeds retain non-saturated Desk service in the inclusive range. Do not select on model responses or the performance direction."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "Post hoc overlap audit. The repeat cohort and the coverage panel are disjoint. Earlier five-draw pilots are not new observations; show a coverage sensitivity omitting the intersection.",
+  "source": "Both pilot trial journals and their schedules in the previous package, identified in recordings.json (previous_package_sha256 and prefix.sources) and high_k.json (base_manifests).",
+  "pilot_windows": ["2009-0-D", "2010-0-S", "2011-0-P", "2012-0-R", "2013-0-E", "2014-0-V", "2015-0-O", "2016-1-D", "2017-1-S", "2018-1-P", "2019-1-R", "2020-1-E", "2021-1-V", "2022-1-O"],
+  "overlap_prompt_sha256": {
+    "2012-0-R": "789ac2c6186ee2ab49229640105a9cea991c32984a59bdf645b6133aee80497b",
+    "2013-0-E": "dc5887a5e921ee7bb9f2d48da094511c9a46b87d8f78284fc0073c6a99446f0d",
+    "2016-1-D": "43cd311fe18bd60f9c27fa0a471b3e364fda3315a68b87e32b00263c8b1dac17",
+    "2018-1-P": "db3868cf13587821de11c985bf078c7d8371f51e5a6573370d45204de51396a5"
+  }
+}

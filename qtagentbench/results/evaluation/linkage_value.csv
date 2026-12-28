@@ -1,0 +1,9 @@
+model,view,cases,no_usable_query,initial_width,optimal_gain,blind_ceiling,largest_gain,delivered_gain,gain_hi
+gpt-6-luna,raw,64,0,358,209,190,162,200,200
+gpt-6-luna,net,64,0,358,209,190,162,188,188
+mai-code-2,raw,64,2,358,209,190,162,192,197
+mai-code-2,net,64,0,358,209,190,162,208,208
+gemini-4-neon,raw,64,2,358,209,190,162,204,209
+gemini-4-neon,net,64,0,358,209,190,162,209,209
+grok-4.7,raw,64,4,358,209,190,162,196,209
+grok-4.7,net,64,5,358,209,190,162,192,209

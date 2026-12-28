@@ -1,0 +1,94 @@
+id,title,pool,lexical_hit,decision
+2,High-dimensional latent panel quantile regression with an application to asset pricing,parent,0,No early LLM marker
+23,Market-GAN: Adding Control to Financial Market Data Generation with Semantic Context,parent,0,No early LLM marker
+31,EarnHFT: Efficient Hierarchical Reinforcement Learning for High Frequency Trading,parent,0,No early LLM marker
+33,MASTER: Market-Guided Stock Transformer for Stock Price Forecasting,parent,0,No early LLM marker
+34,From GARCH to Neural Network for Volatility Forecast,parent,0,No early LLM marker
+36,MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction,parent,0,No early LLM marker
+54,FactorGCL: A Hypergraph-Based Factor Model with Temporal Residual Contrastive Learning for Stock Returns Prediction,parent,0,No early LLM marker
+64,Logic-Q: Improving Deep Reinforcement Learning-based Quantitative Trading via Program Sketch-based Tuning,parent,0,No early LLM marker
+66,AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors,parent,0,No early LLM marker
+69,Langevin Multiplicative Weights Update with Applications in Polynomial Portfolio Management,parent,0,No early LLM marker
+75,Estimation of Out-of-Sample Sharpe Ratio for High Dimensional Portfolio Optimization,parent,0,No early LLM marker
+77,A Causal Perspective of Stock Prediction Models,parent,0,No early LLM marker
+78,Unleashing Expert Opinion From Social Media for Stock Prediction,parent,0,No early LLM marker
+83,Controllable Financial Market Generation with Diffusion Guided Meta Agent,parent,0,No early LLM marker
+87,Kronos: A Foundation Model for the Language of Financial Markets,recovery,1,"Market sequence model, not an LLM action loop"
+92,MARS: A Meta-Adaptive Reinforcement Learning Framework for Risk-Aware Multi-Agent Portfolio Management,parent,0,No early LLM marker
+108,Portfolio Analysis in High Dimensions with Tracking Error and Weight Constraints,parent,0,No early LLM marker
+122,Learning Multi-Agent Intention-Aware Communication for Optimal Multi-Order Execution in Finance,parent,0,No early LLM marker
+124,Mastering Stock Markets with Efficient Mixture of Diversified Trading Experts,recovery,0,No early LLM marker
+127,DoubleAdapt: A Meta-learning Approach to Incremental Learning for Stock Trend Forecasting,parent,0,No early LLM marker
+133,"PIXIU: A Comprehensive Benchmark, Instruction Dataset and Large Language Model for Finance",parent,1,LLM task benchmark without qualifying trading workflow
+135,TradeMaster: A Holistic Quantitative Trading Platform Empowered by Reinforcement Learning,parent,0,No early LLM marker
+136,Data-Dependent Bounds for Online Portfolio Selection Without Lipschitzness and Smoothness,parent,0,No early LLM marker
+138,Contrastive Learning and Reward Smoothing for Deep Portfolio Management,parent,0,No early LLM marker
+139,StockFormer: Learning Hybrid Trading Machines with Predictive Coding,parent,0,No early LLM marker
+140,Spotlight News Driven Quantitative Trading Based on Trajectory Optimization,parent,0,No early LLM marker
+141,Towards Generalizable Reinforcement Learning for Trade Execution,parent,0,No early LLM marker
+142,Deep Hashing-based Dynamic Stock Correlation Estimation via Normalizing Flow,parent,0,No early LLM marker
+147,FNSPID: A Comprehensive Financial News Dataset in Time Series,parent,1,News dataset and prediction
+150,MacroHFT: Memory Augmented Context-aware Reinforcement Learning On High Frequency Trading,parent,0,No early LLM marker
+152,"A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist",parent,1,include
+153,COMET: NFT Price Prediction with Wallet Profiling,parent,0,No early LLM marker
+155,Autonomous Sparse Mean-CVaR Portfolio Optimization,parent,0,No early LLM marker
+156,A Globally Optimal Portfolio for m-Sparse Sharpe Ratio Maximization,parent,0,No early LLM marker
+157,CausalStock: Deep End-to-end Causal Discovery for News-driven Multi-stock Movement Prediction,parent,1,LLM features rather than delegated action
+158,FinBen: A Holistic Financial Benchmark for Large Language Models,parent,1,include
+161,FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making,parent,1,include
+162,Automatic De-Biased Temporal-Relational Modeling for Stock Investment Recommendation,parent,0,No early LLM marker
+164,IMM: An Imitative Reinforcement Learning Approach with Predictive Representation Learning for Automatic Market Making,parent,0,No early LLM marker
+165,RSAP-DFM: Regime-Shifting Adaptive Posterior Dynamic Factor Model for Stock Returns Prediction,parent,0,No early LLM marker
+168,Generative Learning for Financial Time Series with Irregular and Scale-Invariant Patterns,recovery,0,No early LLM marker
+172,AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay,parent,1,include
+176,Learning Universal Multi-level Market Irrationality Factors to Improve Stock Return Forecasting,parent,0,No early LLM marker
+178,Pre-training Time Series Models with Stock Data Customization,parent,0,No early LLM marker
+180,VideoConviction: A Multimodal Benchmark for Human Conviction and Stock Market Recommendations,parent,1,Human recommendation benchmark
+181,CAMEF: Causal-Augmented Multi-Modality Event-Driven Financial Forecasting by Integrating Time Series Patterns and Salient Macroeconomic Announcements,parent,1,Forecasting with event inputs
+183,LOB-Bench: Benchmarking Generative AI for Finance - an Application to Limit Order Book Data,parent,1,LOB diagnostics rather than an LLM policy
+184,AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning,parent,0,No early LLM marker
+185,Multi-Scale Temporal Neural Network for Stock Trend Prediction Enhanced by Temporal Hyepredge Learning,parent,0,No early LLM marker
+186,Linear Trading Position with Sparse Spectrum,parent,0,No early LLM marker
+187,Dynamic Higher-Order Relations and Event-Driven Temporal Modeling for Stock Price Forecasting,parent,0,No early LLM marker
+188,AlphaGAT: A Two-Stage Learning Approach for Adaptive Portfolio Selection,parent,0,No early LLM marker
+189,COGRASP: Co-Occurrence Graph Based Stock Price Forecasting,parent,0,No early LLM marker
+190,Asset Pricing with Contrastive Adversarial Variational Bayes,parent,0,No early LLM marker
+193,CoFinDiff: Controllable Financial Diffusion Model for Time Series Generation,parent,0,No early LLM marker
+194,Enhancing Portfolio Optimization via Heuristic-Guided Inverse Reinforcement Learning with Multi-Objective Reward and Graph-based Policy Learning,parent,0,No early LLM marker
+195,MarS: a Financial Market Simulation Engine Powered by Generative Foundation Model,parent,0,No early LLM marker
+196,An Online Learning Theory of Trading-Volume Maximization,recovery,0,No early LLM marker
+197,Bayesian Robust Financial Trading with Adversarial Synthetic Market Data,parent,0,No early LLM marker
+204,AlphaForgeBench: Benchmarking End-to-End Trading Strategy Design with Large Language Models,parent,1,"Strategy code generation, not a demonstrated iterative strategy agent"
+205,FineFT: Efficient and Risk-Aware Ensemble Reinforcement Learning for Futures Trading,parent,0,No early LLM marker
+207,Towards Event-Aware Forecasting in DeFi: Insights from On-chain Automated Market Maker Protocols,parent,0,No early LLM marker
+208,FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing,parent,1,Text-paired data resource
+210,{GS-Fuse}: Granger-Supervised Gated Fusion and Multi-Granularity Alignment for Event-Driven Financial Forecasting,parent,1,Multimodal forecasting
+213,FactorMiner: A Self-Evolving Agent with Skills and Experience Memory for Financial Alpha Discovery,parent,1,include
+217,BacktestBench: Benchmarking Large Language Models for Automated Quantitative Strategy Backtesting,parent,1,include
+218,Integrating Inductive Biases in Transformers via Distillation for Financial Time Series Forecasting,parent,0,No early LLM marker
+221,FinWorld: An All-in-One Open-Source Platform for End-to-End Financial AI Research and Deployment,parent,1,include
+222,FinStressTS: A Parametric Synthetic Benchmark for Time-Series Forecasting in Finance,parent,0,No early LLM marker
+225,BizFinBench.v2: Towards Reliable LLMs in Finance via Real-User Data and Offline/Online Bilingual Evaluation,parent,1,include
+226,"Towards Professional-Grade Financial Agents: Benchmarking, Tooling, and Structured Reasoning",parent,1,include
+227,Signature-Informed Transformer for Asset Allocation,parent,0,No early LLM marker
+228,Global Merger-Arbitrage Forecasting with Language Models,parent,1,include
+229,Decision-focused Sparse Tangent Portfolio Optimization,parent,0,No early LLM marker
+233,MarketSim: Simulating Stock Markets with Large-Scale Generative Agents,parent,1,include
+234,The Label Horizon Paradox: Rethinking Supervision Targets in Financial Forecasting,parent,0,No early LLM marker
+237,A Linearly Convergent Proximal Subgradient Algorithm for Sparse Portfolio Optimization with Transaction Cost,parent,0,No early LLM marker
+238,Position: Evaluating LLMs in Finance Requires Explicit Bias Consideration,parent,1,Position paper without an evaluated agent
+239,Dual-Adversarial Dynamic Variational Asset Pricing with Adaptive Spatio-Temporal Feature Clustering for Portfolio Recommendation,parent,0,No early LLM marker
+241,Vector-Quantized Discrete Latent Factors Meet Financial Priors: Dynamic Cross-Sectional Stock Ranking Prediction for Portfolio Construction,parent,0,No early LLM marker
+242,TransAlpha: Lightweight Design Empowers Stock Return Forecasting,parent,1,Return forecasting
+244,DiffLOB: Diffusion Models for Counterfactual Generation in Limit Order Books,parent,0,No early LLM marker
+249,AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining,recovery,1,include
+250,CTBench: Cryptocurrency Time Series Generation Benchmark,recovery,0,No early LLM marker
+251,Reasoning on Time-Series for Financial Technical Analysis,parent,1,"Reasoned sequence forecast, followed by portfolio construction"
+252,Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading,parent,1,include
+255,AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning,recovery,1,include
+257,AlphaSAGE: Structure-Aware Alpha Mining via GFlowNets for Robust Exploration,recovery,1,"GFlowNet policy, LLM comparator only"
+259,Robust Reinforcement Learning in Finance: Modeling Market Impact with Elliptic Uncertainty Sets,parent,0,No early LLM marker
+260,OPHR: Mastering Volatility Trading with Multi-Agent Deep Reinforcement Learning,parent,0,No early LLM marker
+261,TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets,parent,1,include
+263,Online Portfolio Selection with ML Predictions,parent,0,No early LLM marker
+266,Distributional Adversarial Attacks and Training in Deep Hedging,parent,0,No early LLM marker

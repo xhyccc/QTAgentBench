@@ -1,0 +1,39 @@
+guide,item,topic,location,evidence_or_decision,status
+PRISMA-ScR,1,Identification,Title and subtitle,Scoping review and benchmark,reported
+PRISMA-ScR,2,Summary,Abstract,Integrated ACM abstract summarizing formal bounds review counts and benchmark findings; full search criteria and charting in Section 3,partial
+PRISMA-ScR,3,Rationale,Sections 1-2,Distinguish actions and private records from counterfactual opportunities faced by subsequent participants,reported
+PRISMA-ScR,4,Questions,Section 3 Table 1,Seven research questions mapped to admissible evidence cohorts,reported
+PRISMA-ScR,5,Protocol,Section 3 and Section 6,protocol.txt is an unregistered working record with dated amendments; nested analysis exploratory,reported
+PRISMA-ScR,6,Eligibility,Sections 2.2 and 3.1,protocol.txt and data/screening.csv distinguish delegated agent discretion from fixed rules,reported
+PRISMA-ScR,7,Information sources,Section 3.1 and Appendix A,data/queries.csv and supplementary logs; dated flagship panel with unavailable indexes noted,reported
+PRISMA-ScR,8,Search,Section 3.1 and Appendix A,scripts/search.py and data/queries.csv archive exact requests and title expressions,reported
+PRISMA-ScR,9,Source selection,Section 3.1 Figure 4 and Appendix A,data/agent_screen.csv data/full_text_screen.csv and data/unmarked_audit.psv; AI-assisted screen pending human adjudication,reported
+PRISMA-ScR,10,Charting process,Section 3 and Appendix A,data/codes.psv data/agent_codes.psv data/feedback_audit.psv and scripts/review_summary.py; non-exclusive extraction archived in data/agent_crosscode.psv,reported
+PRISMA-ScR,11,Variables,Sections 2-3 and README.txt,Codebook plus scripts/operations_audit.py and scripts/review_summary.py; unassessed fields distinguished from negatives,reported
+PRISMA-ScR,12,Appraisal methods,Section 3.1,No formal study-level risk-of-bias instrument; missingness and coding bounds reported instead,optional_not_done
+PRISMA-ScR,13,Synthesis approach,Section 3,Report-level counts temporal/venue trends and tightened completion bounds; no pooling of returns or overlapping cohorts,reported
+PRISMA-ScR,14,Selection results,Section 3.1 Figure 4,data/screening.csv and data/retrieval.csv; distinct first and nested 93-text pools share 85 parent reports,reported
+PRISMA-ScR,15,Source characteristics,Section 3 and Appendix A,data/evidence.csv data/agent_evidence.csv and Table 3/Appendix A tables; reports are not unique strategies,reported
+PRISMA-ScR,16,Appraisal results,Section 3.1,No formal appraisal conducted,optional_not_done
+PRISMA-ScR,17,Individual source results,Section 3 and Appendix A,data/operations_audit.psv data/overlap_audit.psv and Appendix A Table A.2 preserve exact PDF page locators,reported
+PRISMA-ScR,18,Summary results,Section 3 and Appendix A,data/review_sensitivity.csv and generated/*.tex tables separate primary and non-exclusive counts,reported
+PRISMA-ScR,19,Evidence synthesis,Sections 3-6,Formal identification bounds linked directly to scoping counts and QTAgentBench counterfactual tests,reported
+PRISMA-ScR,20,Limitations,Section 6,Missing texts and 50.1 pp journal gap; venue selection; unresolved author histories; AI-assisted judgments pending human adjudication,reported
+PRISMA-ScR,21,Implications,Sections 3.4 and 6,Four design principles for deployment-grade trading benchmarks and paired counterfactual protocols,reported
+PRISMA-ScR,22,Funding,Author confirmation required,Funding of included sources not charted systematically; review support and funder role not supplied by authors,unresolved
+PRISMA-S,1,Databases and platforms,Section 3.1 and Appendix A,data/queries.csv data/journals/queries.csv data/webconf/queries.csv data/nlp_queries.csv,reported
+PRISMA-S,2,Multi-database interfaces,Section 3.1,Sources queried individually rather than through a combined database interface,not_used
+PRISMA-S,3,Study registries,Section 3.1,No registry search in this publication-based map,not_used
+PRISMA-S,4,Online sources and browsing,Section 3.1 and Appendix A,Official proceedings indexes and program lists; software search logged separately in data/qt_resources/queries.csv,reported
+PRISMA-S,5,Citation searching,Section 3 and Appendix A,No systematic backward or forward citation search; named external comparisons are purposive,not_used
+PRISMA-S,6,Contacts,Section 3,No author contact campaign,not_used
+PRISMA-S,7,Other discovery,Section 3.1 and protocol.txt,data/rescan_log.csv and data/targeted_retrieval.psv; unlinked leads kept outside dated screens,reported
+PRISMA-S,8,Search expressions,Section 3 and Appendix A,scripts/search.py scripts/rescan.py scripts/nlp_search.py scripts/venue_search.py scripts/review_sensitivity.py,reported
+PRISMA-S,9,Limits,Section 3.1 and protocol.txt,Venue panel and date window; title-only discovery and KDD ranked retrieval limit; abstracts and author copies separated,reported
+PRISMA-S,10,Filters,Section 3.1,Local study-specific expressions documented in scripts; no externally validated methodological filter,reported
+PRISMA-S,11,Prior strategies,Section 3,No adapted published search strategy claimed,not_used
+PRISMA-S,12,Updates,Section 3.1 and protocol.txt,Supplementary retrieval and robustness checks rather than a harmonized rerun of the original screen,reported
+PRISMA-S,13,Dates,Section 3 and protocol.txt,December 16 search; December 17 comparisons; December 18 software; December 23 targeted checks; December 24 synthesis and factorial,reported
+PRISMA-S,14,Search review,Section 3.1,No independent information-specialist review of search strategy,not_done
+PRISMA-S,15,Record counts,Section 3 Figure 4 and Appendix A,data/queries.csv and data/coverage.csv; software and supplementary searches keep separate denominators,reported
+PRISMA-S,16,Deduplication,Section 3.1,DOI and normalized titles; no inference of independent strategies from unique report identifiers,reported

@@ -1,0 +1,126 @@
+{
+  "design_sha256": "5909dcff692ce71302738fc47670aef879167682d5a4d438f4300e739829d368",
+  "blocks_sha256": "99e945dfb713a6a52546fbd5deb53c63262637ee494c7a13da867f758c8b45d3",
+  "coverage": [
+    {
+      "symbol": "AMZN",
+      "before_open": 0,
+      "at_or_after_close": 0,
+      "regular_rows": 57515,
+      "first_minute_rows": 382,
+      "last_minute_rows": 1019,
+      "occupied_minutes": 390,
+      "half_hour_rows": [
+        5024,
+        5779,
+        5016,
+        3699,
+        3034,
+        4168,
+        4379,
+        3237,
+        4606,
+        3161,
+        2542,
+        5210,
+        7660
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "before_open": 0,
+      "at_or_after_close": 0,
+      "regular_rows": 118497,
+      "first_minute_rows": 710,
+      "last_minute_rows": 1223,
+      "occupied_minutes": 390,
+      "half_hour_rows": [
+        14205,
+        11436,
+        8321,
+        9048,
+        7675,
+        7127,
+        5348,
+        4927,
+        6552,
+        7048,
+        6510,
+        10917,
+        19383
+      ]
+    },
+    {
+      "symbol": "GOOG",
+      "before_open": 0,
+      "at_or_after_close": 0,
+      "regular_rows": 49482,
+      "first_minute_rows": 715,
+      "last_minute_rows": 626,
+      "occupied_minutes": 390,
+      "half_hour_rows": [
+        5801,
+        4616,
+        4139,
+        3827,
+        2674,
+        2651,
+        2763,
+        2191,
+        3009,
+        3053,
+        3252,
+        3845,
+        7661
+      ]
+    },
+    {
+      "symbol": "INTC",
+      "before_open": 0,
+      "at_or_after_close": 0,
+      "regular_rows": 404986,
+      "first_minute_rows": 5410,
+      "last_minute_rows": 4195,
+      "occupied_minutes": 390,
+      "half_hour_rows": [
+        58664,
+        33442,
+        21772,
+        31063,
+        26698,
+        31841,
+        28185,
+        21784,
+        24868,
+        13734,
+        26443,
+        32412,
+        54080
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "before_open": 0,
+      "at_or_after_close": 0,
+      "regular_rows": 411409,
+      "first_minute_rows": 1376,
+      "last_minute_rows": 3859,
+      "occupied_minutes": 390,
+      "half_hour_rows": [
+        43134,
+        47046,
+        26606,
+        36218,
+        22704,
+        27614,
+        23469,
+        21426,
+        20419,
+        22246,
+        18657,
+        39659,
+        62211
+      ]
+    }
+  ]
+}

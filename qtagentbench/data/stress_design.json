@@ -1,0 +1,25 @@
+{
+  "status": "Paired execution. Window criteria were defined retrospectively and do not use model outputs.",
+  "seed": 19122681,
+  "splits": {"dev": [2003, 2008], "test": [2009, 2022]},
+  "steps": {
+    "D": "Release revision and delivery race",
+    "S": "Cross-market signal disagreement",
+    "P": "Robust integer hedge",
+    "R": "Margin call and concentration surcharge",
+    "E": "Participation after trade corrections",
+    "V": "Purged walk-forward strategy choice",
+    "O": "Recovery after cancel and replace"
+  },
+  "window_starts": [0, 120],
+  "days": 12,
+  "flows": ["withdrawal", "refill"],
+  "cell": ["search", 1, 1],
+  "presentation": "Unassisted sizing and two-venue search from raw quotes. Correct skew, resequence deliveries, deduplicate and reject close distractors. Identical first observations across flows.",
+  "selection": "Keep both flows together only when the reference quantity has multiple feasible splits, the rival loss differs between flows and at least two of the four faulty readers miss the exact plan. Never use agreement with the sampled language models.",
+  "shortcuts": ["raw-clock", "base-only", "top-only", "greedy"],
+  "min_shortcut_errors": 2,
+  "models": ["gpt-6-luna", "mai-code-2"],
+  "effort": "low",
+  "prefix_draws": 5
+}

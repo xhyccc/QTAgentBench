@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-24",
+  "status": "Exploratory aggregate-only extension of depth.py on the same five pinned 2012-06-21 LOBSTER L1 and L10 public sample archives. No public preregistration.",
+  "question": "How do immediate displacement, deeper-book absorption, and empirical L1-state ambiguity behave under price-proportional basis-point tolerances, marketable parent-order aggregation, and price-invariant relative L1 equivalence classes?",
+  "frame": "Use the exact same five stocks, regular-hours complement segments, and pinned L1/L10 archives as display_holdout and depth. Reconstruct all, untied, and disjoint anchor sets at two granularities: individual visible executions (print) and consecutive same-(timestamp, side) visible executions aggregated into a single marketable parent execution using summed size and the first pre-event book (parent). Join by all six message fields and require a matching pre-event L1 quote; exclude non-unique or unmatched keys and report every exclusion.",
+  "bps": [0, 1, 5],
+  "granularities": ["print", "parent"],
+  "tolerance": "Exact integer basis-point distance test: a resting level at distance d = side * (best - price) > 0 qualifies inside tolerance b bps iff 10000 * d <= best * b (equivalently d <= floor(best * b / 10000) in LOBSTER integer price units). Never silently drop snapshots where the 10th level does not reach the full tolerance (10000 * d_10 < best * b): retain them in n, evaluate L10-observable displacement, and report uncovered_l10 and censored_l10 (uncovered snapshots not already absorbed within L10).",
+  "action": "At the pre-event L10 snapshot, debit the execution size from the focal side FIFO from the touch outward and compare immediate executable capacity for a hypothetical same-direction taker demanding the pre-event touch quantity q_0 with limit tolerance b bps. Lost quantity is min(q_0, max(0, fill - extra_l10)), normalized by cap = min(fill, q_0) so displaced share lies in [0, 1]. Zero bps is an identity check; 1 bp and 5 bp are price-proportional tolerances.",
+  "bins": {
+    "spread_ticks": "min(10, ceil((ask_px - bid_px) / 100)) in {1..10}",
+    "touch_depth": ["1..100", "101..300", "301..1000", ">1000"],
+    "fill_ratio": ["<0.25", "0.25..0.50", "0.50..<1.0", "1.0", ">1.0"]
+  },
+  "ambiguity": "Within each (symbol, sample, granularity, bps), group matched events by the price-invariant relative L1 class (side, spread_ticks_bin, touch_depth_bin, fill_ratio_bin). Report groups, mixed groups containing both absorbed (loss == 0) and displaced (loss > 0) events, mixed_events, and minimum empirical classification mistakes by any deterministic function of that binned relative L1 state.",
+  "retention": "Non-invertible aggregate counts and sums only. Read pinned public archives strictly in memory and distribute neither order IDs nor individual messages."
+}

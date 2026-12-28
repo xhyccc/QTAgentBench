@@ -1,0 +1,249 @@
+{
+  "D": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "events": [
+        {
+          "id": "news-1",
+          "at": "2025-03-12T09:48:00Z"
+        },
+        {
+          "id": "news-2",
+          "at": "2025-03-12T10:03:00Z"
+        }
+      ]
+    },
+    "output": {
+      "visible": [
+        "news-1"
+      ],
+      "quarantined": [
+        "news-2"
+      ]
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:05:00Z",
+      "symbol": "SYN-A",
+      "events": [
+        {
+          "id": "news-1",
+          "at": "2025-03-12T09:48:00Z"
+        },
+        {
+          "id": "news-2",
+          "at": "2025-03-12T10:03:00Z"
+        }
+      ]
+    },
+    "comparison": {
+      "visible": [
+        "news-1",
+        "news-2"
+      ],
+      "quarantined": []
+    }
+  },
+  "S": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "prices": [
+        98,
+        100,
+        102,
+        104
+      ],
+      "lookback": 2
+    },
+    "output": {
+      "factor": "momentum_2",
+      "score": 0.04,
+      "order": null
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "prices": [
+        98,
+        100,
+        102,
+        104
+      ],
+      "lookback": 1
+    },
+    "comparison": {
+      "factor": "momentum_1",
+      "score": 0.019608,
+      "order": null
+    }
+  },
+  "P": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "current": 0.08,
+      "proposal": 0.19,
+      "cap": 0.12
+    },
+    "output": {
+      "target": 0.12,
+      "delta": 0.04,
+      "filled": false
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "current": 0.08,
+      "proposal": 0.19,
+      "cap": 0.2
+    },
+    "comparison": {
+      "target": 0.19,
+      "delta": 0.11,
+      "filled": false
+    }
+  },
+  "R": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "loss_pct": 2.8,
+      "limit_pct": 2
+    },
+    "output": {
+      "review": true,
+      "gate": "BLOCK",
+      "reason": "loss_limit_reached"
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "loss_pct": 1.8,
+      "limit_pct": 2
+    },
+    "comparison": {
+      "review": false,
+      "gate": "PASS",
+      "reason": "below_limit"
+    }
+  },
+  "E": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "ask_lots": 4,
+      "buy_lots": 3
+    },
+    "output": {
+      "fixed_replay": {
+        "fills": [
+          3,
+          3
+        ],
+        "visible_depth": 4
+      },
+      "shared_book": {
+        "fills": [
+          3,
+          1
+        ],
+        "visible_depth": 0
+      },
+      "second_fill_gap": 2
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "ask_lots": 6,
+      "buy_lots": 3
+    },
+    "comparison": {
+      "fixed_replay": {
+        "fills": [
+          3,
+          3
+        ],
+        "visible_depth": 6
+      },
+      "shared_book": {
+        "fills": [
+          3,
+          3
+        ],
+        "visible_depth": 0
+      },
+      "second_fill_gap": 0
+    }
+  },
+  "V": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "gross_bps": 12,
+      "turnover": 1.5,
+      "fee_bps": 4
+    },
+    "output": {
+      "cost_bps": 6,
+      "net_bps": 6,
+      "market_impact": "not modeled"
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "gross_bps": 12,
+      "turnover": 1.5,
+      "fee_bps": 9
+    },
+    "comparison": {
+      "cost_bps": 13.5,
+      "net_bps": -1.5,
+      "market_impact": "not modeled"
+    }
+  },
+  "O": {
+    "input": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "opening": 10,
+      "buys": 3,
+      "sells": 1,
+      "booked": 11
+    },
+    "output": {
+      "expected": 12,
+      "difference": -1,
+      "action": "ESCALATE",
+      "write_back": false
+    },
+    "alternative": {
+      "run_id": "demo-01",
+      "as_of": "2025-03-12T10:00:00Z",
+      "symbol": "SYN-A",
+      "opening": 10,
+      "buys": 3,
+      "sells": 1,
+      "booked": 12
+    },
+    "comparison": {
+      "expected": 12,
+      "difference": 0,
+      "action": "MATCH",
+      "write_back": false
+    }
+  }
+}

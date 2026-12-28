@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-21",
+  "status": "Matched extension requested after the two-model analysis. Internal protocol, not a public preregistration.",
+  "models": ["gemini-4-neon", "grok-4.7"],
+  "effort": "low",
+  "order_seed": 21122601,
+  "program_seed": 21122602,
+  "order_requests": 7168,
+  "controller_requests": 256,
+  "orders": "Use exactly the seven high_k.json roots, both hidden flows and the same search-11 task. Collect 128 fresh attempts per start and model, never importing the unrelated four-ticket pilot. Randomize the 28 jobs within each draw. A rejection ends the episode. At most two requests per attempt.",
+  "controllers": "For each model compile 128 programs from the same dispatch.txt in separate sessions. Randomize model order within draw. Replay each proposal locally on the same first 16 test paths in each of the four stream_design.json regimes. Keep the three boundary probes separate from service.",
+  "comparison": "Present all four configurations together; no score-based selection. The historical pair used the same inputs and effort in an earlier collection window. The two waves were not randomized against one another. Do not attribute cross-wave differences solely to model family or assume independent provider draws.",
+  "endpoints": "Primary: full order pass fraction and service (zero rejections and at least 461 of 512 lots by expiry). Report exact pass@k and pass^k within start, k=1..128. Preserve complete windows and both flows when resampling; cross program and path resamples for service. Include earlier nested checks, within-window paired outcomes and error types. No pooled ranking, no significance tests.",
+  "missing": "No retries, answer transfer, or model substitution. Missing replies stay unknown unless an earlier decision rules out success. Invalid returned formats fail. Report bounds on all scheduled slots. Count each started but interrupted slot conservatively in the request cap."
+}

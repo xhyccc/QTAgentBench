@@ -1,0 +1,23 @@
+{
+  "name": "factorial-ledger",
+  "purpose": "Pre-specified structured-ledger memory ablation arm (m=1_ledger) paired with the sealed 2x2 factorial (m=0, m=1_text) on the exact same 28 test episodes (14 calendar years, 2009-2022) and 4 frontier services.",
+  "base_design": "factorial_design.json",
+  "arm": "m1_ledger",
+  "order_seed": 20261226,
+  "effort": "low",
+  "timeout": 180,
+  "models": [
+    "gpt-6-luna",
+    "mai-code-2",
+    "gemini-4-neon",
+    "grok-4.7"
+  ],
+  "ledger_fields": [
+    "cum_submitted",
+    "cum_fills",
+    "steps_hit",
+    "last_agg",
+    "last_widen",
+    "last_fill_ratio"
+  ]
+}

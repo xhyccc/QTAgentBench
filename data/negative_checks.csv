@@ -1,0 +1,13 @@
+id,year,name,focal_work,author_id,count,example,work
+34,2024,Haoren Zhu,https://openalex.org/W4393160077,https://openalex.org/A5005844143,4,Influential Recommender System,https://openalex.org/W4385270569
+138,2023,Yun-Hsuan Lien,https://openalex.org/W4385767727,https://openalex.org/A5086878898,4,Parametric Dimension Reduction by Preserving Local Structure,https://openalex.org/W4312587779
+138,2023,Yuan-Kui Li,https://openalex.org/W4385767727,https://openalex.org/A5003239938,1,Style-Structure Disentangled Features and Normalizing Flows for Diverse Icon Colorization,https://openalex.org/W4312238466
+157,2024,Yuebo Sun,https://openalex.org/W4415797765,https://openalex.org/A5166012958,0,,
+157,2024,Yuxin Lin,https://openalex.org/W4415797765,https://openalex.org/A5166012959,0,,
+189,2025,Zhengze Li,https://openalex.org/W4414360259,https://openalex.org/A5018105688,5,Resource-efficient Federated Learning for Large-scale Model Training,https://openalex.org/W4404501825
+226,2026,Cheng Huang,https://openalex.org/W7238606337,https://openalex.org/A5163393212,0,,
+226,2026,Ranran Wang,https://openalex.org/W7238606337,https://openalex.org/A5163415337,0,,
+226,2026,Yong Li,https://openalex.org/W7238606337,https://openalex.org/A5163582800,0,,
+241,2026,Jae Wook Song,https://openalex.org/W7161177893,https://openalex.org/A5136182408,0,,
+242,2026,Xiao Yang,https://openalex.org/W7213414291,https://openalex.org/A5141129209,0,,
+259,2025,Shaocong Ma,https://openalex.org/W4416617075,https://openalex.org/A5002089057,9,Stochastic Optimization Methods for Policy Evaluation in Reinforcement Learning,https://openalex.org/W4400555262

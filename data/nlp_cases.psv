@@ -1,0 +1,19 @@
+id|key|name|track|pdf_pages|mechanism|boundary
+2024.emnlp-main.63|crypto|CryptoTrade|EMNLP 24|3,4|Reflect on recent trading actions|Returns and Sharpe do not establish market response
+2024.findings-acl.233|fama|FAMA|Findings ACL 24|3,5|Neural-symbolic factor search|A change to the factor pool is not a trade
+2025.acl-long.126|investor|InvestorBench|ACL 25|4,5|Buy, sell or hold with a daily P&L reward|A portfolio reward need not change the public tape
+2025.emnlp-industry.55|analytics|Portfolio analytics|EMNLP Industry 25|1,5|JPMorgan team tests answers to 100 curated questions|Analytics accuracy is not order execution
+2025.naacl-short.11|strux|STRUX|NAACL Short 25|3|Earnings facts support a decision and justification|Adjacent language task, not evidence of fills
+2025.findings-acl.716|flag|FLAG-Trader|Findings ACL 25|3,4|Discrete buy, hold and sell decisions|Action labels alone do not identify impact
+2025.findings-emnlp.294|arena|Agent Trading Arena|Findings EMNLP 25|2,3,5|Bid-ask interaction determines virtual prices|Endogenous simulation, not external-market validation
+2025.findings-emnlp.945|quant|QuantAgents|Findings EMNLP 25|3,4,8,9,27|Analyst meetings and a live-labeled comparison in mainland China and Hong Kong|No independently reconciled cash P&L established
+2025.findings-emnlp.972|survey|Finance agent survey|Findings EMNLP 25|1,3|Survey connecting research and deployment|Context only; not an independent trial
+2025.findings-emnlp.1005|strategy|Strategy finding|Findings EMNLP 25|3,4|Historical testing of generated alpha factors|Historical metrics, not funded deployment
+2026.acl-long.538|cognitive|Cognitive alpha mining|ACL 26|5,6,9|Code evolution and excess return evaluation|Live testing described as future work
+2026.acl-demo.7|qfin|QFinZero|ACL Demo 26|3,4|Standardized query and execution interfaces|Broker connection is a capability
+2026.eacl-long.141|carag|CARAG|EACL 26|3,5|Retrieve context and forecast post-call return signs|A forecast does not specify position or fill
+2026.findings-acl.456|quanter|AlphaQuanter|Findings ACL 26|4|Tool-augmented trading policy with explicit backtesting protocol|Backtest parameters are simulator choices
+2026.findings-acl.2006|style|Trading-style switching|Findings ACL 26|3,4|Counterfactual ledger tracks an alternative style|Portfolio counterfactual is distinct from market response
+2026.findings-emnlp.971|costs|TradeLens|Findings EMNLP 26|4,5,6,16|Replay and accounting for inference, infrastructure and trading costs|Modeled costs do not establish realized net cash profit
+2026.findings-emnlp.2258|gym|OpenFinGym|Findings EMNLP 26|2,6,13|Local or broker paper engine with persistent state|Neither paper route establishes real capital
+2026.findings-aacl.57|memory|Episodic memory|Findings IJCNLP-AACL 26|3,5,9|Episodic retrieval in historical decisions|Authors flag missing slippage, fees and latency

@@ -1,0 +1,13 @@
+date,url,selector,parsed,hits
+2026-12-16,https://kdd.org/kdd2023/research-track-papers/,h5,313,3
+2026-12-16,https://kdd.org/kdd2023/ads-track-papers/,h5,183,5
+2026-12-16,https://kdd.org/kdd2024/research-track-papers/,td strong,762,5
+2026-12-16,https://kdd.org/kdd2024/applied-data-science-track-papers/,td strong,302,3
+2026-12-16,https://www.kdd.org/kdd2025/research-track-papers-2/,td strong,552,8
+2026-12-16,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/,td strong,155,3
+2026-12-16,https://www.kdd.org/kdd2025/datasets-and-benchmarks-track-papers-2/,td strong,64,1
+2026-12-16,https://kdd2026.kdd.org/papers/,cycle arrays,1415,34
+2026-12-16,https://neurips.cc/virtual/2026/papers.html,"li a[href*=""/poster/""]",9141,17
+2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2024,"a[href*=""-Abstract""]",2260,1
+2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2025,"a[href*=""-Abstract""]",3703,2
+2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2026,"a[href*=""-Abstract""]",5351,13

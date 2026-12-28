@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23",
+  "status": "Internal amendment after the seven-window experiment; not a public preregistration. Freeze before asking any model about this panel. Keep the 128-draw estimand separate.",
+  "models": ["gpt-6-luna", "mai-code-2", "gemini-4-neon", "grok-4.7"],
+  "effort": "low",
+  "flow_seed": 23122601,
+  "order_seed": 23122602,
+  "pair_seed": 23122610,
+  "boundary_year": 2023,
+  "windows": 134,
+  "boundary_pairs": 14,
+  "ceiling": 1184,
+  "coverage": "Use every test window outside high_k.json. Randomize one hidden flow per window, balanced within function to one and exactly overall. All four models see that flow. One fresh episode per model and window. This is coverage of a fixed bank, not 128 draws, a sample of all market dates or a test of training-set novelty.",
+  "boundary": "Separately form two matched pairs per function on disjoint 12-observation windows in 2023. These are designed interventions, including edited signal inputs; not observed trades. One sizing input separates a mandatory zero from exactly one lot. Require correct mandate, total and split in both. Collect commitments only, no second requests. Measure positive attempted size on a zero case, false zero on a one case, invalid schema, both-correct and missing bounds.",
+  "allocation": "Independently shuffle the 134 windows and 28 boundary cases together, then the four models within each case. Start in that order on up to four workers, without a barrier. No batching, tool use, answer sharing, sample replacement or retries. Each SDK session sees only its synthetic case and, when admitted on a coverage window, the resulting receipt.",
+  "outcomes": "Primary for coverage: the unchanged end-to-end full pass fraction; primary for a boundary pair: both commitments exact. Report all four configurations. Secondary: exact commitment, private report and executed recovery agreement; preserve strict failures. Report all six within-coverage model differences, not just the best. Show missing-reply bounds, leave-one-year-out ranges and descriptive pointwise 95% percentile envelopes from 20,000 paired year resamples, weighting observations equally. Treat the two 2023 examples per function descriptively. No significance decisions or pooled ranking.",
+  "missing": "A missing answer is unknown unless a returned commitment already precludes success. A known failure in either member precludes joint success. If interrupted, retain every started slot, mark unreturned calls missing before resuming, never reissue them. No change to the roster based on results."
+}

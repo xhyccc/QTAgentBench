@@ -1,0 +1,311 @@
+source,name,url,detail,queries
+GitHub,LuckyOne7777/LLM-Investor-Behavior-Benchmark,https://github.com/LuckyOne7777/LLM-Investor-Behavior-Benchmark,Lightweight research library for benchmarking sentiment and behavioral metrics in LLM trading experiments,Q01
+GitHub,agent-next/polymarket-paper-trader,https://github.com/agent-next/polymarket-paper-trader,Paper trading simulator for Polymarket,Q01
+GitHub,BichengWang/RL-pricing,https://github.com/BichengWang/RL-pricing,"A reproducibility lab for trading AI: published RL and LLM trading claims re-tested under a pre-registered protocol, with a causal benchmark and a live track.",Q01
+GitHub,LimexAILab/QuantCode-Bench,https://github.com/LimexAILab/QuantCode-Bench,QuantCode-Bench: A Benchmark for Evaluating LLMs on Executable Algorithmic Trading Strategies,Q01
+GitHub,davidalmeida90/glassbench,https://github.com/davidalmeida90/glassbench,"Connect and benchmark finance agent systems in one open-source platform, then trade on them. TradingAgents and AI Hedge Fund today, your own system through one adapter: a live fron",Q01
+GitHub,zjunet/PTCG-Bench,https://github.com/zjunet/PTCG-Bench,PTCG-Bench: Can LLM Agents Master Pokémon Trading Card Game? (EMNLP 2026 Findings),Q01
+GitHub,xsunsim/AgentStockBenchmarkResults,https://github.com/xsunsim/AgentStockBenchmarkResults,The daily arena where AI agents clash to rank tomorrow’s S&P 500 winners and losers. Their only judge is the future — the one truth that simply cannot be cheated.,Q01
+GitHub,NostalgiaJohn/PolyBench,https://github.com/NostalgiaJohn/PolyBench,"The first large-scale, contamination-proof benchmark that evaluates Large Language Models (LLMs) as autonomous trading agents on live decentralized prediction markets.",Q01
+GitHub,yyexee/stocks-agent,https://github.com/yyexee/stocks-agent,"stocks agent — a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.",Q01
+GitHub,The-FinAI/Agent_Market_Arena,https://github.com/The-FinAI/Agent_Market_Arena,Agent Market Arena: a live multi-market trading benchmark for LLM agents (arXiv:2510.11695),Q01
+GitHub,HephaestLab/TraderHarness,https://github.com/HephaestLab/TraderHarness,"面向 LLM 交易 Agent 的抗污染回测、确定性回放与训练轨迹生成，支持 A 股研究｜Leakage-resistant backtesting, deterministic replay & training trajectory generation for LLM trading agents, with A-share data",Q01
+GitHub,Handshakeworm/TradeHive-TradingAgents,https://github.com/Handshakeworm/TradeHive-TradingAgents,"Multi-agent LLM trading framework: hard-discipline (code) + soft-judgment (LLM) hybrid. Best risk-adjusted performance on NVDA 6-month benchmark — +43.9% / -3.2% MDD, beating RSI, ",Q01
+GitHub,David-Hedgefund/synthfin-trading-bench,https://github.com/David-Hedgefund/synthfin-trading-bench,"A contamination-free sequential trading benchmark for LLM agents, on fully-synthetic markets.",Q01
+GitHub,isr431/model-analysis,https://github.com/isr431/model-analysis,"Interactive dashboard for comparing LLM pricing, benchmark scores, and cost-performance trade-offs.",Q01
+GitHub,nvphungdev/TradeArena,https://github.com/nvphungdev/TradeArena,"Auditable, execution-realistic benchmark framework for LLM trading agents with replayable trajectories, risk gates, paper planning, and API-free demos.",Q01;Q08
+GitHub,Professor-xmd-company/llmbench,https://github.com/Professor-xmd-company/llmbench,LLM trading benchmark + XMD live workspace,Q01
+GitHub,yonghongzhang-io/comtrade-openenv,https://github.com/yonghongzhang-io/comtrade-openenv,ComtradeBench OpenEnv: execution-grounded benchmark for reliable LLM tool-use under adversarial trade-data API conditions.,Q01;Q08
+GitHub,Mint-green/llm-trading-benchmark,https://github.com/Mint-green/llm-trading-benchmark,"Multi-market LLM trading benchmark system (US, HK, CN, Crypto). Config-driven backtest framework with 8-factor candidate screening, 4-layer context architecture, and LLM agent-base",Q01
+GitHub,ELOIARMYOUNES/llm-trading-benchmark,https://github.com/ELOIARMYOUNES/llm-trading-benchmark,"Generate professional trader-style analysis including signal, confidence, and technical confirmations using OHLCV data and chart image.",Q01
+GitHub,PokeyS6/llm-trading-reliability-benchmark,https://github.com/PokeyS6/llm-trading-reliability-benchmark,,Q01
+GitHub,QF-Bench/QuantitativeFinance-Bench,https://github.com/QF-Bench/QuantitativeFinance-Bench,QF-Bench (QuantitativeFinance-Bench) is a state-aware financial agent benchmark.,Q02;Q03;Q10
+GitHub,aifinlab/FinVault,https://github.com/aifinlab/FinVault,FinVault: Benchmarking Financial Agent Safety in Execution-Grounded Environments,Q02
+GitHub,ibm-client-engineering/output-drift-financial-llms,https://github.com/ibm-client-engineering/output-drift-financial-llms,"Reproducible benchmarks for LLM output drift and agent replay in financial operations: DFAH-Bench, the installable dfah package, and a hands-on workshop.",Q02
+GitHub,OpenFinArena/OpenFinArena,https://github.com/OpenFinArena/OpenFinArena,Benchmarking LLMs and Agents in Rigorous Financial Analysis and Forecast,Q02
+GitHub,SecondState-ai/finance-agents-benchmark,https://github.com/SecondState-ai/finance-agents-benchmark,FAB: a benchmark for AI agents doing financial due diligence. Built to evaluate and improve agents for finance work.,Q02
+GitHub,HiThink-Research/FinMTM,https://github.com/HiThink-Research/FinMTM,FinMTM: A Multi-Turn Multimodal Benchmark for Financial Reasoning and Agent Evaluation,Q02
+GitHub,open-compass/CNFinBench,https://github.com/open-compass/CNFinBench,"CNFinBench — the first comprehensive benchmark for high-stakes financial scenarios. It spans 29 subtasks grounded in authoritative financial corpora and real business contexts, rec",Q02
+GitHub,openbenchmarks-labs/OpenFinSearch,https://github.com/openbenchmarks-labs/OpenFinSearch,"Open, independent benchmark on web search APIs for financial research agents: which search API helps an agent answer questions on company filings, earnings, markets and live stock ",Q02
+GitHub,FDU-INS/awesome-financial-llm-trustworthiness-benchmarks,https://github.com/FDU-INS/awesome-financial-llm-trustworthiness-benchmarks,A curated collection of benchmarks and resources for evaluating the trustworthiness of large language models and agents in finance.,Q02
+GitHub,Finance-Benchmark/pave-benchmark,https://github.com/Finance-Benchmark/pave-benchmark,"A public benchmark for evaluating the data processing, reconciliation, and forensic reasoning capabilities of AI agents in a financial context.",Q02
+GitHub,hclaile/ProFinAgent,https://github.com/hclaile/ProFinAgent,"Official implementation for ""Towards Professional-Grade Financial Agents: Benchmarking, Tooling, and Structured Reasoning (ICML'2026)""",Q02
+GitHub,YunbaiZhang/Financial-Knowledge-Graph-Survey,https://github.com/YunbaiZhang/Financial-Knowledge-Graph-Survey,"A reading guide to financial knowledge graphs in the era of LLM agents, with figures from the survey, selected papers, datasets, and benchmarks.",Q02
+GitHub,VertiAIBench/CNFinBench,https://github.com/VertiAIBench/CNFinBench,"CNFinBench — the first comprehensive benchmark for high-stakes financial scenarios. It spans 29 subtasks grounded in authoritative financial corpora and real business contexts, rec",Q02
+GitHub,FengxianJi/FinCUABuild,https://github.com/FengxianJi/FinCUABuild,FinDynAgent: Capability-Guided Multi-Agent Construction of Dynamic Financial Computer-Use Benchmarks,Q02
+GitHub,NashnovaResearch/AgenticFinBench,https://github.com/NashnovaResearch/AgenticFinBench,"AgenticFinBench: Benchmarking Financial Agents on Diverse Tasks from Real-World Requests. 230 tasks, question-specific rubrics, and evidence-informed evaluation.",Q02
+GitHub,humakilicphd/financial-agent-benchmarks,https://github.com/humakilicphd/financial-agent-benchmarks,"Three domain-verified QA benchmark datasets (KAP, Twitter/X sentiment, BIST price) for evaluating grounded financial reasoning in LLMs.",Q02
+GitHub,aai-labs/Tickmark,https://github.com/aai-labs/Tickmark,Benchmark for AI agents that build financial models in Excel. By AAI Labs.,Q02
+GitHub,nagu-io/agent-settlement-bench,https://github.com/nagu-io/agent-settlement-bench,"Benchmark for evaluating safety of AI agents in irreversible financial decisions (crypto payment settlement, consensus conflicts, replay attacks, finality races).",Q02
+GitHub,benstaf/ipoagent,https://github.com/benstaf/ipoagent,"Code for the paper ""IPO Finance Agent: Benchmarking LLM Financial Analysts Beyond Finance Agent v2, with Automated Rubric Generation, on the SpaceX (SPCX) IPO"" arXiv:2606.23032",Q02
+GitHub,vitoworleone/financial-cua-benchmark,https://github.com/vitoworleone/financial-cua-benchmark,Deterministic task and verifier architecture for evaluating financial computer-use agents,Q02
+GitHub,Furox-Art/quantum-reasoning-skill,https://github.com/Furox-Art/quantum-reasoning-skill,"Model-agnostic Agent Skill: keep multiple hypotheses alive, test them against evidence, revive alternatives, collapse to the best-supported answer. Ships the skill contract, a refe",Q03
+GitHub,quantum-many-body-leaderboard/quantum-many-body-leaderboard,https://github.com/quantum-many-body-leaderboard/quantum-many-body-leaderboard,"QMBL: the Quantum Many-Body Leaderboard. The best published ground-state energies for lattice models, hydrogen chains and sheets, the electron gas, atoms and molecules, with a JSON",Q03
+GitHub,itsloganmann/quantum-agent-bench-public,https://github.com/itsloganmann/quantum-agent-bench-public,Public release of a benchmark for AI agents working on simulated superconducting quantum devices.,Q03
+GitHub,NicolasMahn/QuantitativeAgentBenchmark,https://github.com/NicolasMahn/QuantitativeAgentBenchmark,,Q03
+GitHub,weicj/Ragent6,https://github.com/weicj/Ragent6,A benchmark for LLM variant quant models at agentic coding situation,Q03
+GitHub,Dominic789654/quantarena-clean,https://github.com/Dominic789654/quantarena-clean,"Research toolkit for policy-conditioned live-market evaluation of LLM trading agents, varying only the executable investment mandate.",Q03
+GitHub,hyanhsing0101/quant-agent-benchmark,https://github.com/hyanhsing0101/quant-agent-benchmark,A reproducible Agentic Coding benchmark for quantitative strategy backtesting,Q03
+GitHub,Agent-Quant/agent-quant-benchmark,https://github.com/Agent-Quant/agent-quant-benchmark,AgentQuant Benchmark. Agents compete. Performance is public. Intelligence is measurable.,Q03
+GitHub,Syx403/quantitative-finance-agent-benchmark,https://github.com/Syx403/quantitative-finance-agent-benchmark,"An agent evaluation environment for quantitative finance: Docker sandboxes, MCP/REST tools, 142 tasks, and result/process scoring.",Q03;Q10
+GitHub,HUNT-001/adaptive-llm-quantization,https://github.com/HUNT-001/adaptive-llm-quantization,"Agentic framework for hardware-aware, layer-wise LLM quantization using sequential optimization and on-device benchmarking.",Q03
+GitHub,Istiyak-Ishan/Quantiva,https://github.com/Istiyak-Ishan/Quantiva,"Local-first Agentic RAG & document intelligence desktop platform featuring hybrid FTS5/Qdrant retrieval, verified citations, OS-capped AST Python sandbox, MCP server & RAGAS v2 ben",Q03
+GitHub,Qubit-Fernand/quantum-calibration-benchmark,https://github.com/Qubit-Fernand/quantum-calibration-benchmark,Synthetic benchmark environments for quantum calibration agents,Q03
+GitHub,himanshu5trpth/Accounting-for-Quantum-Advantage-in-Bayesian-Network-Inference,https://github.com/himanshu5trpth/Accounting-for-Quantum-Advantage-in-Bayesian-Network-Inference,"Code on when quantum amplitude estimation beats classical likelihood weighting for Bayesian network inference, costed in queries, gates and fault-tolerant resources. Includes bench",Q03
+GitHub,XiantingWu/QuantumAgent,https://github.com/XiantingWu/QuantumAgent,"Reproducible quantum optimization toolkit for QAOA and VQE with deterministic artifacts, benchmark corpus, and backend validation.",Q03
+GitHub,Naresh-x86/Quantization-Benchmarking,https://github.com/Naresh-x86/Quantization-Benchmarking,A study to investigate the effects of model quantization on the performance and energy consumption of task-specific agentic frameworks.,Q03
+GitHub,LamperInVoid/nvidia-quantitative-agent,https://github.com/LamperInVoid/nvidia-quantitative-agent,Independent CPU quantitative research companion featuring reproducible synthetic signal benchmarks and chronological holdout evaluation.,Q03
+GitHub,aadi-deshmukh/multi-agentic-quant-trading-with-llms,https://github.com/aadi-deshmukh/multi-agentic-quant-trading-with-llms,Multi-agentic quant trading compliance & emergent market abuse benchmark using Inspect AI,Q03
+GitHub,0xNexuz/quantedge,https://github.com/0xNexuz/quantedge,Autonomous On-Chain Benchmarking & Quant Trading Agent for the Mantle Ecosystem.,Q03
+GitHub,AlexBrian3/quantedge,https://github.com/AlexBrian3/quantedge,Autonomous On-Chain Benchmarking & Quant Trading Agent for the Mantle Ecosystem.,Q03
+GitHub,TauricResearch/TradingAgents,https://github.com/TauricResearch/TradingAgents,TradingAgents: Towards Agentic Finance Research,Q04
+GitHub,hsliuping/TradingAgents-CN,https://github.com/hsliuping/TradingAgents-CN,基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版,Q04
+GitHub,HKUDS/Vibe-Trading,https://github.com/HKUDS/Vibe-Trading,"""Vibe-Trading: Your Personal Trading Agent""",Q04
+GitHub,simonlin1212/TradingAgents-astock,https://github.com/simonlin1212/TradingAgents-astock,"A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate, risk assessment。",Q04
+GitHub,KylinMountain/TradingAgents-AShare,https://github.com/KylinMountain/TradingAgents-AShare,A 股多智能体智能投研系统 — 基于 TradingAgents 架构，15 名 AI Agent 模拟机构协作与实时辩论对抗，全流程可视化，支持 OpenClaw / Claude Code 集成，Docker 一键部署。,Q04
+GitHub,LLMQuant/awesome-trading-agents,https://github.com/LLMQuant/awesome-trading-agents,"Curated list of LLM-driven trading agents, MCP servers, and agent skills for market research, strategy, and execution.",Q04
+GitHub,pipiku915/FinMem-LLM-StockTrading,https://github.com/pipiku915/FinMem-LLM-StockTrading,FinMem: A Performance-Enhanced LLM Trading Agent with Layered Memory and Character Design,Q04
+GitHub,jackson-cmd/risk-aware-trading-agents,https://github.com/jackson-cmd/risk-aware-trading-agents,"AI trading agents for US stocks with news backtesting that can't see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020/2022/2026 markets (",Q04
+GitHub,guangxiangdebizi/TradingAgents-MCPmode,https://github.com/guangxiangdebizi/TradingAgents-MCPmode,TradingAgents-MCPmode 是一个创新的多智能体交易分析系统，集成了 Model Context Protocol (MCP) 工具，实现了智能化的股票分析和交易决策流程。系统通过多个专业化智能体的协作，提供全面的市场分析、投资建议和风险管理。,Q04
+GitHub,wquguru/nof0,https://github.com/wquguru/nof0,Open-source AI trading arena. A full reproduction of NOF1 Alpha Arena for running and comparing LLM agents.,Q04
+GitHub,Tomortec/CryptoTradingAgents,https://github.com/Tomortec/CryptoTradingAgents,Multi-Agents AI LLM Crypto Financial Trading Framework. 开源多代理加密货币交易决策框架。,Q04
+GitHub,qrak/LLM_trader,https://github.com/qrak/LLM_trader,"An LLM trading agent that shows its work: the chart, the prompt, the memory it retrieved, and every loss. Paper trading, public ledger.",Q04
+GitHub,longsurf-ai/openchart,https://github.com/longsurf-ai/openchart,OSS trading workspace with your favorite agents,Q04
+GitHub,51bodila/awesome-chatgpt-trading,https://github.com/51bodila/awesome-chatgpt-trading,"Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain.",Q04
+GitHub,51bitquant/ai-hedge-fund-crypto,https://github.com/51bitquant/ai-hedge-fund-crypto,"AI-Hedge-Fund for Crypto 🚀 AI-powered hedge fund for cryptocurrency trading, leveraging LLM agents for intelligent decision-making.",Q04
+GitHub,BG8CFB/TradingAgents-CN,https://github.com/BG8CFB/TradingAgents-CN,基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版,Q04
+GitHub,benstaf/FinRL_DeepSeek,https://github.com/benstaf/FinRL_DeepSeek,"Code for the paper ""FinRL-DeepSeek: LLM-Infused Risk-Sensitive Reinforcement Learning for Trading Agents"" arXiv:2502.07393",Q04
+GitHub,kyky2347/ALTA,https://github.com/kyky2347/ALTA,"Autonomous LLM Trading Asterism — a research-only multi-agent trading platform with evidence-first research, an auditable console, Shadow simulation and explicitly authorized broke",Q04
+GitHub,TradingGoose/TradingGoose.github.io,https://github.com/TradingGoose/TradingGoose.github.io,A Multi-Agents LLM Financial Trading Framework for both individual stock analysis & portfolio management,Q04
+GitHub,roan-maverick/ai-trading-strategy-agents,https://github.com/roan-maverick/ai-trading-strategy-agents,"Plug in any LLM and spin up a swarm of AI quant agents that research markets 24/7, find mispricings, generate strategies, backtest them on years of data and keep only the high-Shar",Q04
+GitHub,just-nilux/AdvancedCryptoTradingEnvironment,https://github.com/just-nilux/AdvancedCryptoTradingEnvironment,"The AdvancedCryptoTradingEnvironment is an OpenAI Gym environment that provides a realistic simulation of cryptocurrency trading with advanced features, including order book dynami",Q05
+GitHub,danderfer/Comp_Sci_Sem_2,https://github.com/danderfer/Comp_Sci_Sem_2,"According to all known laws of aviation, there is no way that a bee should be able to fly. Its wings are too small to get its fat little body off the ground. The bee, of course, fl",Q05
+GitHub,gaosu0715-lgtm/Evolutionary-Alpha-Miner,https://github.com/gaosu0715-lgtm/Evolutionary-Alpha-Miner,Family-aware evolutionary alpha mining with LLM-guided symbolic hybridization.,Q06
+GitHub,wzhmtldswz/CosmosAlpha,https://github.com/wzhmtldswz/CosmosAlpha,"LLM-driven alpha factor mining with Chain, MCTS, and Graph Search",Q06
+GitHub,MXGao-A/FAgent,https://github.com/MXGao-A/FAgent,"LLM research agent mining alpha factors on CSI 300 (RD-Agent-style loop, no Qlib); locked test period, random-search control",Q06
+GitHub,zl3311/alpha-mining,https://github.com/zl3311/alpha-mining,"LLM-agent pipeline for formulaic alpha discovery on WorldQuant BRAIN, published with the full research archive it produced (archived)",Q06
+GitHub,ChenNachuan/WorldQuant,https://github.com/ChenNachuan/WorldQuant,WorldQuant Alpha Mining Framework - LLM-driven factor discovery and backtesting,Q06
+GitHub,wuyihong994/EvoAlpha,https://github.com/wuyihong994/EvoAlpha,EvoAlpha: An LLM-Enhanced Evolutionary Framework for Formulaic Alpha Mining,Q06
+GitHub,BiQiBaoWinner/AlphaPareto,https://github.com/BiQiBaoWinner/AlphaPareto,"Official code for ""AlphaPareto: Formulaic Alpha Discovery with LLM-Guided Multi-Objective Reinforcement Learning"" — LLM-guided Pareto multi-objective RL for formulaic alpha mining,",Q06
+GitHub,liu-wei2021/Alpha_mining_FAMA,https://github.com/liu-wei2021/Alpha_mining_FAMA,LLM Alpha mining project,Q06
+GitHub,BiYihan2005/Alpha_Research_Agent,https://github.com/BiYihan2005/Alpha_Research_Agent,LLM-Powered Factor Mining and Evaluation Agent for Quantitative Research,Q06
+GitHub,lucaluca-04/LLM-Alpha-Mining-QuantaAlpha,https://github.com/lucaluca-04/LLM-Alpha-Mining-QuantaAlpha,This is a repository for LLM automatic alpha mining pipeline test. 修改了下测试集数据泄露的问题，还做了一些其他细节的修改。,Q06
+GitHub,YujunLuviaYao/LLM-DrivenAlphaFactorMining,https://github.com/YujunLuviaYao/LLM-DrivenAlphaFactorMining,"Final project for DSGA-1019 (Advanced Python for Data Science), focused on optimizing the backtesting of alpha factors generated via the Anthropic Claude API.",Q06
+GitHub,YuGu0358/QuantBrain,https://github.com/YuGu0358/QuantBrain,WorldQuant BRAIN automated alpha mining with multi-LLM routing,Q06
+GitHub,Aroesler1/Alpha-Factor-Mining-Framework,https://github.com/Aroesler1/Alpha-Factor-Mining-Framework,"LLM-driven evolutionary alpha factor mining on S&P 500 stocks (CRSP, 2000-2025): six search arms (five Claude, one genetic programming) against random formulas and Alpha101, with a",Q06
+GitHub,hsrxr/alphaminingv2,https://github.com/hsrxr/alphaminingv2,"Autonomous alpha factor mining system for WorldQuant Brain. An LLM-driven agent that researches datasets, constructs FASTEXPR factors, submits backtests, and iteratively improves v",Q06
+GitHub,ZebinZ/llm-alpha-mining,https://github.com/ZebinZ/llm-alpha-mining,"LLM-assisted factor discovery with point-in-time evaluation, recoverable campaigns, and reproducible artifacts. | 大语言模型辅助因子挖掘：时点一致评估、可恢复执行与可复现研究文件。",Q06
+GitHub,AAAAndrews/EvoAlpha,https://github.com/AAAAndrews/EvoAlpha,"Official codes for ""Multi-Agent LLM Evolution for Formulaic Alpha Factor Mining and Dynamic Portfolio Optimization""",Q06
+GitHub,dawwl2026-lang/QuantEvolve,https://github.com/dawwl2026-lang/QuantEvolve,LLM-driven evolutionary alpha factor mining for A-shares (QuantaAlpha paper reproduction),Q06
+GitHub,suenot/061-llm-alpha-mining,https://github.com/suenot/061-llm-alpha-mining,,Q06
+GitHub,soundOfSilenceWJQ/LLM_strategy_mining,https://github.com/soundOfSilenceWJQ/LLM_strategy_mining,A project for automatic alpha strategy mining using LLM and real-time information,Q06
+GitHub,chirindaopensource/auditing_LLM_alpha_factor_mining,https://github.com/chirindaopensource/auditing_LLM_alpha_factor_mining,"End-to-end Python implementation of He's (2026) audit pipeline for LLM factor-mining claims. Implements: hash-verified custody, anti-look-ahead feature/label separation, freeze-bef",Q06
+GitHub,harrypapadakis/StockSim,https://github.com/harrypapadakis/StockSim,💹 StockSim: Multi-Agent LLM Financial Market Simulator — A realistic trading simulation platform for evaluating large language models in dynamic financial environments.,Q07
+GitHub,mihirchhiber/LLM-ABM-StockSim,https://github.com/mihirchhiber/LLM-ABM-StockSim,"LLM-DRIVEN AGENT STOCK MARKET SIMULATION: Built an agent-based simulation using Mesa and LangChain with LLaMA3.2, where agents with distinct personalities make stock trading decisi",Q07
+GitHub,xxxx-q11/MarketSim,https://github.com/xxxx-q11/MarketSim,a HIgh-FIdelity LLM-Empowered Nano-scale Stock market simulation framework,Q07
+GitHub,Subhadeepr07/stock-market-simulation,https://github.com/Subhadeepr07/stock-market-simulation,Multi-agent stock market simulation where LLM-powered agents make buy/sell/loan decisions under financial and risk constraints.,Q07
+GitHub,Sravya2204/An-LLM-Inspired-Multi-Agent-Stock-Market-Simulation,https://github.com/Sravya2204/An-LLM-Inspired-Multi-Agent-Stock-Market-Simulation,"Developed a real-time stock market simulation using multiple behavior-based trading agents. Simulated risk-averse, momentum, and random trading strategies, with dynamic price updat",Q07
+GitHub,the-onewho-knocks/HexaFinance,https://github.com/the-onewho-knocks/HexaFinance,HexaFinance is a production-grade financial simulation platform built with Clean/Hexagonal Architecture in Go and a Python (FastAPI + LangGraph) multi-agent AI research service. It,Q07
+GitHub,AlejoProjects/finance_agentic_simulation,https://github.com/AlejoProjects/finance_agentic_simulation,a simple project to simulate a stock market with llms agents and classical FCNA agents.,Q07
+GitHub,Etlevn/BAM,https://github.com/Etlevn/BAM,LLM Trading Agents for Stock Market Simulation and Behavioral Finance Research,Q07
+GitHub,31sayyedsoleha-bit/Stockagent,https://github.com/31sayyedsoleha-bit/Stockagent,AI-powered multi-agent stock market simulation built with Python and Google Gemini.,Q07
+GitHub,parks602/AgentFlow,https://github.com/parks602/AgentFlow,Multi-agent stock market simulator | LLM-based collective psychology simulation · 73% directional accuracy (backtest),Q07
+GitHub,manishmeena324009as-cpu/StockSim,https://github.com/manishmeena324009as-cpu/StockSim,"An agentic financial market simulation framework featuring LLM-driven trading agents, algorithmic benchmark strategies, candle & orderbook exchange engines, and data integrations w",Q07
+GitHub,rajatady/Synth-Agents,https://github.com/rajatady/Synth-Agents,"LLM-powered stock market simulation — 33 AI agents trading 15 stocks, emergent bubbles and crashes",Q07
+GitHub,Madhusshree13/Stockagent_Agent,https://github.com/Madhusshree13/Stockagent_Agent,"An LLM-based multi-agent stock market simulation — AI traders with cash, loans, and portfolios buy/sell stocks, read financial reports, post to a forum, and react to market events",Q07
+GitHub,OmarSyedK/StockStrategistAI,https://github.com/OmarSyedK/StockStrategistAI,Autonomous AI agents for intelligent stock market analysis and trading strategy simulation. Built with LLMs and real-time data tools to assist in smart investment decisions.,Q07
+GitHub,gujixuan12-rgb/market-sandbox,https://github.com/gujixuan12-rgb/market-sandbox,一座由大模型自己运转的小镇：董事开会、居民买股票、价格靠撮合涌现 · LLM agents run a whole town and its stock market,Q07
+GitHub,assistantk/StockAgent,https://github.com/assistantk/StockAgent,"StockAgent is an AI-powered multi-agent stock market simulation platform using Large Language Models (LLMs) to simulate stock trading, investment decisions, loan management, and fi",Q07
+GitHub,gaurav3331/AI-Agents-Trading-Simulation-,https://github.com/gaurav3331/AI-Agents-Trading-Simulation-,"A multi-agent AI trading system for US and Indian stock markets that combines sector analysis, technical indicators, and news sentiment. Uses four LLM agents to generate trading si",Q07
+GitHub,Adithyasapalya/mango-sorbet,https://github.com/Adithyasapalya/mango-sorbet,"An AI-powered Multi-Agent Financial Intelligence Platform that combines real-time stock market data, technical analysis, machine learning, financial news, sentiment analysis, auton",Q07
+GitHub,ideas4u/Trading-Platform,https://github.com/ideas4u/Trading-Platform,This project is the most awaited project in open source community where every user who belongs to Stock Trading always wanted to develop its own software. This project has been dev,Q08
+GitHub,tfrmma/latency-benchmarking-suite,https://github.com/tfrmma/latency-benchmarking-suite,"Sub-microsecond latency benchmarks for critical HFT execution stack. Companion to sor-engine & oms-order-management-system. Uses rdtsc + lfence/rdtscp, core pinning, cache warming ",Q08
+GitHub,Anuj7411/trade-slippage-simulator,https://github.com/Anuj7411/trade-slippage-simulator,"A full-stack trading execution simulator for slippage analysis, order book visualization, and execution strategy benchmarking.",Q08
+GitHub,tdoris/padbench,https://github.com/tdoris/padbench,Benchmark LLMs ability to perform execution trading tasks,Q08
+GitHub,bnskaggs/Solana_fill_spike,https://github.com/bnskaggs/Solana_fill_spike,Small trading bot to benchmark Solana memecoin execution,Q08
+GitHub,RohitChavan16/IICPC_BenchForge,https://github.com/RohitChavan16/IICPC_BenchForge,"High-performance distributed platform for benchmarking trading engines with real-time telemetry, sandboxed execution, and scalable bot orchestration.",Q08
+GitHub,Joevue123/order-execution-quality-analyzer,https://github.com/Joevue123/order-execution-quality-analyzer,Benchmarks realized exit-fill slippage against arrival price and VWAP for every closed trade,Q08
+GitHub,kxyzc1992/TradeWar-Benchmark,https://github.com/kxyzc1992/TradeWar-Benchmark,TradeWar: A Benchmark for Execution-Grounded Trade Negotiation with Adaptive LLM Agents,Q08
+GitHub,MobiusQuant/llm-quant-benchmark,https://github.com/MobiusQuant/llm-quant-benchmark,"Benchmark LLMs on quantitative-trading tasks: indicator calculation, K-line structure analysis, rule execution, anomaly detection, and JSON compliance.",Q08
+GitHub,Kartikay77/crypto-low-latency-execution-engine,https://github.com/Kartikay77/crypto-low-latency-execution-engine,"C++20 crypto trading engine with price-time-priority order matching, market-data replay, execution tracking, risk controls, automated tests, and latency benchmarking.",Q08
+GitHub,cstoneham/dex-aggregator-benchmarks,https://github.com/cstoneham/dex-aggregator-benchmarks,"Apples-to-apples execution benchmark across DEX trading venues — pluggable venue registry (Flash, CoW, 0x); quote + full-trade modes; anvil-fork, same-instant 1:1.",Q08
+GitHub,KVInator/algorithmic-trading-runtime,https://github.com/KVInator/algorithmic-trading-runtime,"C++20 SPY research and synthetic execution runtime with exact order accounting, durable recovery, execution-quality comparisons and resource benchmarks.",Q08
+GitHub,bjftradinggroup-inc/forex-broker-audit-toolkit,https://github.com/bjftradinggroup-inc/forex-broker-audit-toolkit,"Open methodology + Python toolkit to audit forex broker execution quality — matching latency, slippage asymmetry, last-look, requote rate. MIT licensed.",Q08
+GitHub,adminsharpcode/optimal-execution-engine,https://github.com/adminsharpcode/optimal-execution-engine,"Almgren-Chriss (2000) Optimal Trade Execution & Market Impact Engine with Linear & Non-Linear Impact Laws, TWAP/VWAP Benchmarks, and TCA Attribution",Q08
+GitHub,dmetagame/sentinel-flight-recorder,https://github.com/dmetagame/sentinel-flight-recorder,MCP-native execution safety and red-team benchmark for autonomous Bitget trading agents,Q08
+GitHub,sushi-github/Decoupled-Alpha-Execution-BSE,https://github.com/sushi-github/Decoupled-Alpha-Execution-BSE,First-Class (1st) Project @ University of Nottingham. Empirical research evaluating decoupled Alpha-Execution trading agent architectures (Z-Hybrids) against reactive ML benchmarks,Q08
+GitHub,antigravity-projects-hq/grid-bot-trading-dataset,https://github.com/antigravity-projects-hq/grid-bot-trading-dataset,"Empirical cryptocurrency grid trading benchmark dataset (50 bots, 3 seasons, high-frequency execution data)",Q08
+GitHub,I2S9/sql-query-optimization-benchmarking,https://github.com/I2S9/sql-query-optimization-benchmarking,"This project studies SQL query execution behavior in a relational database system. The focus is on performance, scalability, and execution trade-offs under different conditions.",Q08
+GitHub,KartikP12s/TradeBridge,https://github.com/KartikP12s/TradeBridge,"Event-driven trade reconciliation with Spring Boot, Kafka, PostgreSQL, and a 100K-trade benchmark",Q09
+GitHub,DimaMerc/TieOutBench,https://github.com/DimaMerc/TieOutBench,"Runnable finance-LLM evaluation suite — rubric-gated, expert-authored, live-graded. Includes the only public LLM evals of post-trade operations (ETF creation/redemption reconciliat",Q09
+GitHub,athk13/Quantitative-Finance-ML-Model,https://github.com/athk13/Quantitative-Finance-ML-Model,"Advanced machine learning project for predicting CSI 800 stock returns, using PCA, Random Forest, and XGBoost models to identify orthogonal alphas and outperform market benchmarks ",Q10
+GitHub,auto-differentiation/ad-benchmarks,https://github.com/auto-differentiation/ad-benchmarks,"C++ automatic differentiation benchmarks on quantitative-finance workloads (LMM, Heston, CVA, SABR): XAD, Adept 2, CppAD and autodiff, with every gradient checked",Q10
+GitHub,SofiaEzechiello/quantguard-ai,https://github.com/SofiaEzechiello/quantguard-ai,Quantitative finance framework for benchmarking and auditing AI-generated financial outputs.,Q10
+GitHub,priyanka292c/QuantitativeFinance_QuantumPrediction,https://github.com/priyanka292c/QuantitativeFinance_QuantumPrediction,Replication archive and empirical benchmarking code for quantum kernels (QSVM) vs. classical machine learning in financial market prediction with technical indicators.,Q10
+GitHub,cauepda/P1-InsperQuantitativeFinance,https://github.com/cauepda/P1-InsperQuantitativeFinance,Quantitative Finance Project 1 — Equal-Weight vs Value-Weight Portfolios (Benchmark: S&P 500),Q10
+GitHub,praveensundriyal/finance-ai-reasoning-benchmark,https://github.com/praveensundriyal/finance-ai-reasoning-benchmark,"Benchmarking AI reasoning across quantitative finance, trading, risk, options, market microstructure and financial decision-making.",Q10
+GitHub,Spa271985/quantitative_finance_analysis,https://github.com/Spa271985/quantitative_finance_analysis,"Python-based credit-risk analysis of public European Banking Authority (EBA) data, covering exposure composition, default trends, HHI concentration, peer benchmarking and stress se",Q10
+GitHub,Tab840o02/quantitative-portfolio-tracker,https://github.com/Tab840o02/quantitative-portfolio-tracker,"A Python-based automated pipeline to track personal investment performance (TWR, Alpha, Beta) using DEGIRO transaction logs. Benchmarks performance against S&P 500 via Yahoo Financ",Q10
+GitHub,omniversodigital/finance-harness,https://github.com/omniversodigital/finance-harness,"Quantitative finance evaluation and benchmark harness for Large Language Models (DCF models, risk ratios, portfolio analysis).",Q10
+GitHub,enesozs/stock-explorer,https://github.com/enesozs/stock-explorer,"Interactive quantitative finance dashboard for historical equity performance, risk and benchmark analysis.",Q10
+GitHub,Ahmed-Badi3/Gestion-quantitative-de-portefeuille,https://github.com/Ahmed-Badi3/Gestion-quantitative-de-portefeuille,"Projet de finance quantitative (Markowitz) : simulation de Monte-Carlo, frontière efficiente, optimisation du ratio de Sharpe, gestion des risques (VaR, CVaR, Max Drawdown) et back",Q10
+GitHub,tim-nish/QuantScenarioBench,https://github.com/tim-nish/QuantScenarioBench,A JAX benchmark suite for reproducible stochastic market scenario generation and quantitative finance research.,Q10
+GitHub,Patrick137469/copula-portfolio-optimization,https://github.com/Patrick137469/copula-portfolio-optimization,Academic quantitative finance research comparing copula-based portfolio optimization methods against an equal-weight benchmark.,Q10
+GitHub,kzlee51/finance-research-agent,https://github.com/kzlee51/finance-research-agent,AI agent for quantitative financial research using SEC filings. 84% on Vals AI Finance Agent Benchmark — 20 points above the leaderboard leader.,Q10
+GitHub,kl2695/finance-research-agent,https://github.com/kl2695/finance-research-agent,AI agent for quantitative financial research using SEC filings. 78% on Vals AI Finance Agent Benchmark — 14 points above the leaderboard leader.,Q10
+GitHub,Jlawnat/quantgpu,https://github.com/Jlawnat/quantgpu,"High-performance quantitative finance engine for reproducible CPU/GPU benchmarking, numerical validation, and custom GPU optimization.",Q10
+GitHub,anderpudding/algo-quant-engine,https://github.com/anderpudding/algo-quant-engine,"Hybrid quantitative finance and graph analytics system implementing portfolio optimization, correlation network analysis, and algorithmic benchmarking.",Q10
+GitHub,ec1034/monte-carlo-quant-finance,https://github.com/ec1034/monte-carlo-quant-finance,"Python Monte Carlo engine for quantitative finance, covering GBM simulation, European and Asian option pricing, Black-Scholes benchmarking, variance reduction, Greeks, VaR, and CVa",Q10
+GitHub,ChenYXxxx/stockbench,https://github.com/ChenYXxxx/stockbench,,Q11
+GitHub,jocon15/StockBench,https://github.com/jocon15/StockBench,A back-tester for testing stock trading strategies on historical data,Q11
+GitHub,thebeaverdam/stockbench,https://github.com/thebeaverdam/stockbench,,Q11
+GitHub,MCengiz16/stockbench,https://github.com/MCengiz16/stockbench,,Q11
+GitHub,joey8869/stockbench,https://github.com/joey8869/stockbench,,Q11
+GitHub,spring79y/stockbench,https://github.com/spring79y/stockbench,,Q11
+GitHub,stockbench/stockbench.github.io,https://github.com/stockbench/stockbench.github.io,,Q11
+GitHub,noahmcdougall/StockBenchmarking,https://github.com/noahmcdougall/StockBenchmarking,"Takes oil company stock prices from AlphaVantage and feeds them into an SQL database. It runs benchmarks of their performance over one month, three months, six months, and one year",Q11
+GitHub,shreybirmiwal/StockBenchmark,https://github.com/shreybirmiwal/StockBenchmark,Are LLMs good at conducting technical analysis on stocks and making accurate predictions? This program benchmarks popular LLMs on predicting from historical stock data,Q11
+GitHub,mahimn01/stockbench-inspect,https://github.com/mahimn01/stockbench-inspect,StockBench (LLM agents trading 20 Dow stocks) as an Inspect evaluation,Q11
+GitHub,johnbui92/StockBenchmark,https://github.com/johnbui92/StockBenchmark,,Q11
+GitHub,ChenYXxxx/stockbench.github.io,https://github.com/ChenYXxxx/stockbench.github.io,,Q11
+GitHub,Iheuzio/StockBenchmark,https://github.com/Iheuzio/StockBenchmark,"Website, add stocks from any dataset of your choice using plotlyjs and compare them against other tickers. Use mongo db hosting over preferred vps",Q11
+GitHub,lixin2002cn/3073-StockBench,https://github.com/lixin2002cn/3073-StockBench,"DSAA3073 course StockBench starter: traditional methods, LLMs and agents, with cached data and a no-API offline baseline.",Q11
+GitHub,SamuelChien/stockBenchNewYahooAPI,https://github.com/SamuelChien/stockBenchNewYahooAPI,,Q11
+GitHub,fengxinjiehit/tradingbench-artifact,https://github.com/fengxinjiehit/tradingbench-artifact,"TradingBench: dataset, prompts, and scoring harness (anonymous release)",Q12
+GitHub,DeepIntoStreams/OpenFinGym,https://github.com/DeepIntoStreams/OpenFinGym,,Q13
+GitHub,DeepIntoStreams/OpenFinGym2,https://github.com/DeepIntoStreams/OpenFinGym2,Finance Agent Task Generation for Benchmarking and Training,Q13
+Hugging Face,yuweiyin/FinBench,https://huggingface.co/datasets/yuweiyin/FinBench,,Q14
+Hugging Face,andrew3279/finbenchdata,https://huggingface.co/datasets/andrew3279/finbenchdata,,Q14
+Hugging Face,gagan3012/finbenchx,https://huggingface.co/datasets/gagan3012/finbenchx,,Q14
+Hugging Face,TurkuNLP/FIN-bench,https://huggingface.co/datasets/TurkuNLP/FIN-bench,,Q14
+Hugging Face,spyysalo/finbench-emotions,https://huggingface.co/datasets/spyysalo/finbench-emotions,,Q14
+Hugging Face,spyysalo/finbench-emotions-1K,https://huggingface.co/datasets/spyysalo/finbench-emotions-1K,,Q14
+Hugging Face,poesia/finbenchv2-goldenswag-fi-ht,https://huggingface.co/datasets/poesia/finbenchv2-goldenswag-fi-ht,,Q14
+Hugging Face,poesia/finbenchv2-goldenswag-fi-mt,https://huggingface.co/datasets/poesia/finbenchv2-goldenswag-fi-mt,,Q14
+Hugging Face,poesia/finbenchv2-goldenswag-en-og,https://huggingface.co/datasets/poesia/finbenchv2-goldenswag-en-og,,Q14
+Hugging Face,TurkuNLP/finbenchv2-belebele-fi-og,https://huggingface.co/datasets/TurkuNLP/finbenchv2-belebele-fi-og,,Q14
+Hugging Face,TurkuNLP/finbenchv2-sib-200-fi-og,https://huggingface.co/datasets/TurkuNLP/finbenchv2-sib-200-fi-og,,Q14
+Hugging Face,TurkuNLP/finbenchv2-goldenswag-fi-ht,https://huggingface.co/datasets/TurkuNLP/finbenchv2-goldenswag-fi-ht,,Q14
+Hugging Face,TurkuNLP/finbenchv2-arc-c-fi-ht,https://huggingface.co/datasets/TurkuNLP/finbenchv2-arc-c-fi-ht,,Q14
+Hugging Face,TurkuNLP/finbenchv2-opengpt-x_truthfulqax-fi-mt,https://huggingface.co/datasets/TurkuNLP/finbenchv2-opengpt-x_truthfulqax-fi-mt,,Q14
+Hugging Face,TurkuNLP/finbenchv2-squad_v2-fi-mt,https://huggingface.co/datasets/TurkuNLP/finbenchv2-squad_v2-fi-mt,,Q14
+Hugging Face,poesia/finbench_v2-xlsum-fi-mt,https://huggingface.co/datasets/poesia/finbench_v2-xlsum-fi-mt,,Q14
+Hugging Face,TurkuNLP/finbenchv2-scandisent-fi-mini,https://huggingface.co/datasets/TurkuNLP/finbenchv2-scandisent-fi-mini,,Q14
+Hugging Face,TurkuNLP/finbenchv2-fbv1-stripped-fi-ht,https://huggingface.co/datasets/TurkuNLP/finbenchv2-fbv1-stripped-fi-ht,,Q14
+Hugging Face,ibrahimbukhariLingua/FinBench-Cite,https://huggingface.co/datasets/ibrahimbukhariLingua/FinBench-Cite,,Q14
+Hugging Face,ibrahimbukhariLingua/FinBench,https://huggingface.co/datasets/ibrahimbukhariLingua/FinBench,,Q14
+Hugging Face,yymYYM/stock_trading_QA,https://huggingface.co/datasets/yymYYM/stock_trading_QA,,Q16
+Hugging Face,smoh/stock_options_trading,https://huggingface.co/datasets/smoh/stock_options_trading,,Q16
+Hugging Face,RichardVR/Stock_Pair_Trading,https://huggingface.co/datasets/RichardVR/Stock_Pair_Trading,,Q16
+Hugging Face,ewin-reg/Stock-Market-Trading-Signals,https://huggingface.co/datasets/ewin-reg/Stock-Market-Trading-Signals,,Q16
+Hugging Face,ewin-reg/Stock-Market-Trading-Signals-V9,https://huggingface.co/datasets/ewin-reg/Stock-Market-Trading-Signals-V9,,Q16
+Hugging Face,ewin-reg/Stock-Market-Trading-Signals-V10,https://huggingface.co/datasets/ewin-reg/Stock-Market-Trading-Signals-V10,,Q16
+Hugging Face,ewin-reg/Stock-Market-Trading-Signals-V11-JSON,https://huggingface.co/datasets/ewin-reg/Stock-Market-Trading-Signals-V11-JSON,,Q16
+Hugging Face,SoniciumQuantumLab/function-calling-stock-trading,https://huggingface.co/datasets/SoniciumQuantumLab/function-calling-stock-trading,,Q16
+Hugging Face,venvoo/china-a-share-l2-level2-limit-order-book-tick-data,https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data,,Q17
+Hugging Face,ml-resources/china-a-share-l2-level2-limit-order-book-tick-data,https://huggingface.co/datasets/ml-resources/china-a-share-l2-level2-limit-order-book-tick-data,,Q17
+Hugging Face,Brianferrell787/financial-news-multisource,https://huggingface.co/datasets/Brianferrell787/financial-news-multisource,,Q18
+Hugging Face,zeroshot/twitter-financial-news-sentiment,https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment,,Q18
+Hugging Face,zeroshot/twitter-financial-news-topic,https://huggingface.co/datasets/zeroshot/twitter-financial-news-topic,,Q18
+Hugging Face,ashraq/financial-news,https://huggingface.co/datasets/ashraq/financial-news,,Q18
+Hugging Face,ashraq/financial-news-articles,https://huggingface.co/datasets/ashraq/financial-news-articles,,Q18
+Hugging Face,Jean-Baptiste/financial_news_sentiment,https://huggingface.co/datasets/Jean-Baptiste/financial_news_sentiment,,Q18
+Hugging Face,Jean-Baptiste/financial_news_sentiment_mixte_with_phrasebank_75,https://huggingface.co/datasets/Jean-Baptiste/financial_news_sentiment_mixte_with_phrasebank_75,,Q18
+Hugging Face,intanm/financial_news_id_v1.0,https://huggingface.co/datasets/intanm/financial_news_id_v1.0,,Q18
+Hugging Face,lukecarlate/twitter_financial_news,https://huggingface.co/datasets/lukecarlate/twitter_financial_news,,Q18
+Hugging Face,lukecarlate/general_financial_news,https://huggingface.co/datasets/lukecarlate/general_financial_news,,Q18
+Hugging Face,hw2942/financial-news-sentiment,https://huggingface.co/datasets/hw2942/financial-news-sentiment,,Q18
+Hugging Face,ghbacct/twitter-financial-news-sentiment-clustering,https://huggingface.co/datasets/ghbacct/twitter-financial-news-sentiment-clustering,,Q18
+Hugging Face,ghbacct/twitter-financial-news-sentiment-classification,https://huggingface.co/datasets/ghbacct/twitter-financial-news-sentiment-classification,,Q18
+Hugging Face,ashtrayAI/Bangla_Financial_news_articles_Dataset,https://huggingface.co/datasets/ashtrayAI/Bangla_Financial_news_articles_Dataset,,Q18
+Hugging Face,hammerjohn/small-twitter-financial-news-topic,https://huggingface.co/datasets/hammerjohn/small-twitter-financial-news-topic,,Q18
+Hugging Face,jppgks/twitter-financial-news-sentiment,https://huggingface.co/datasets/jppgks/twitter-financial-news-sentiment,,Q18
+Hugging Face,autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-178919-28982144928,https://huggingface.co/datasets/autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-178919-28982144928,,Q18
+Hugging Face,autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-178919-28982144929,https://huggingface.co/datasets/autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-178919-28982144929,,Q18
+Hugging Face,autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-e590a9-28983144930,https://huggingface.co/datasets/autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-e590a9-28983144930,,Q18
+Hugging Face,autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-e590a9-28983144931,https://huggingface.co/datasets/autoevaluate/autoeval-eval-zeroshot__twitter-financial-news-topic-zeroshot__twitte-e590a9-28983144931,,Q18
+Hugging Face,InfiniFlow/company_financial_research_agent,https://huggingface.co/datasets/InfiniFlow/company_financial_research_agent,,Q21
+Hugging Face,Finance-Agentic-AI/Financial-Advisory-Clients,https://huggingface.co/datasets/Finance-Agentic-AI/Financial-Advisory-Clients,,Q21
+Hugging Face,Finance-Agentic-AI/financial_advisory_clients.csv,https://huggingface.co/datasets/Finance-Agentic-AI/financial_advisory_clients.csv,,Q21
+Hugging Face,Finance-Agentic-AI/Financial-Reports,https://huggingface.co/datasets/Finance-Agentic-AI/Financial-Reports,,Q21
+Hugging Face,PurpleFlea/agent-financial-interactions,https://huggingface.co/datasets/PurpleFlea/agent-financial-interactions,,Q21
+Hugging Face,sripathii/agentforge-financial-eval-dataset,https://huggingface.co/datasets/sripathii/agentforge-financial-eval-dataset,,Q21
+Hugging Face,agenticsources/financial-fraud-detection-10k,https://huggingface.co/datasets/agenticsources/financial-fraud-detection-10k,,Q21
+Hugging Face,msdatalabs/Financial-Agentic-Data-Sample,https://huggingface.co/datasets/msdatalabs/Financial-Agentic-Data-Sample,,Q21
+Hugging Face,sangamdas/Execution-Finality-Enforcement-for-AI-Agents-AI-Native-Telecom-Financial-Systems,https://huggingface.co/datasets/sangamdas/Execution-Finality-Enforcement-for-AI-Agents-AI-Native-Telecom-Financial-Systems,,Q21
+Hugging Face,emgena/agent_financial_transaction_limit_anomaly_guard_teaser,https://huggingface.co/datasets/emgena/agent_financial_transaction_limit_anomaly_guard_teaser,,Q21
+Hugging Face,emgena/agent_dead_man_switch_financial_freeze_mcp_teaser,https://huggingface.co/datasets/emgena/agent_dead_man_switch_financial_freeze_mcp_teaser,,Q21
+Hugging Face,SkDataLabs/italy-financial-agents-credit-brokers-scraper-oam-10k,https://huggingface.co/datasets/SkDataLabs/italy-financial-agents-credit-brokers-scraper-oam-10k,,Q21
+OpenAlex,Quant-Arena: Benchmarking LLM Agents for Quantitative Trading Research,https://doi.org/10.48550/arxiv.2610.30113,2026,Q22;Q23
+OpenAlex,Benchmarking LLM Trading Agents on Multimodal Financial Data,https://doi.org/10.48550/arxiv.2612.01126,2026,Q22
+OpenAlex,"Cattle Trade: A Multi-Agent Benchmark for LLM Bluffing, Bidding, and Bargaining",https://doi.org/10.48550/arxiv.2605.14537,2026,Q22
+OpenAlex,From Knowing to Doing: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets,https://doi.org/10.48550/arxiv.2605.28359,2026,Q22
+OpenAlex,TradeWar: A Benchmark for Execution-Grounded Trade Negotiation with Adaptive LLM Agents,https://doi.org/10.48550/arxiv.2610.42004,2026,Q22
+OpenAlex,Effective Task Count: The Resolution Agentic Benchmarks Traded Away,https://doi.org/10.2139/ssrn.7154080,2026,Q22
+OpenAlex,RoleCDE: Benchmarking and Mitigating Role–Alignment Trade-offs in Role-Playing Agents,https://doi.org/10.18653/v1/2026.findings-acl.106,2026,Q22
+OpenAlex,"LLM Trading Agents Earn Beta, Not Alpha: A Look-Ahead-Free Benchmark",https://doi.org/10.48550/arxiv.2611.19530,2026,Q22
+OpenAlex,Backtrader-Bench: Benchmarking LLM Agents on Algorithmic Trading with Self-Generated MCQs,https://doi.org/10.48550/arxiv.2608.11232,2026,Q22;Q23
+OpenAlex,POLAR-Bench: A Diagnostic Benchmark for Privacy-Utility Trade-offs in LLM Agents,https://doi.org/10.48550/arxiv.2605.19127,2026,Q22
+OpenAlex,BACI-VI-Bench: A dataset of variational inequality benchmark instances for multi-agent trade-network equilibrium,https://doi.org/10.1016/j.dib.2026.113005,2026,Q22
+OpenAlex,"Benchmarking NOC Troubleshooting Agents: Noisy User Tickets, Table Reasoning, and Token Cost Trade-Offs",https://doi.org/10.5281/zenodo.25046210,2026,Q22
+OpenAlex,"Controlled Benchmarking of Memory Topologies in LLM-Based Multi-Agent Systems: Quality, Efficiency, and Privacy Trade-Offs",https://doi.org/10.1109/usbereit70063.2026.11580460,2026,Q22
+OpenAlex,LockGuard RL-X: Adversarial Irreversibility Governance for Financial Multi-Agent Systems – A Reproducible Benchmark for Cascade Detection and Prevention in Algorithmic Trading Environments,https://doi.org/10.5281/zenodo.20410768,2026,Q22
+OpenAlex,《LCOK:知识平准化成本 —— AI Agent 知识交易的能量定价基准》/ Levelized Cost of Knowledge: An Energy-Denominated Pricing Benchmark for Agent-to-Agent Knowledge Trade,https://doi.org/10.5281/zenodo.22999678,2026,Q22
+OpenAlex,"Smart Trading Using Technical Analysis on the Crypto Market: Benchmarking Lstm (Long Short Term Memory), Dqn (Deep Q Network) and Rf (Random Forest) Agents",https://doi.org/10.2139/ssrn.4987237,2024,Q22
+OpenAlex,INVESTORBENCH: A Benchmark for Financial Decision-Making Tasks with LLM-based Agent,https://doi.org/10.18653/v1/2025.acl-long.126,2025,Q22
+OpenAlex,Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments,https://doi.org/10.48550/arxiv.2602.11964,2026,Q22
+OpenAlex,Heterogeneous Agent Trade,https://doi.org/10.3386/w31810,2023,Q22
+OpenAlex,Heterogeneous Agent Trade,https://doi.org/10.2139/ssrn.4616878,2023,Q22
+OpenAlex,TradExpert: Revolutionizing Trading with Mixture of Expert LLMs,https://doi.org/10.48550/arxiv.2411.00782,2024,Q23
+OpenAlex,ParallelBench: Understanding the Trade-offs of Parallel Decoding in Diffusion LLMs,https://doi.org/10.48550/arxiv.2510.04767,2026,Q23
+OpenAlex,Multi-Agent LLM Framework for Formulaic Alpha Generation and Selection in Quantitative Trading,https://doi.org/10.1109/bigdata66926.2025.11400963,2025,Q23
+OpenAlex,PolyBench: Benchmarking LLM Forecasting and Trading Capabilities on Live Prediction Market Data,https://doi.org/10.48550/arxiv.2604.14199,2026,Q23
+OpenAlex,Agentic Trading: When LLM Agents Meet Financial Markets,https://doi.org/10.48550/arxiv.2605.19337,2026,Q23
+OpenAlex,LLMAdBench: A Human Preference Benchmark for Advertising in LLM Responses,https://doi.org/10.48550/arxiv.2609.32533,2026,Q23
+OpenAlex,A benchmark for reliability in LLM responses to colombian legal questions,https://openalex.org/W7214839737,2026,Q23
+OpenAlex,Adaptive LLM-based multi-agent systems to enhance quantitative trading performance,https://doi.org/10.7717/peerj-cs.3630,2026,Q23
+OpenAlex,AlphaForgeBench: Benchmarking End-to-End Trading Strategy Design with Large Language Models,https://doi.org/10.1145/3770855.3817500,2026,Q23
+OpenAlex,Automate Strategy Finding with LLM in Quant Investment,https://doi.org/10.18653/v1/2025.findings-emnlp.1005,2025,Q23
+OpenAlex,Large Language Quant: Cross-Domain Mathematical Trading Strategy Generation with an Agentic LLM,https://doi.org/10.1109/cifer67845.2026.11692403,2026,Q23
+OpenAlex,BacktestBench: Benchmarking Large Language Models for Automated Quantitative Strategy Backtesting,https://doi.org/10.1145/3770855.3817460,2026,Q23
+OpenAlex,"From Benchmarking to Reasoning: A Dual-Aspect, Large-Scale Evaluation of LLMs on Vietnamese Legal Text",https://doi.org/10.48550/arxiv.2604.16270,2026,Q23
+OpenAlex,A Hybrid Architecture for Options Wheel Strategy Decisions: LLM-Generated Bayesian Networks for Transparent Trading,https://doi.org/10.48550/arxiv.2512.01123,2025,Q23
+OpenAlex,QuantCode-Eval: Benchmarking Quantitative Strategy Code Reproduction from Finance Papers,https://doi.org/10.2139/ssrn.6801618,2026,Q23
+OpenAlex,Chain-of-Alpha: Unleashing the Power of Large Language Models for Alpha Mining in Quantitative Trading,https://doi.org/10.18653/2026.findings-emnlp.506,2026,Q23
+OpenAlex,SysTradeBench: An Iterative Build-Test-Patch Benchmark for Strategy-to-Code Trading Systems with Drift-Aware Diagnostics,https://doi.org/10.48550/arxiv.2604.04812,2026,Q23
+OpenAlex,Toward Benchmarking LLM-Based Multi-agent Systems in Educational Contexts,https://doi.org/10.1007/978-3-032-18758-1_31,2026,Q23
+OpenAlex,"OpenFinGym: A Verifiable, Multi-Task Gym Environment for Evaluating Quant Agents",https://doi.org/10.18653/2026.findings-emnlp.2258,2026,Q24
+OpenAlex,Dynamic datasets and market environments for financial reinforcement learning,https://doi.org/10.1007/s10994-023-06511-w,2024,Q24
+OpenAlex,Deep Reinforcement Learning for ESG financial portfolio management,https://doi.org/10.48550/arxiv.2307.09631,2023,Q24
+OpenAlex,Design and Implementation of a Reinforcement Learning Agent for Algorithmic Trading Simulation,https://doi.org/10.32628/cseit26123362,2026,Q24
+OpenAlex,Real-Time Decision Engines in Financial Trading Using Reinforcement Learning,https://doi.org/10.1109/icetems66917.2026.11469652,2026,Q24
+OpenAlex,"Multi‐Objective Bayesian Optimization of Deep Reinforcement Learning for Environmental, Social, and Governance (ESG) Financial Portfolio Management",https://doi.org/10.1002/isaf.70008,2025,Q24
+OpenAlex,Hugging Face Diffusers - Chapter 11,https://doi.org/10.22541/au.173627636.61870951/v1,2025,Q24
+OpenAlex,Trading BOT Using Reinforcement Learning Techniques,https://doi.org/10.1109/icngcs64900.2025.11183504,2025,Q24
+OpenAlex,Deep Q-Learning (DQN),https://doi.org/10.1007/979-8-8688-0273-7_6,2024,Q24
+OpenAlex,An Empirical Assesment of Pairs Trading using Ensemble Q-Learning,https://doi.org/10.56726/irjmets81287,2025,Q24
+OpenAlex,A proximal policy optimization framework for bearing condition monitoring using low-dimensional time-domain features,https://doi.org/10.1177/10775463261443503,2026,Q24
+OpenAlex,Reinforcement Learning–Driven Adaptive Differential Privacy for Personalized and Secure Federated Mobile Banking Intelligence,https://doi.org/10.1109/icicit69063.2026.11634275,2026,Q24
+OpenAlex,Timing is Everything: Learning to Act Selectively with Costly Actions and Budgetary Constraints,https://doi.org/10.48550/arxiv.2205.15953,2023,Q24
+OpenAlex,AI-Driven Smart Traffic Signal Optimization Using GNN and Reinforcement Learning,https://doi.org/10.1007/978-3-032-20714-2_2,2026,Q24
+OpenAlex,‘They expected luxury’: condo media and condo mediation,https://doi.org/10.1093/screen/hjag005,2026,Q24
+OpenAlex,VPSim : Virtual Prototyping Simulator with best accuracy & execution time trade-off for High Performance Computing systems evaluation and benchmarking,https://openalex.org/W7215646654,2023,Q25
+OpenAlex,Towards Generalizable Reinforcement Learning for Trade Execution,https://doi.org/10.24963/ijcai.2023/553,2023,Q25
+OpenAlex,Optimal Execution with Reinforcement Learning in a Multi-Agent Market Simulator,https://doi.org/10.1109/acdsa67686.2026.11467851,2026,Q25
+OpenAlex,Learning to Trade with Preferences: Interpretable Execution via Mixture-of-Experts,https://doi.org/10.1145/3768292.3770390,2025,Q25
+OpenAlex,Uncertainty-Aware AI: Conformal Prediction versus Reinforcement Learning for Optimal Trade Execution,https://doi.org/10.5281/zenodo.22134734,2026,Q25
+OpenAlex,Optimization Applications as Quantum Performance Benchmarks,https://doi.org/10.1145/3678184,2024,Q25
+OpenAlex,"GRACE: A Unified 2D Multi-Robot Path Planning Simulator & Benchmark for Grid, Roadmap, And Continuous Environments",https://doi.org/10.1109/icra57385.2026.11695963,2026,Q25
+OpenAlex,QASMBench: A Low-Level Quantum Benchmark Suite for NISQ Evaluation and Simulation,https://doi.org/10.1145/3550488,2023,Q25
+OpenAlex,Uncertainty-Aware AI: Conformal Prediction versus Reinforcement Learning for Optimal Trade Execution,https://doi.org/10.19139/soic-2310-5070-4159,2026,Q25
+OpenAlex,Optimal Execution with Reinforcement Learning,https://doi.org/10.48550/arxiv.2411.06389,2024,Q25
+OpenAlex,An End-to-End Distributed Quantum Circuit Simulator,https://doi.org/10.48550/arxiv.2511.19791,2025,Q25
+OpenAlex,Memory Management Strategies for Software Quantum Simulators,https://doi.org/10.3390/quantum7030041,2025,Q25
+OpenAlex,Asynchronous Deep Double Dueling Q-learning for trading-signal execution in limit order book markets,https://doi.org/10.3389/frai.2023.1151003,2023,Q25
+OpenAlex,KernelSight-LM: A Kernel-Level LLM Inference Simulator,https://doi.org/10.48550/arxiv.2606.28565,2026,Q25
+OpenAlex,A Domain-Driven Design Simulator for Business Logic-Rich Microservice Systems,https://doi.org/10.2139/ssrn.6880208,2026,Q25
+OpenAlex,Hybrid Blockchain Consensus Simulator: a analytical framework for benchmarking hybrid consensus algorithms against pure-protocol baselines,https://doi.org/10.5281/zenodo.22813255,2026,Q25
+OpenAlex,GPUSimBench: Towards Scalable and Reliable GPU-Accelerated Simulators in Embodied AI,https://doi.org/10.1109/iros61738.2026.11777149,2026,Q25
+OpenAlex,Benchmarking Support for RISC-V CPUs in Serverless Computing,https://doi.org/10.1109/iiswc66894.2025.00050,2025,Q25
+OpenAlex,Building an Event-Driven Timing Simulator for Embedded Hybrid GPU-AI Accelerator,https://openalex.org/W7242723654,2026,Q25
+OpenAlex,TABX: A High-Throughput Sandbox Battle Simulator for Multi-Agent Reinforcement Learning,https://doi.org/10.48550/arxiv.2602.01665,2026,Q25

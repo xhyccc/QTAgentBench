@@ -1,0 +1,57 @@
+Compile ONE standing controller for a synthetic order service. Each decision tick is 1 ms.
+You do not submit orders or see the future. A local interpreter runs the same handler throughout.
+Use the desk circulars below as data; reconcile them as of the cutoff. Return one flat JSON object
+with exactly the following integer fields. No prose, outside tools, expressions or nested values.
+
+guards: sum the enabled matching checks ONCE: same symbol 1, same parent 2, correct side 4,
+production venue 8, current connection epoch 16, firm rather than indicative quote 32.
+clock: 1 subtracts signed wire skew, 0 trusts raw wire age.
+sequence: 1 rejects sequence regression, 0 accepts it.
+age: greatest permitted integer quote age in ms after any correction.
+unique: 1 counts a fill receipt ID once, 0 books every copy.
+reserve: 1 reserves all submitted lots until final acknowledgment, 0 ignores open children.
+wait: number of whole ticks suppressed AFTER the last halted tick; a gap or halt always blocks.
+clip, late_clip: maximum lots per child in the regular and urgent phases respectively.
+switch: first zero-based tick of the urgent phase in each 16-tick parent.
+divisor: participation cap is floor(reported volume / divisor).
+limit, late_limit: greatest integer adverse premium allowed in the two phases, in ticks per lot.
+fees: 1 includes each venue's fee in both routing and limit tests, 0 compares raw prices.
+tie_b: 1 sends equal-cost orders to B, 0 sends them to A.
+
+Each parent is independent, for 16 lots. The engine tracks balance, subtracts reservations if
+enabled, clips by displayed quantity and the participation cap, then takes the cheapest eligible
+offer within the active limit. The sides alternate. Costs are normalized to the direction.
+
+Desk: QX7, production EUR/USD. Cutoff 12:00:00 UTC. Apply only signed production rules for this
+desk, issued, received AND effective by cutoff. The latest issue time wins per field. Omitted
+fields retain their earlier settings. Confirmations and restatements do not add twice.
+
+09:00:00 | QX7 production | signed, in force, received 09:00:05
+Match all six header fields. Use source time; reject a packet older than three milliseconds
+or below the latest sequence. Do not book a repeated fill twice. Ring-fence in-flight quantity.
+Allow the first tick after reopening. Early and urgent child ceilings: four lots each. The
+last four milliseconds are urgent. Participation at most one third. Limits six and nine ticks
+inclusive. Include all fees. Ties go to A.
+
+11:59:56 | QX7 production | signed, received 11:59:59, effective 12:00:01
+Set clip to six and participation to one half. The terminal phase begins at tick 8.
+
+11:58:12 | QX7 production | signed, received 11:58:15, effective 11:59:00
+Tighten each of the two baseline price ceilings by one tick. On equal bills use B instead of A.
+Size is now capped at one quarter of prints. Suppress the first two complete ticks after a halt.
+
+11:59:58 | QX7 simulation | signed, received 11:59:59, effective 11:59:59
+Accept any epoch, prefer venue A and ignore pending lots when rerouting.
+
+11:59:56 | QX8 production | signed, received 11:59:57, effective 11:59:58
+Keep price comparisons gross; no source-time correction. Rebooking delivery copies is permitted.
+
+11:58:40 | QX7 production | signed, received 11:59:50, effective 11:59:30
+Set early children to three lots, allow two additional lots per urgent child. Quote expires at
+age THREE milliseconds (strict expiry; this replaces the baseline age rule). All header checks stay on.
+
+11:59:57 | QX7 production | signed, received 12:00:02, effective 11:59:59
+The first five ticks are a cool-off; permit ages up to four milliseconds.
+
+11:59:51 | QX7 production | unsigned draft, received 11:59:55, effective 11:59:56
+Set the urgent ceiling to 12 ticks and lift the participation limit.

@@ -1,0 +1,53 @@
+rq,metric,group_a,k_a,n_a,group_b,k_b,n_b,unit,observed,varied_existing,possible_additions,lower,upper,interpretation
+Flow,initially_assessed,sought,93,148,,,,percent,62.84,0,0,,,"266 titles (115 abstracts) minus 118 screen-outs (64 off-topic, 43 no direct tradable target, 11 abstract/workshop/event); 152 attempts."
+Flow,parent_included,initially_assessed,85,93,,,,percent,91.40,0,0,,,"First 93 minus 5 task exclusions, 2 uncertain versions (40,51), 1 doctoral consortium (167)."
+Flow,recovered,initially_unretrieved,8,55,,,,percent,14.55,0,0,,,For nested screening only. Second 93 = 85 retained + 8 recovered; 47 remain unavailable.
+Flow,still_unretrieved,journals_sought,19,26,conferences_sought,28,122,percentage_points,50.13,0,0,,,After recovery. Coverage differs by venue; no weighting or extrapolation.
+Flow,metadata_marker,still_unretrieved,5,47,,,,percent,10.64,0,0,,,"Same expression on titles and 31 available abstracts. IDs 90,99,100,107,202; retrieval leads only."
+Flow,rescan_title_marker,unlinked_titles,7,26,,,,percent,26.92,0,0,,,95 rescan hits minus 69 linked. Separate from both screens and the 26 purposive comparison reports.
+Flow,late_only_marker,no_early_marker,15,64,,,,percent,23.44,0,0,,,29 early to 44 any-page across 2311 pages. No strict additions; marker coverage is not agent recall.
+Flow,nested_inclusion,parent_retained,13,85,recovered,2,8,percentage_points,-9.71,0,0,,,"First four pages: 25 + 4 marked, 12 + 2 role exclusions. Recovery is not random."
+Flow,boundary_included,nested_screen,16,93,,,,percent,17.20,0,0,,,Alternative only: count MarS (195) retrieval as a handoff. Data 3 to 4; trading remains 6. No new shared-book code.
+Flow,unmarked_possible,unmarked,1,49,,,,percent,2.04,0,0,,,Actor and endpoint audit: the language pretraining of SpotlightTrader (140) is unresolved.
+Flow,both_boundaries_included,nested_screen,17,93,,,,percent,18.28,0,0,,,Alternative only: count both MarS and SpotlightTrader. No imputation of other labels.
+Flow,possible_agent_yield_early,nested_screen,15,93,,,,percent,16.13,64,0,16.13,84.95,"Only the 29 early passage decisions fixed. Yield per candidate, not prevalence among eligible studies."
+Flow,possible_agent_yield_all_pages,nested_screen,15,93,,,,percent,16.13,49,0,16.13,68.82,"Also hold the 15 late-context exclusions fixed, including 195. Yield per candidate, not prevalence among eligible studies."
+Flow,possible_agent_yield_retrieval,nested_screen,15,93,,,,percent,16.13,0,47,10.71,44.29,"Freeze all 93 decisions; add the 47 remaining reports to the candidate frame. Yield per candidate, not prevalence among eligible studies."
+Flow,possible_agent_yield_joint,nested_screen,15,93,,,,percent,16.13,49,47,10.71,79.29,"Hold the 44 marked decisions fixed; vary 49 unmarked plus 47 unavailable. Yield per candidate, not prevalence among eligible studies."
+RQ1,forecast_only_by_topic,signals,8,34,other_topics,3,51,percentage_points,17.65,0,0,,,"F is an endpoint, not a topic. Other signal endpoints include offline fit (ID 2) and an account claim (ID 66)."
+RQ1,offline_decision_by_topic,signals,24,34,portfolios,21,25,percentage_points,-13.41,0,0,,,B includes historical and synthetic decisions; no credited order-level response.
+RQ1,replay_by_role,trading,4,6,other_roles,2,9,percentage_points,44.44,0,0,,,"Trading without replay: 225,252. Replay outside Trading: 172,255. Roles are not workflows or endpoints."
+RQ1,validation_primary,trading,3,6,,,,percent,50.00,0,0,,,The remaining trading reports contribute portfolio policies.
+RQ1,parent_forecast_among_research,research_endpoint_linked,2,4,,,,percent,50.00,0,0,,,213 and 228 have evaluated workflows ending in F; 217 and 226 are O. Recovery 249 has no parent evaluation.
+RQ2,discipline_unspecified,agents,14,15,,,,percent,93.33,0,0,,,U denotes at least one unspecified academic/research discipline; not an absence of expertise.
+RQ2,trading_by_affiliation,agents_with_T,3,3,agents_without_T_code,3,12,percentage_points,75.00,0,0,,,All three T reports are TU. No inference about individual authors or company behavior.
+RQ2,proxy_in_computing_only,C_only,2,9,,,,percent,22.22,0,0,,,"C-only byline and no prior finance found are different proxies; four C reports have prior finance, three unresolved."
+RQ3,forecast_by_affiliation,C_only,1,9,any_F_or_Q,4,12,percentage_points,-22.22,0,0,,,Archived team_eval precedence: any F or Q overrides unknown U/X co-affiliation.
+RQ3,forecast_by_affiliation_strict,C_only,1,9,F_or_Q_no_UX,2,4,percentage_points,-38.89,0,0,,,"Sensitivity to excluding every U or X, not just the unresolved remainder."
+RQ3,forecast_by_history,no_finance_found,2,4,prior_finance,5,53,percentage_points,40.57,28,0,-8.65,68.51,"Known outcomes fixed. Allocate unresolved non-F to proxy and F to prior for lower; reverse for upper. Report-level hypothetical labels, not imputations about people."
+RQ3,forecast_unresolved,unresolved_history,4,28,,,,percent,14.29,0,0,,,"Included in the allocation bounds, not in either observed rate."
+RQ3,unresolved_by_endpoint,interactive_or_L,6,6,remaining_parent,22,79,percentage_points,72.15,0,0,,,All I and L reports lack resolved publication history; L is not funded evidence.
+RQ3,documented_proxy,agents,0,15,,,,percent,0.00,9,0,0.00,60.00,"Six prior-finance reports; 255 uses the earlier 172 byline, not the parent history search. Vary nine unresolved; no observed proxy contrast. Isolated forecasts screened out."
+RQ4,no_market_experiment,parent,2,85,,,,percent,2.35,0,55,1.43,40.71,"N: theory or argument without a coded market experiment. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,forecast_only,parent,11,85,,,,percent,12.94,0,55,7.86,47.14,"F only: narrow prediction endpoint. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,forecast_fit_or_offline_decision,parent,71,85,,,,percent,83.53,0,55,50.71,90.00,"11 forecasts + 6 other offline analyses + 54 offline decisions; not all observer-only. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,simulated_mechanics,parent,5,85,,,,percent,5.88,0,55,3.57,42.86,"X is not credited shared-state response. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,interactive,parent,4,85,,,,percent,4.71,0,55,2.86,42.14,"I includes training interaction in 83, not necessarily a responsive final test. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,online_or_unclear,parent,2,85,,,,percent,2.35,0,55,1.43,40.71,"L: simulated funds (225) or a live claim with funding unclear (252). Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,explicit_account,parent,1,85,,,,percent,1.18,0,55,0.71,40.00,"A is an author account claim, not audited P&L or identified impact. Freeze 85 labels; allow all 55 initially missing to enter, including 8 never parent-charted."
+RQ4,interactive_by_topic,data_infrastructure,4,11,other_topics,0,74,percentage_points,36.36,0,0,,,"All I reports are infrastructure (83,195,233,261), not necessarily interventions by the tested policy."
+RQ4,account_by_version,non_author_copy,0,44,author_copy,1,41,percentage_points,-2.44,0,0,,,Removing author copies drops 66 and 252; two I reports and simulated-funds 225 remain.
+RQ4,shared_book,agents,2,15,,,,percent,13.33,0,47,3.23,79.03,"Both are Simulation roles. Freeze the 93 decisions; up to 47 additional agent reports, arbitrary endpoints."
+RQ4,shared_book_lexical,agents,2,15,,,,percent,13.33,0,49,3.12,27.78,"Freeze 44 marked decisions. If Shared book requires I where parent-coded, only 3 of 49 unmarked texts can add credit. Lower: all without credit (2/64); upper: only those with credit (5/18)."
+RQ4,shared_book_trading,trading,0,6,,,,percent,0.00,0,47,0.00,88.68,"Four replay, one paper (225), one live claim with unclear funding (252). Freeze the 93 decisions; up to 47 additional trading-role reports, arbitrary endpoints."
+RQ4,account_linked_agents,agents_with_parent_chart,0,13,,,,percent,0.00,0,2,0.00,13.33,"A codes only. Vary the two uncharted recoveries, not actual use of capital."
+RQ5,methods_parent,signal_portfolio,52,59,data_validation,4,20,percentage_points,68.14,0,0,,,"Primary forms only. Risk, execution and operations excluded from this contrast."
+RQ5,resources_parent,data_validation,13,20,signal_portfolio,2,59,percentage_points,61.61,0,0,,,Other contribution types remain in the denominators.
+RQ5,methods_agents,signal_portfolio,7,7,data_validation,0,8,percentage_points,100.00,0,0,,,"Primary forms only. Risk, execution and operations excluded from this contrast."
+RQ5,risk_execution_operations,agents,0,15,,,,percent,0.00,0,0,,,No primary focus is not absence of a component. All eight D/V contributions are resources.
+RQ6,located_project_pages_parent,parent,13,85,,,,percent,15.29,72,0,15.29,100.00,"All selected links returned HTTP 200. Others untested; range for reachable pages, not executable artifacts."
+RQ6,located_project_pages_agents,agents,5,15,,,,percent,33.33,10,0,33.33,100.00,"All selected links returned HTTP 200. Others untested; range for reachable pages, not executable artifacts."
+RQ6,operational_cue_overlap,cue_present,2,30,no_archived_cue,1,55,percentage_points,4.85,0,0,,,L or A endpoint. No operational cue for paper trading in 225. Keyword presence is not validation.
+RQ6,feedback_cue_overlap,cue_present,3,15,no_archived_cue,1,70,percentage_points,18.57,0,0,,,I endpoint. No feedback cue for 83. Keyword presence is not validation.
+RQ6,cost_keyword,offline_decision_B,39,54,other_endpoints,15,31,percentage_points,23.84,0,0,,,54 cost-cued reports in total. No structured per-report indicator of cost treatment in the chart.
+RQ6,operational_fields_defaulted,parent,85,85,,,,percent,100.00,0,0,,,"build.py defaults net cash P&L, production operations and incident/remedy/retest to 'not established'. Not independent negative observations."

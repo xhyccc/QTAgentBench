@@ -1,0 +1,27 @@
+key|doi|focus
+laser|10.1287/ijoc.2022.0055|Volatility forecasts and narratives
+disclose|10.1287/mnsc.2024.05417|Timing of earnings news and immediate price revision
+dialogue|10.1287/isre.2023.0519|Earnings-call structure and financial risk
+verify|10.1162/tacl.a.811|Evidence verifiability
+robust|10.1287/msom.2023.1229|Regime-switching tail risk
+route|10.1287/mnsc.2023.4871|Child-order spreads versus parent-order shortfall
+lever|10.1109/tkde.2023.3336185|Adaptive tick-level signals
+decay|10.1287/opre.2023.0620|Concavity and decay
+flow|10.1287/opre.2023.0151|Endogenous arrivals
+queue|10.1287/mnsc.2023.03371|Priority uncertainty
+dups|10.1287/mnsc.2023.01789|Cross-venue cancellation
+game|10.1287/moor.2024.0820|Strategic liquidation timing
+analyst|10.1287/deca.2025.0438|Decision analysis with language models
+reflect|10.1145/3589334.3645611|Reflection in prediction
+hedge|10.1145/3701716.3715232|Multi-agent decisions and risk
+hypo|10.1145/3773966.3785511|Iterative hypothesis search
+storm|10.1145/3773966.3777972|Factor-based trading without an LLM agent
+vision|10.1145/3677052.3698688|Multi-agent forecasting
+debate|10.1145/3768292.3770377|Debate and factor engineering
+crowd|10.1145/3768292.3770424|Market interaction
+swap|10.1145/3858063.3858775|Model substitution
+survey|10.1145/3858063.3858844|Adjacent review
+leak|10.1145/3858063.3858725|Information leakage
+ama|10.1145/3774904.3792821|Real-time input and simulated portfolio
+wind|10.1145/3774904.3792839|Conditioned trajectories versus order-driven market response
+finmem|10.1109/tbdata.2025.3593370|Layered memory and decision making

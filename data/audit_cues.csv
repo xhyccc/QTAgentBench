@@ -1,0 +1,505 @@
+id,page,domain,first_match
+133,5,cost,Commission
+135,1,operational,real-world deployment
+135,3,cost,commission
+135,4,time,chronological
+135,5,cost,transaction cost
+135,9,operational,real-world deployment
+135,9,cost,commission
+135,12,cost,transaction cost
+135,15,cost,Commission
+138,2,cost,transaction cost
+138,3,cost,transaction cost
+138,5,cost,transaction fee
+138,5,time,chronological
+138,7,operational,live trad
+139,5,cost,transaction cost
+139,6,cost,Transaction cost
+139,8,cost,Commission
+140,2,cost,transaction cost
+140,3,operational,actual trading
+140,3,cost,transaction cost
+140,5,operational,actual trading
+140,10,cost,Commission
+141,1,operational,brokerage
+141,1,cost,trading cost
+141,2,cost,trading cost
+141,2,feedback,market impact
+141,4,feedback,market impact
+141,5,cost,trading cost
+141,5,feedback,market impact
+141,6,cost,trading cost
+141,7,cost,trading cost
+142,3,operational,deployed to
+142,9,cost,transaction cost
+155,1,cost,transaction cost
+155,1,time,out-of-sample
+155,7,cost,transaction cost
+155,8,cost,Transaction Cost
+155,9,cost,transaction cost
+155,15,cost,Transaction Cost
+155,17,cost,Transaction Cost
+156,9,cost,Transaction Cost
+156,10,cost,transaction cost
+156,11,cost,transaction cost
+156,25,cost,transaction cost
+156,26,cost,Transaction Cost
+157,15,time,chronological
+158,4,cost,Commission
+158,25,time,data leakage
+158,28,operational,real money
+161,11,cost,Commission
+161,25,cost,Commission
+161,26,cost,Commission
+161,28,operational,brokerage
+164,1,operational,actual trading
+164,3,operational,realized P nL
+164,7,time,out-of-sample
+165,2,time,chronological
+167,1,cost,Commission
+183,1,feedback,market impact
+183,3,feedback,matching engine
+183,6,feedback,market impact
+183,9,feedback,price impact
+183,10,feedback,market impact
+183,13,feedback,market impact
+184,6,time,chronological
+184,7,time,out-of-sample
+184,8,time,Out-of-sample
+184,9,time,Out-of-sample
+184,17,time,Out-of-sample
+186,8,cost,transaction cost
+187,3,time,lookahead
+188,3,cost,transaction cost
+188,6,cost,transaction cost
+190,1,cost,transaction cost
+190,5,time,out-of-sample
+190,6,time,out-of-sample
+190,7,cost,transaction cost
+190,7,time,out-of-sample
+193,5,cost,transaction fee
+225,4,cost,transaction fee
+225,4,time,chronological
+225,6,cost,slippage
+225,14,cost,slippage
+225,14,time,chronological
+225,19,time,chronological
+226,5,time,chronological
+226,7,operational,real-world deployment
+227,5,time,out-of-sample
+227,7,time,Out-of-sample
+227,8,cost,Transaction Cost
+227,8,time,out-of-sample
+227,9,cost,transaction cost
+227,10,time,out-of-sample
+227,12,time,out-of-sample
+227,23,cost,transaction cost
+227,23,time,out-of-sample
+227,24,cost,transaction cost
+228,1,time,out-of-sample
+228,3,time,out-of-sample
+228,7,time,out-of-sample
+229,1,cost,transaction cost
+229,3,cost,transaction cost
+229,6,time,out-of-sample
+229,7,time,chronological
+229,8,time,Out-of-sample
+229,10,cost,transaction cost
+229,14,time,out-of-sample
+233,4,operational,live order
+233,5,time,chronological
+233,5,feedback,matching engine
+233,6,time,data leakage
+233,9,operational,real-world deployment
+233,12,feedback,order matching
+233,18,cost,transaction cost
+233,318,time,data leakage
+234,4,time,out-of-sample
+234,5,time,Out-of-Sample
+234,6,time,look-ahead
+234,7,time,look-ahead
+234,8,cost,transaction cost
+234,12,time,look-ahead
+234,13,time,look-ahead
+234,16,cost,transaction cost
+234,26,time,chronological
+234,27,time,chronological
+234,28,time,look-ahead
+234,29,cost,Transaction cost
+237,1,cost,Transaction Cost
+237,2,cost,Transaction Cost
+237,3,cost,Transaction Cost
+237,4,cost,Transaction Cost
+237,5,cost,Transaction Cost
+237,6,cost,Transaction Cost
+237,7,cost,Transaction Cost
+237,8,cost,Transaction Cost
+237,9,cost,Transaction Cost
+237,10,cost,Transaction Cost
+237,11,cost,Transaction Cost
+237,12,cost,Transaction Cost
+237,13,cost,Transaction Cost
+237,14,cost,Transaction Cost
+237,15,cost,Transaction Cost
+237,16,cost,Transaction Cost
+237,17,cost,Transaction Cost
+237,18,cost,Transaction Cost
+237,19,cost,Transaction Cost
+237,20,cost,Transaction Cost
+237,21,cost,Transaction Cost
+237,22,cost,Transaction Cost
+237,23,cost,transaction cost
+237,24,cost,transaction cost
+238,1,time,look-ahead
+238,2,time,Lookahead
+238,3,time,Look-ahead
+238,4,cost,slippage
+238,4,time,Look-Ahead
+238,5,cost,transaction cost
+238,6,cost,Transaction Cost
+238,6,time,Look-Ahead
+238,6,feedback,Market Impact
+238,7,cost,slippage
+238,7,time,data leakage
+238,7,feedback,market impact
+238,8,time,look-ahead
+238,9,time,Survivorship
+238,10,time,lookahead
+238,11,time,look-ahead
+238,13,time,Look-ahead
+238,14,time,Look-ahead
+238,15,time,Survivorship
+238,17,time,look-ahead
+238,18,time,look-ahead
+238,19,time,data leakage
+239,5,time,out-of-sample
+239,6,cost,transaction cost
+241,5,cost,transaction cost
+241,5,time,out-of-sample
+241,7,cost,transaction cost
+242,1,operational,real trading
+242,5,cost,Transaction cost
+242,5,time,look-ahead
+259,1,operational,live market
+259,1,feedback,Market Impact
+259,2,operational,real trading
+259,2,feedback,Market impact
+259,3,feedback,market impact
+259,4,feedback,Market Impact
+259,5,feedback,market impact
+259,8,operational,real trading
+259,8,cost,slippage
+259,8,feedback,market impact
+259,9,cost,slippage
+259,9,feedback,market impact
+259,10,feedback,market impact
+259,12,feedback,price impact
+259,35,time,out-of-sample
+259,35,feedback,market impact
+259,36,cost,slippage
+259,36,feedback,market impact
+259,38,feedback,market impact
+260,1,cost,transaction cost
+260,2,cost,transaction cost
+260,3,cost,transaction cost
+260,6,cost,transaction cost
+260,10,cost,Transaction cost
+260,17,operational,real trading
+260,20,cost,transaction cost
+260,23,time,out-of-sample
+260,31,cost,transaction cost
+261,6,cost,transaction cost
+261,27,time,data leakage
+261,31,operational,brokerage
+261,35,feedback,market impact
+261,36,cost,transaction cost
+261,43,time,data leakage
+263,4,operational,Real-world deployment
+263,9,time,look-ahead
+263,10,cost,transaction cost
+263,12,cost,transaction cost
+266,1,time,out-of-sample
+266,2,time,out-of-sample
+266,9,time,out-of-sample
+266,10,time,out-of-sample
+266,16,time,out-of-sample
+266,27,time,out-of-sample
+266,28,time,out-of-sample
+266,29,cost,transaction cost
+266,29,time,Out-of-sample
+266,30,cost,transaction cost
+266,30,time,Out-of-sample
+31,2,cost,commission
+31,4,cost,Commission
+31,5,time,chronological
+31,6,cost,commission
+31,8,cost,Commission
+31,9,cost,commission
+31,10,cost,trading cost
+31,12,cost,commission
+31,13,cost,trading cost
+34,5,time,out-of-sample
+34,7,time,out-of-sample
+40,1,cost,Commission
+40,2,cost,Commission
+40,9,cost,Commission
+40,12,time,chronological
+51,2,operational,deployed to
+51,11,feedback,Price impact
+54,7,cost,transaction cost
+64,2,feedback,market impact
+64,8,cost,execution cost
+66,1,operational,real money
+66,7,operational,Real Money
+66,7,cost,trading cost
+66,8,operational,real money
+69,7,time,Out-of-sample
+75,1,time,Out-of-Sample
+75,2,time,out-of-sample
+75,3,time,out-of-sample
+75,4,time,out-of-sample
+75,6,time,out-of-sample
+75,9,time,out-of-sample
+75,10,time,out-of-sample
+75,11,time,out-of-sample
+75,14,time,out-of-sample
+75,15,time,out-of-sample
+75,16,time,Out-of-sample
+75,25,time,out-of-sample
+75,27,time,out-of-sample
+75,28,time,out-of-sample
+75,29,time,out-of-sample
+75,30,time,out-of-sample
+75,31,time,out-of-sample
+75,34,time,out-of-sample
+75,36,time,Out-of-Sample
+75,37,time,out-of-sample
+75,40,time,out-of-sample
+75,43,time,out-of-sample
+75,44,time,out-of-sample
+75,45,time,out-of-sample
+75,47,time,out-of-sample
+75,48,time,out-of-sample
+75,51,time,out-of-sample
+75,96,time,Out-of-sample
+75,106,time,out-of-sample
+77,1,time,out-of-sample
+77,2,time,out-of-sample
+77,12,time,out-of-sample
+78,5,time,look-ahead
+78,10,cost,trading cost
+78,10,feedback,market impact
+78,11,time,out-of-sample
+78,13,cost,Commission
+83,7,time,out-of-sample
+83,13,time,out-of-sample
+83,14,time,out-of-sample
+92,2,cost,execution cost
+92,3,cost,transaction cost
+92,8,cost,Commission
+108,3,time,out-of-sample
+108,4,time,out of sample
+108,13,time,out-of-sample
+108,14,time,out-of-sample
+108,18,time,out-of-sample
+108,29,time,look-ahead
+108,30,cost,transaction cost
+108,30,time,out-of-sample
+108,31,cost,transaction cost
+108,31,time,out-of-sample
+108,63,time,out-of sample
+108,95,time,out-of-sample
+108,103,cost,transaction cost
+108,104,cost,transaction cost
+108,104,time,out-of-sample
+108,105,cost,transaction cost
+108,105,time,out of sample
+108,106,time,out of sample
+108,107,cost,Transaction Cost
+108,108,cost,Transaction Cost
+108,109,cost,Transaction Cost
+108,110,cost,Transaction Cost
+108,111,cost,Transaction Cost
+108,112,cost,Transaction Cost
+108,113,cost,Transaction Cost
+108,177,time,out-of-sample
+108,179,time,out-of-sample
+122,4,cost,commission
+122,4,feedback,market impact
+122,7,feedback,market impact
+122,8,feedback,market impact
+122,10,cost,execution cost
+127,3,operational,deployed on
+127,4,operational,deployed on
+150,3,operational,actual trading
+150,3,cost,transaction cost
+150,5,cost,commission
+150,7,cost,commission
+150,8,operational,actual trading
+150,9,cost,Commission
+152,3,cost,commission
+152,5,feedback,market impact
+152,6,operational,lessons learned
+152,7,time,chronological
+152,10,cost,Commission
+152,35,cost,transaction fee
+170,3,operational,production system
+170,6,operational,deployed in
+170,8,operational,deployed in
+172,2,operational,deployed in
+172,2,cost,transaction cost
+172,3,operational,deployed in
+172,6,cost,transaction fee
+175,2,operational,real-world deployment
+175,3,operational,real-world deployment
+176,7,cost,transaction cost
+178,5,time,chronological
+180,1,cost,Commission
+180,10,cost,Commission
+180,15,operational,real-money
+181,1,operational,real trading
+181,4,operational,real trading
+181,4,feedback,market impact
+181,9,feedback,price impact
+195,1,feedback,market impact
+195,2,feedback,market impact
+195,3,feedback,market impact
+195,5,feedback,market impact
+195,6,feedback,market impact
+195,7,feedback,market impact
+195,9,feedback,market impact
+195,10,feedback,market impact
+195,11,feedback,market impact
+195,12,feedback,market impact
+195,13,feedback,market impact
+195,14,feedback,Market impact
+195,16,feedback,market impact
+195,17,feedback,market impact
+195,18,feedback,order matching
+195,19,feedback,order matching
+195,22,feedback,market impact
+195,27,cost,Commission
+195,28,feedback,market impact
+195,33,feedback,market impact
+195,34,feedback,Market Impact
+195,35,feedback,market impact
+197,1,time,out-of-sample
+197,4,operational,live trad
+197,4,cost,transaction fee
+197,10,cost,Commission
+197,12,time,chronological
+203,5,operational,deployed on
+203,28,cost,transaction fee
+203,30,cost,Commission
+203,44,time,data leakage
+203,46,feedback,Market impact
+203,51,time,data leakage
+203,76,operational,deployed in
+203,87,time,survivorship
+204,2,operational,live trad
+204,2,cost,transaction fee
+204,3,operational,Brokerage
+204,3,time,look-ahead
+204,4,operational,brokerage
+204,5,cost,Slippage
+204,9,cost,transaction cost
+204,11,cost,transaction cost
+204,11,time,out-of-sample
+204,12,operational,in production
+204,12,cost,Transaction cost
+204,12,time,data leakage
+204,19,operational,brokerage
+204,20,operational,brokerage
+204,35,operational,real-world deployment
+204,36,cost,slippage
+204,37,operational,brokerage
+204,37,cost,Transaction cost
+204,57,operational,In production
+204,63,operational,In production
+204,64,operational,in production
+205,2,cost,trading cost
+205,3,operational,realized PnL
+205,3,cost,commission
+205,4,operational,real trading
+205,6,time,chronological
+205,7,cost,transaction cost
+205,11,cost,transaction cost
+205,13,cost,commission
+205,14,operational,deployed in
+205,14,cost,trading cost
+205,15,operational,deployed in
+205,16,cost,transaction cost
+205,17,operational,realized PnL
+205,17,cost,trading cost
+205,18,operational,realized PnL
+205,18,cost,commission
+205,20,operational,deployed in
+205,21,time,Chronological
+205,23,cost,commission
+205,25,cost,transaction cost
+207,1,feedback,Price Impact
+207,5,time,chronological
+207,10,cost,Slippage
+207,11,time,chronological
+207,12,feedback,market impact
+208,4,cost,Commission
+210,1,feedback,market impact
+210,11,feedback,market impact
+213,5,operational,lessons learned
+213,7,time,Out-of-Sample
+216,1,operational,deployed in
+216,1,time,chronological
+216,2,operational,deployed in
+216,2,time,chronological
+216,3,operational,production system
+216,3,time,chronological
+216,6,operational,production system
+216,8,operational,deployed at
+217,2,time,look-ahead
+217,3,cost,transaction cost
+217,3,time,look-ahead
+217,4,operational,deployed on
+217,8,time,look-ahead
+217,10,time,look-ahead
+217,11,cost,transaction cost
+217,12,operational,deployed on
+217,12,time,look-ahead
+217,13,cost,transaction cost
+217,15,cost,slippage
+217,22,operational,live trad
+217,22,cost,Commission
+217,22,time,Look-ahead
+217,25,cost,Transaction fee
+217,25,time,Look-ahead
+218,2,time,out-of-sample
+218,3,time,look-ahead
+218,4,time,look-ahead
+218,11,operational,brokerage
+218,11,cost,Transaction cost
+221,3,operational,live market
+221,3,cost,transaction cost
+221,4,operational,real trading
+221,5,cost,transaction cost
+221,5,feedback,market impact
+221,18,cost,transaction fee
+221,20,cost,transaction cost
+221,23,cost,transaction cost
+221,26,cost,transaction cost
+221,26,time,walk forward
+221,26,feedback,market impact
+221,27,operational,paper trading
+221,28,cost,transaction cost
+221,28,feedback,market impact
+222,5,time,chronological
+222,10,cost,Transaction Cost
+252,2,operational,live trad
+252,2,cost,slippage
+252,3,cost,transaction fee
+252,4,operational,deployed in
+252,4,cost,execution cost
+252,6,operational,live trad
+252,7,operational,Live trad
+252,8,operational,Live trad
+252,10,operational,Realized PnL
+252,16,operational,live trad
+252,16,cost,transaction cost

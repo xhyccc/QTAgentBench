@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-23",
+  "status": "Explanatory diagnostic designed after enumerating receipt collisions, before collecting any responses to these prompts. Not externally preregistered. No changes to execution scores.",
+  "models": ["gpt-6-luna", "mai-code-2", "gemini-4-neon", "grok-4.7"],
+  "efforts": ["low", "high"],
+  "views": ["receipts", "rival"],
+  "order_seed": 23122604,
+  "pairs": 13,
+  "ceiling": 416,
+  "target": "Tight minimum and maximum rival displacement over allowed within-branch supply changes, given all displayed prices, our receipts and the rival requests. The rival view additionally reveals the two realized rival fills, never the unobserved counterfactual. Strict JSON integers; no repairs. Two views of one fixed reference order; no model order is executed.",
+  "construction": "Use every ambiguous archived test start and one point-identified control per start. In lexicographic root,branch order, match without replacement on function and branch, then minimize absolute requested-lot difference, absolute year difference, root ID. Exclude all ambiguous roots from the control pool. This enriches ambiguity and is not a prevalence design.",
+  "assignment": "Shuffle the 26 starts and within each shuffle the model x effort x view Cartesian product. One fresh session per cell, at most four workers. No shared transcripts, no retries, no tools. Same 120-second send-and-wait timeout. A timed-out or interrupted scheduled request is unknown; a returned malformed answer fails.",
+  "analysis": "Primary: change in exact bounds after revealing rival fills, averaged equally over configurations separately for ambiguous starts and controls. Report all model by effort cells. Secondary: high minus low within each view, false point certificates on ambiguous private records, claims excluding the true identified set, and paired difference of disclosure gains across matched strata. Compare with oracle and always-report-one-point ceilings. Resample whole matched pairs 20,000 times and omit one pair in turn; percentages, pointwise descriptive envelopes only. No population, trading-profit or significance claim. Changing evidence changes the target set for ambiguous starts; controls hold the target fixed. Prompt length, effort implementations, service drift and variation across sessions may also matter."
+}

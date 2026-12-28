@@ -1,0 +1,5 @@
+model,pairs,joint,joint_unknown,zero_correct,one_correct,positive_on_zero,zero_on_one,invalid,missing
+gpt-6-luna,14,11,0,13,11,0,0,0,0
+mai-code-2,14,12,0,12,13,1,0,0,0
+gemini-4-neon,14,12,0,14,12,0,0,2,0
+grok-4.7,14,14,0,14,14,0,0,0,0

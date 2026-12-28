@@ -1,0 +1,9 @@
+model,commitment,admitted,returned,missing,missing_forced_zero,recovery_failures,report_format,retry_risk,retry_short,other_report_errors,decoded_reports,rival_errors,instruction_failures,execution_failures,rejected_zero_due,rejected_positive_due,rejected_missed_lots,returned_positive_due,returned_required_lots,returned_executed_lots,returned_missed_lots
+gpt-6-luna,matched,1116,1116,0,0,60,0,12,1,47,1116,7,13,1,12,0,0,361,927,926,1
+gpt-6-luna,other-admitted,372,372,0,0,35,0,0,0,35,372,4,0,0,0,0,0,163,468,468,0
+mai-code-2,matched,1592,1592,0,0,13,0,2,0,11,1592,0,2,0,2,0,0,563,1499,1499,0
+mai-code-2,other-admitted,157,156,1,1,1,0,0,0,1,156,0,0,0,0,0,0,60,140,140,0
+gemini-4-neon,matched,1776,1776,0,0,0,0,0,0,0,1776,0,0,0,0,0,0,634,1652,1652,0
+gemini-4-neon,other-admitted,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+grok-4.7,matched,1774,1772,2,1,51,51,0,0,0,1721,0,51,15,36,15,41,631,1641,1600,41
+grok-4.7,other-admitted,7,7,0,0,0,0,0,0,0,7,0,0,0,0,0,0,4,14,14,0

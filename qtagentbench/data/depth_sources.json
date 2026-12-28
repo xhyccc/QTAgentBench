@@ -1,0 +1,32 @@
+{
+  "design": "e1fed25c813ba0092d9a7a60abd5d3846aa28d22c4d76e144e5af7264ca72d7a",
+  "parent": "b47f38ed674fd7b6a7f9387ce6e76fb9def61f3f9ef8cd84ca54754124fc120f",
+  "blocks": "c59ace004f8a51da15eb3982aa3939081d835071fab0e52c4f9e12d6d15262a7",
+  "sources": [
+    {
+      "symbol": "AMZN",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AMZN_2012-06-21_10.zip",
+      "sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f"
+    },
+    {
+      "symbol": "AAPL",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_10.zip",
+      "sha256": "326839316d67d7819ca0541ffdf73cdb044d6ae4105cce0ef9c615e8848e9d43"
+    },
+    {
+      "symbol": "GOOG",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_GOOG_2012-06-21_10.zip",
+      "sha256": "2fa66b61c7c4d4cd3f19180aaa7f5937a26355f81b2ac8e4a84e36550e8dde4a"
+    },
+    {
+      "symbol": "INTC",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_INTC_2012-06-21_10.zip",
+      "sha256": "327121717467df0050654ba8a76e490d4dfe5a454a166294ace59b7e0877dff6"
+    },
+    {
+      "symbol": "MSFT",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_MSFT_2012-06-21_10.zip",
+      "sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "windows": 125,
+  "decisions": 48000,
+  "years": 25,
+  "inputs": {
+    "book_design.json": "0b3bd67808d12bf38afdaf5bdb26f99200b938b87722352b39b894e2139ae027",
+    "book.py": "e0f8c2668cab5375db2a31e6b32b60b2df57e3467f73e267499d3f74e06b9269",
+    "ecb_exr.csv": "1a9bfa3e92e2fbd0a2d60d77ca559cd4ea8474c28b404b04ad08095e441088df",
+    "ecb_source.json": "50311a46d7bc2f0d73cf0fe0a1e4be57043ec580d0a31db0ef2c65fe1e32136f",
+    "desk.py": "c44b869f7fb19b8f3295d8e560275198266f60a55846e433833ee4038312002d",
+    "metrics.py": "2ed791344b7836e3e9d14485fe0030527082646ad69d90545799bbd49f3be081"
+  },
+  "outputs": {
+    "events.csv": "fd7b31c1b5fe110f368a53a4490154a560986a86393e6346c09bfd585b1268d8",
+    "interaction.csv": "17164db99f6b9c978bf12b5712fdd050af220cd90830a85e01a31d1720cf21d6",
+    "paths.csv": "96242c6da85d7dd67a030d5fad940991ae50073efddb3a650707adb20de57841",
+    "summary.csv": "456975cd5701f6675baf2d767b952a7e111a6ecb7508810c2c069d4357d36795",
+    "summary.tex": "f011f9b000e4a6b66742fe553a70bade70dbddd68958038bdb974e4ecf873cc4"
+  }
+}

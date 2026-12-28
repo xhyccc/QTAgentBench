@@ -1,0 +1,17 @@
+profile,market,noise,foil,task,actor,controllers,paths,reference_passes,delta_lo,crossed_lo,delta_hi,crossed_hi
+p011,vacuum,mixed,rotating,full,gpt-6-luna,128,16,15,-1.416016,-3.662109,-1.416016,0.0
+p011,vacuum,mixed,rotating,full,mai-code-2,128,16,15,0.0,0.0,0.0,0.0
+p011,vacuum,mixed,rotating,full,gemini-4-neon,128,16,15,0.0,0.0,0.0,0.0
+p011,vacuum,mixed,rotating,full,grok-4.7,128,16,15,-1.464844,-3.90625,-0.683594,0.195312
+p017,halt,mixed,rotating,full,gpt-6-luna,128,16,5,-0.488281,-1.464844,-0.488281,0.0
+p017,halt,mixed,rotating,full,mai-code-2,128,16,5,0.0,0.0,0.0,0.0
+p017,halt,mixed,rotating,full,gemini-4-neon,128,16,5,0.0,0.0,0.0,0.0
+p017,halt,mixed,rotating,full,grok-4.7,128,16,5,-0.488281,-1.5625,0.292969,1.757812
+p021,reversal,mixed,rotating,full,gpt-6-luna,128,16,14,-1.220703,-3.175049,-1.220703,0.0
+p021,reversal,mixed,rotating,full,mai-code-2,128,16,14,0.0,0.0,0.0,0.0
+p021,reversal,mixed,rotating,full,gemini-4-neon,128,16,14,0.0,0.0,0.0,0.0
+p021,reversal,mixed,rotating,full,grok-4.7,128,16,14,-1.367188,-3.662109,-0.585938,0.292969
+p023,race,mixed,rotating,full,gpt-6-luna,128,16,1,-0.097656,-0.488281,-0.097656,0.0
+p023,race,mixed,rotating,full,mai-code-2,128,16,1,0.0,0.0,0.0,0.0
+p023,race,mixed,rotating,full,gemini-4-neon,128,16,1,0.0,0.0,0.0,0.0
+p023,race,mixed,rotating,full,grok-4.7,128,16,1,-0.097656,-0.439453,0.683594,2.34375

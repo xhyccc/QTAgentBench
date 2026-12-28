@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23",
+  "status": "Exploratory extension, specified after the level-one findings and before computing displacement on the ten-level files. Only archive names and dimensions were checked in advance. No public preregistration.",
+  "question": "Can a pre-execution best quote and the observed size identify the immediate loss of displayed capacity if a successor can cross one additional cent?",
+  "frame": "Use the same five stocks and date as display_holdout. Reconstruct the same all, untied and disjoint level-one anchor sets. Do not use ten-level row offsets or future messages to choose anchors. Join execution messages by all six fields and require a matching pre-event best price and size on both sides. Exclude any non-unique keys from either stream and report every exclusion.",
+  "action": "At the pre-event snapshot debit only the reported visible execution from its own best. Insert an immediate hypothetical same-direction taker demanding the previous best quantity. Freeze every other order, including any further legs of a marketable order. Compare capacity with and without the debit. No intervening events, queue inference, hidden supply, routing, price prediction or inferred trader response.",
+  "cents": [0, 1, 5],
+  "primary": "One cent through the original best. For each event, report how often extra displayed depth absorbs the entire debit and the mean lost quantity divided by the focal execution size (events equally weighted). Zero cents is an identity check; five cents is a sensitivity. Verify sorted levels and complete coverage through each limit before computing. Separate per-stock, equal-stock, untied and disjoint estimates. No IID or claim of generalization to other days.",
+  "ambiguity": "Within each symbol, group matched executions by identical side, pre-event best bid and ask prices and quantities, and executed size. Report how many groups contain both no loss and positive loss, events in those groups and the minimum empirical number of classification mistakes by any fixed function of that snapshot. Do not count two rows as independent days.",
+  "retention": "Aggregate counts and sums only. Read pinned public archives in memory and distribute neither order IDs nor individual messages."
+}

@@ -1,0 +1,9 @@
+id,date,url,http,pages,sha256
+87,2026-12-16,https://arxiv.org/pdf/2508.02739,200,36,463f0c04946cccacca664680bab00b1c010938fe945e11596b61ae880f447e50
+124,2026-12-16,https://personal.ntu.edu.sg/boan/papers/KDD23_Stock.pdf,200,11,753d0ec0c60ac1d229a7b7453e7e300f7f30a4adcef747abc8dd5b394809906d
+168,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2024/file/f90fc76b199fe6b0ec2a51aaf72c3277-Paper-Conference.pdf,200,21,bc8ad66b07d7290bf12cd6cfcf60f062a8ce3f7caab04bdb6ade2a9f1ed9170c
+196,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2025/file/2e809adc337594e0fee330a64acbb982-Paper-Conference.pdf,200,18,cf9c0e3a2be0e520916ebe03cde0e9e1e2933947351d8c971eb6fea2908d50dc
+257,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2026/file/06115011841a8d500050261c0ac4b1e4-Paper-Conference.pdf,200,28,a7cfd014a29d14be51de052c94906026193ca500c4bb0cf4722e6fdf0737a83b
+249,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2026/file/4f3820576130a8f796ddbf204c841487-Paper-Conference.pdf,200,60,3234499fdd0046a6556a614a5379e770ca167eb599b670042d7fa83fd6bf0e23
+255,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2026/file/741aab8b41a2987867acc9939ad50383-Paper-Conference.pdf,200,21,5d26b8d22ef091fb89e1ae2b968821092f6f6b6ccc048f95b365713c4b182fd5
+250,2026-12-16,https://proceedings.iclr.cc/paper_files/paper/2026/file/9b905031125e56a557db38dff4fa8d21-Paper-Conference.pdf,200,24,41e272e470304d5977d94fec4d874598ff2dff3d3d3ef0377e92059cf598e13b

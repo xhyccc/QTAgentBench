@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23",
+  "status": "Exploratory extension after earlier results. Fixed before collecting any responses to this protocol; not a public preregistration.",
+  "question": "Can a model decide which missing causal record to request, not just compute a loss when an evaluator supplies it?",
+  "unit": "32 distinct two-venue test windows from the paired bank with positive fills at both venues. No additional historical dates. Synthetic updates, linkage assignments and rival demands. One unique task per session.",
+  "construction": "Per root keep the branch with the greatest minimum residual depth among those with both fills, refill first on ties. Generate signed updates for two independent unknown trigger bundles and one confirmed update. Toggle only the confirmed trigger. Require nonnegative queues after each event in every world, some actual rival trade, nonconstant loss and a unique minimax query in each version, and positive remaining uncertainty in at least one version. Keep examples both where the best query switches and where it stays fixed. Do not use model scores.",
+  "case_seed": 23122671,
+  "order_seed": 23122672,
+  "windows": 32,
+  "allocation": "Use 16 switch and 16 stable pairs. Choose support across years first using a fixed permutation. Balance the initial optimal label within each stratum by interchanging the arbitrary group IDs. Cross confirmed external vs linked with raw vs reconciled inputs. Randomize the 128 case variants, then model order within each variant. Four workers, four original services, low effort, 120 seconds, no tools, one new session per cell. No replacement.",
+  "models": ["gpt-6-luna", "mai-code-2", "gemini-4-neon", "grok-4.7"],
+  "effort": "low",
+  "timeout": 120,
+  "ceiling": 512,
+  "primary": "Proportion with an exactly decoded optimal inquiry AND four tight conditional endpoints. Reconciled minus raw, first average over both trigger versions and all four models within window, then weight windows equally. Bound missing outcomes at opposite extremes, cluster by reference year, 20000 resamples of intact years with ratio-of-totals weighting, omit one year at a time. Descriptive pointwise envelopes only.",
+  "secondary": "Separate correct query from correct bounds, distinguish malformed replies and timeouts. Score both query decisions jointly within each switch or stable pair. Compare label-only, largest absolute bundle volume (tie: 1), independent fair guesses, observation-only and exact public-input controls. A controller ignoring the confirmed link cannot solve both query choices in a switch pair. No pooling with earlier disclosure tasks. Reconciliation also changes prompt length and presentation; no pure token or model-size effects.",
+  "timing": "This is a contingent audit policy. The model chooses a source and reports both possible continuations without observing which reply occurs. It does not place a trade or actually query an exchange."
+}

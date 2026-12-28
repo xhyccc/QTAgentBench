@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use QTAgentBench or the Study 1 audit artifacts in your research, please cite this work."
+type: software
+title: "QTAgentBench: When the Market Answers Back — What Can a Trading-Agent Benchmark Identify?"
+version: "1.0.0"
+date-released: "2026-12-28"
+license-url: "https://github.com/xhyccc/QTAgentBench/blob/main/LICENSE"
+repository-code: "https://github.com/xhyccc/QTAgentBench"
+url: "https://github.com/xhyccc/QTAgentBench"
+authors:
+  - family-names: "Xiong"
+    given-names: "Haoyi"
+  - family-names: "Diao"
+    given-names: "Peng"
+  - family-names: "Yaowang"
+    given-names: "Yinjie"
+  - family-names: "Li"
+    given-names: "Yuchen"
+keywords:
+  - quantitative trading
+  - LLM agents
+  - empirical benchmarking
+  - counterfactual identification
+  - market feedback
+  - market microstructure

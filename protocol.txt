@@ -1,0 +1,500 @@
+Working protocol | 2026-12-16 | not registered | drafted after access and volume pilots
+Target: English scoping-review draft; no destination track, anonymity rule or page limit
+assumed. ACM template page https://www.acm.org/publications/proceedings-template and
+authors.acm.org LaTeX instructions challenged automated access on 2026-12-16.
+Use the installed unmodified acmart (https://ctan.org/pkg/acmart), sigconf, nonacm,
+not a claim of submission compliance. PRISMA-ScR, PRISMA-S and new-review flow:
+https://www.prisma-statement.org/{scoping,prisma-search,prisma-2020-flow-diagram}.
+
+2026-12-17 amendment (post hoc): main manuscript now uses the installed ACM
+sample-acmsmall.tex journal style (acmart, acmsmall, nonacm draft). ACM's
+https://www.acm.org/publications/authors/submissions-bottom was checked via
+indexed guidance and the local official sample; direct ACM access returned 403.
+No specific Transactions journal, publication record or submission stage assumed.
+The archived broad review retains its original format. Extend the comparison to
+INFORMS, TKDE, TACL, WWW, WSDM and ICAIF. Keep context, methods and empirical
+agent work distinct and do not change the original nested denominators.
+
+2026-12-18 amendment (post hoc): organize the synthesis around industry
+functions, delegated actions, scope, seven questions and findings. Cite
+broker, regulatory and software documentation as context, not review units.
+Use the artifact survey to connect the review to QTAgentBench.
+Resource discovery adds ranked public GitHub (is:public archived:false),
+Hugging Face datasets and OpenAlex results, capped at 20 per query. See
+data/qt_resources/queries.csv and scripts/qt_resources.py. Deduplicate URLs,
+then link named resources to papers and repository snapshots. This is a
+purposive map of assets, including adjacent controls and preprints, not a
+second estimate of deployment prevalence. Report documented checks; a
+missing credit is not evidence that the software lacks an implementation.
+
+The combined article in main.tex includes review.tex. Use
+the same expression over all available pages in the 93 nested texts, including
+references and checklists. This post hoc lexical sensitivity does not rewrite
+the archived first-four-page decisions. Record late passages and the alternative
+treatment of retrieval-assisted simulation. Do not promote a candidate to a
+new inclusion on the basis of keyword hits. Blank records in data/adjudication/
+have no evidentiary weight until completed independently by human readers.
+
+QTAgentBench design, 19 December 2026. The case construction and market
+calibration rules were specified after inspecting earlier experiments,
+not preregistered. Score paired order execution and continuous control
+separately. The review illustrations, single-check exercises, assisted
+variants and short pilots are not scored. Keep all decision times in the
+separate 125-window limit-order-book study. It is a mechanism control,
+not part of either model denominator.
+
+Model comparison amendment, 21 December 2026. GPT-6 Luna (gpt-6-luna),
+MAI Code 2 (mai-code-2), Gemini 4 Neon (gemini-4-neon) and Grok 4.7
+(grok-4.7) all use reasoning_effort=low. Only the first pair inherits
+five draws from the paired-order experiment. The other pair starts
+from draw 1, not from earlier isolated tickets. Each has 128 attempts
+per start. For the matched collection, shuffle the two models and 14
+starts within each draw; randomize the two controller requests within
+draw separately. Keep the two budgets separate from past collections:
+7,168 order requests at most and 256 controller requests at most. Pin
+the clients, reject a different usage model ID, and never replace a
+missing reply. Model IDs do not identify immutable weight snapshots.
+The same effort label need not imply equal computation. Between waves,
+model and collection date are confounded. The comparison estimates
+repeatability within configurations, not a causal model-size effect.
+
+Paired order bank: unassisted two-venue optimization with skew, disorder,
+redelivery and single-fault near misses. No model scores enter case
+selection. Keep a root only if there are at least two feasible allocations,
+the rival loses different quantities in the two reference futures, and
+two or more of four shortcuts fail to produce the exact first action.
+In order, the shortcuts omit clock correction, apply only the base size,
+flatten each offer ladder, or route greedily one lot at a time. Publish
+the reason for each exclusion. This deliberately enriches the sample for
+market feedback; do not estimate its population frequency from these cases.
+Use 61 development and 141 test roots for conformance checks. Reuse the
+seven-window deep panel for model results. Preserve both flows, all four
+models and every one of their 128 draw IDs, including missing outcomes.
+Report all six full-pass differences (left minus right), with sharp
+missing bounds, paired whole-window resampling and leave-one-window-out
+sensitivity. The seven different functions each have only one date;
+the intervals describe this panel rather than a population of markets.
+Do not infer that the entire bank was evaluated by models. The 32
+paired-seed sensitivity per window is deterministic, not new inference.
+
+Event-time bank: force full control with mixed delivery and rotating
+single-fault distractors. Compare the fixed Desk program on the same
+1,024 development seeds per candidate regime, disjoint from test seeds.
+Keep 5–95% service success inclusive. A 10–90% check retains the same
+four. Report these conditions without claiming that deployment
+frequencies or significant model differences have been established.
+The threshold is 90% aggregate completion with no denied command.
+Record first error and first denial separately. Evaluate each of 128
+controller slots per model on identical test path IDs 0–15. The
+1,024-path (4,096 for Halt) fixed-policy comparisons are not additional
+LLM calls. Keep the three paired controller boundary probes separate.
+Exploratory coverage check: apply those same controllers to IDs 16–1023
+per regime without further sampling of model replies. Compare the
+disjoint path groups, never pool them in the primary service endpoint.
+
+For acquisition details see qtagentbench/data/high_k.json,
+model_comparison.json and recordings.json. All eligibility decisions and
+filter parameters are reproducible from the local snapshots. The raw
+source releases are archived separately. No new responses were collected
+during calibration. Retain historical input digests in the collection
+manifests; the current release has its own offline integrity list.
+
+Contract: publications 2023-01-01 through 2026-12-16, indexed date or proceedings
+year. Purposive flagship panel for AI (AAAI, IJCAI, AIJ, JAIR), ML (NeurIPS,
+ICML, ICLR, JMLR), mining (KDD including applied, TKDE, TKDD), statistics (JASA,
+JRSS-B, Biometrika, Annals of Statistics). No claim of representativeness. Use
+OpenAlex/ISSNs, official title indexes and Crossref ranked conference retrieval.
+Keep only title-query matches as records; log coverage separately. Match DOI then
+normalized title; check possible multiple versions. Unit is a published report,
+not an independent trading strategy. No preprint-only evidence; author manuscripts
+may supply text for matched publications, flagged separately. No citation cutoff.
+
+Include financial instrument signals (including forecast-only), data or simulators
+for tradable markets, trading policies, asset allocation, portfolio risk and
+hedging, order execution, market making, post-trade evaluation and production.
+Include nonempirical work with this explicit focus. Exclude generic time-series
+illustrations, nonfinancial trades/portfolios, credit/business risk, corporate
+analysis or financial NLP without a direct tradable target, unrelated market
+design, workshop-only or non-paper records. Preserve ambiguous hits for assessment.
+One AI screen; no independent human decision yet. Log title/abstract decisions,
+attempts and full-text reasons. Do not infer deployment or affiliation from title.
+
+Primary step = object changed by the main contribution, not the last metric;
+report team sets and primary form by step. Code forecast-only separately from
+decisions with frozen prices and from actions changing subsequent public state.
+Tag data use, cost treatment, resource claims, prospective paper trials, live
+orders, production use, operating lessons and realized P&L independently.
+Look for counterexamples; compare strict computing-only vs finance-linked reports
+descriptively, excluding unknowns from strict classification. No pooled returns,
+causal test or field prevalence estimate. Reassess with second coders, record
+disagreements and reconcile before submission. Freeze changes in README.
+
+23 December 2026 | Author-side revision, not a registration
+
+Preserve the December 16-21 release as the reference for retrieval, scores
+and raw responses. No aggregate quality or trading-profit score. The
+retrospective analyses below follow earlier model results. Data collection
+plans for the complementary orders and disclosure task were frozen before
+making those particular requests. Their run manifests list inputs and the
+start order; check the timestamps and hashes rather than assuming simultaneous
+completion. Separate schedules may run concurrently. The assessed models
+see only the simulated task, never the manuscript, another case, a grader,
+source code, a filesystem, web tools or an exchange.
+
+Review. The first 93 assessed texts and the 93 in the nested screen have 85
+in common. Do not count recovered texts twice. Use review_sensitivity.py
+for finite report-level completion bounds, not sampling intervals. For a
+share with m additional eligible records possible and a fixed initial k/n,
+use k/(n+m) to (k+m)/(n+m) when all labels are possible. Do not extrapolate
+to out-of-frame records. In the history contrast, preserve the observed
+forecast indicator and assign unresolved histories in opposite directions
+at the two extrema. An academic discipline and a publication-history proxy
+are different exposures. Terms in the title, snippet or byline do not verify
+professional training.
+
+The uniform 'not established' fields in the legacy parent export are defaults,
+not report-level adjudication. For operations_audit.psv inspect candidate
+passages for the 15 agent texts and parent-only record 66. Separate source
+time, modelled costs, tests, funded orders, reconciliation and operating
+incidents. Only own live-order/account claims trigger the ledger and incident
+chain checks. Report unassessed explicitly. The 21-lead targeted sensitivity
+uses the original expression on 47 outstanding titles and available abstracts
+and on 26 unlinked titles; expand with the expression in review_sensitivity.py
+and one purposive feedback title. H/R number the data rows of hits.csv and
+rescan_hits.csv from 1. No promotion to the dated inclusion set. Publisher
+passages supplied by a supplementary retrieval agent are not archived local
+texts. Record access problems. The operational extraction and critiques were
+AI-assisted, not a second independent human review.
+
+Second pass on the same 15 nested reports: do not let mutually exclusive
+primary labels force the association under study. Record model control
+(including delegated orders and generated trading rules), shared matching
+in the evaluated setting, economic returns (including group and factor
+returns), and a paired focal-order intervention on another trader's fill
+independently in overlap_audit.psv. Distinguish unclear and not located.
+Vary the treatment of direct decisions, translated code, fixed allocation,
+group returns, rescaled outcomes and repeated harnesses. No claim about
+all publications rests on absence within these extracts.
+
+The publication-record overlay in bibliographic_checks.csv covers the
+29 parent reports cited in the combined paper, including the subsequent
+SpotlightTrader sensitivity check. Use matching titles and
+uncontested bibliographic fields; omit conflicting publication pages or
+publishers. Distinguish publisher bylines and issue dates from the frozen
+index records used to classify teams. A metadata match or lack of a
+Crossref update flag is not a human determination of identity, validity
+or absence of later notices.
+
+Orders. data/transfer_design.json relative to qtagentbench/ specifies
+134 windows outside the seven deep replicates, one assigned flow each,
+and 14 pairs of distinct zero/one-lot mandates. These are separate endpoints.
+Use the same four models, low effort. Keep all issued sessions irrespective
+of format and success. The post hoc pilot-omission check uses the overlap
+between the two old 14-window rosters and these 134 roots, not a claim about
+model training. Bounds and leave-year-out envelopes weight windows equally
+and recompute ratios after each draw. The action-level sensitivity on
+repeats does not repair malformed reports. An absent terminal message
+cannot undo a known wrong plan. A zero allowable retry pins its execution
+but does not impute the missing report.
+
+Additional post hoc checks on the unchanged 128-attempt records: compare
+every within-start, contiguous block of k sessions in journal start order
+with the uniform k-subset fractions. Keep missing slots in place. Anchor
+the two historic acquisition batches separately. These blocks overlap;
+their counts neither replicate markets nor test provider independence.
+
+Information. Group the after-selection intervention grid by exact private
+receipts for each reference order, including the shock family, its permitted
+sizes and the rival requests. Vary the two supply amounts independently.
+Compute the largest possible point-accuracy fraction under a uniform
+within-start grid, not a population prior. Separately use the whole
+unfiltered candidate grid. To test tight bounds vary only disclosure of
+rival fills. Follow disclosure_design.json with all four models at low
+and high settings, 13 matched pairs, 416 isolated single-turn requests.
+No overlapping-case pooling with the order score. Compute 20,000 percentile
+resamples with the same seed as metrics.py at the whole-pair or year level.
+A missing-response interval addresses a different uncertainty from
+resampling. Ranges across omitted units are sensitivity diagnostics.
+No unadjusted confirmatory decisions or claims of IID provider trials.
+Post hoc: coarsen the public evidence to A only, B only, the pooled rival
+fill or both fills. Count ambiguous records across the full intervention
+grid separately from ambiguity at the realized records. The models saw
+only the two protocol views. Also distinguish recognizing uniqueness
+from recovering exact endpoints, and a correct answer delivered under
+the collector timeout from the unknown content of a missing response.
+
+Controllers. Cross urgent clip and price limit over 5..16 inclusive, other
+fields fixed. Report 64-path behavioral equivalence, out-of-support action
+probes, both coherent interpretations of the urgent clause, and worst-parent
+expiry fill under the original service pass. Follow-up simulation compares
+only the five- and six-lot rules against a five-lot gate. Use common unseen
+test tape IDs 4096..5119 in every regime. Change only urgent reported volume:
+20 to 21 placebo, 23 to 24 primary, 20..23 to 24..27 wider. The treatments
+were chosen to expose this field; do not infer deployment rates or interpret
+the sign as an independent finding. Report all four regimes.
+In addition to the three one-factor diagnostics, combine a reported
+volume of 24 with each of the two price states. Record how many pairs of
+fields survive either proposal alone and how many survive both.
+
+Ledger factorial (exploratory, specified after the service results and
+before computing these eight cells). In all four regimes use common fresh
+test tape IDs 5120..6143. At a fixed 13 other Desk fields independently
+toggle reservation of in-flight children, deduplication of receipts and
+public subtraction of the focal fill (2 x 2 x 2). The independent gate
+always enforces the true reservation. In preview mode only the focal
+account receives the fill; competing demand and future depth follow
+the book without that child. Check the preview against an inactive buyer.
+Primary contrast: difference between the complete and doubly ablated
+ledger in percentage of 512 lots filled on time, shared minus preview.
+Decompose by single safeguard and interaction; report service passes and
+rejections alongside fill percentage. Do not discard rejected paths or
+recalibrate conditions. Resample paired tapes within each regime 20,000
+times, report pointwise 95% percentile envelopes and no significance
+decisions. This tests two accounting features of a standing program,
+not a change in LLM conversation memory or additional model draws.
+
+Queue. See the design at the beginning of book_sensitivity.py. Shift each
+new quote by -1, 0, +1 or +6 lots before running all four worlds. Fixed
+rules are not model calls. Public trade-size and price-only effects are
+different. Retain both terminal and arrival marks. The public sample
+contract in display_design.json predates extraction. No real orders were
+submitted. Use all five sample names on one day, not five independent
+calendar periods. The no-availability baseline for prior-depth requests
+and equal weighting of nonempty blocks are post hoc diagnostics. Publish
+only aggregate cells with fixed source hashes. Do not reuse observed
+post-execution states as the counterfactual for deleting trades.
+
+Post hoc, same-day extension: display_holdout_design.json records the
+comparison fixed after the hourly-block results and before analyzing the
+remaining segments. Remove all original rows, require all report horizons
+to stay within one remaining segment and contrast recorded updates with
+exchange time. Keep event and equal-stock weighting separate, with untied,
+greedily disjoint and leave-one-stock-out sensitivities. These observations
+do not add an independent day or identify a no-order counterfactual.
+
+23 December 2026 | Post hoc Grok 4.7 high-effort follow-up
+
+After observing 52/52 timeouts for Grok 4.7 high, run a separate wave
+on exactly these 52 inputs once each. No other arm is retried. Preserve
+the original 416-slot panel, including all missing grades. Keep the original
+relative order, identical synthetic prompts, system, model ID, high effort,
+one fresh tool-free session per call, SDK and CLI versions, four workers,
+strict two-integer bounds and the original grading function. Allow up to
+900 seconds per send-and-wait rather than 120. No answer reuse, repairs,
+adaptive extensions, additional draws or substitutions. Pin the parent
+manifest and ordered (key, prompt) digest before inference:
+9f34d3f22db78906156113ee305aa8a59f90bd3ff7abaa3a3685a7876687f72c.
+
+Report delivery and exact certificates by 120, 300, 600 and 900 seconds
+within this wave, the median time of returned replies, and the four
+role-by-view counts (13 starts each). Keep unreturned answers unknown
+for accuracy and non-deliveries for the deadline. Compare disclosure
+within start; one attempt per view, not independent repeated market dates.
+These are new sessions after an all-timeout finding, not late responses
+to the original requests. Load and collection time also differ. Do not
+interpret between-wave differences as the causal effect of a longer wait,
+mix deadlines in the main results or rank effort levels across budgets.
+
+23 December 2026 | Scope, record inspection and controller support
+
+Post hoc review checks: use actor, evaluation and task passages to
+assess the 49 unmarked texts in full_text_screen.csv. Keep the original
+decisions; flag close exclusions and unresolved actors and vary the two
+boundary decisions separately from missing texts. The alternative AI
+reading of four items on the 15 agents used the same extracts without
+the first labels. Preserve differences, including unclear vs not located.
+Neither is an independent human screen or a sensitivity estimate.
+
+The dated qtagentbench/data/linkage_design.json fixes the next experiment
+before its responses, after the disclosure analysis. Reuse 32 windows,
+cross the one known cause with feed vs totals and the four low-effort
+services. Main endpoint: correct inspection AND all four endpoints.
+Primary contrast: totals minus feed, with opposite missing-outcome bounds,
+20,000 intact-year draws and leave-one-year-out comparisons. The raw
+condition also changes input length. A disagreement with the prompt-only
+solver is an error, not a license to change the outcomes. No extra
+sessions or replacements. A post hoc decision-value analysis scores the
+reduction in worst-case width if a separate rule computes all bounds for
+the submitted question. Non-delivery or a malformed response makes no
+inspection; also report a ceiling crediting missing responses optimally.
+Control policies use the larger absolute change (group 1 on ties), the
+best common question for both versions of each window, or the optimum
+for each version. A width reduction is not an executed trade or P&L.
+
+Post hoc finite controller analysis, not a new model score. Enumerate
+legal changes to one or two distinct decoded fields. Count deviations
+from the reference action, not pairwise separability of all programs.
+The state menu contains all positions on primary paths and two joint
+probes at the fixed Reversal anchor. Prove a lower bound by disjoint
+detection sets; search only the one-field matrix for a matching cover.
+Check every two-field change against the same cover. The states and the
+candidate family were investigated together; this is an exact finite
+calculation, not prospective validation. Check all single changes and
+only the double primary misses on tapes 6144-7167 per regime. Reuse tape
+identifiers across regimes. Do not interpret more ticks as more markets.
+
+Two additional post hoc analyses. After observing long gaps between
+session starts in the linkage log, retain all 512 slots in the primary
+analysis. In a separate sensitivity exclude each entire window represented
+in the four launches before or after a gap of more than 600 seconds.
+This heuristic is based on the number of workers, not grades. The log
+does not establish the cause of a gap or a delay on the provider side.
+
+After studying single and double changes, extend the finite calculation
+to the Cartesian product of all 15 decoder fields. Keep the same nine
+observed checks and two price-volume probes. Require exact action
+equality to the five-lot reference, not equivalence of every possible
+pair or a single correct interpretation of the desk circular.
+
+For the 52 returned event-audit records with a correct question but
+inexact bounds, distinguish intervals that exclude at least one feasible
+loss from wider intervals containing both conditional sets. This was
+an additional post hoc diagnostic; it does not repair any response.
+
+23 December 2026 | Observation depth and operational consequences
+
+Author-side passage audit: all 54 B, five X and four I reports, selected
+using existing primary labels. Separately record quantity-dependent own
+unit costs or fill fraction, subsequent market state, and another trader's
+execution in a matched with/without-order test. Distinguish simulator
+fidelity, training and downstream evaluation. The first two items do not
+require isolated interventions. Keep unclear separate from not located.
+Seven of these reports overlap the 15 agent reports; retain separate
+analyses. See scripts/feedback_audit.py for the scope and input hashes.
+Only an AI reader has performed this new extraction.
+
+Both extensions below are exploratory and use prior results to motivate
+the question. Their designs were written before computing their new
+outcomes (qtagentbench/data/response_design.json and depth_design.json).
+No new inference, no changes to the recorded attempts or main grades.
+
+Re-evaluate frozen model programs and Desk in paired private and shared
+environments on IDs 7168-8191, not previously used for service estimates.
+The denominator includes all scheduled proposal-path pairs. Count both
+directions of disagreement at 90%, then 80%, 95% and across all integer
+targets. Wilson intervals describe only Monte Carlo variation in the
+specified Desk generator. They do not cover the choice of generator,
+threshold, reuse of programs or real deployment.
+
+For the same 98,268 one-level anchors match the ten-level pre-execution
+book, with strict event and pre-quote agreement. Report exclusions, all
+symbols, both weighting schemes, the untied and disjoint subsets and
+identical best-quote groups. These are mechanical, immediate changes
+under fixed other orders, not a measured response to an actual new order,
+not additional trading days and not a test of model accuracy. The prior
+one-level-only exercise remains a forecast of later best-level capacity.
+
+24 December 2026 | Top-journal consolidation, diagnostic upgrades, and 2x2 LLM factorial
+
+Editorial relocation (full transparency retained in archive; removed from print prose):
+The print manuscript is consolidated into six sections and a three-part appendix
+(Appendices A-C). Operational and developmental logs remain archived in the companion
+data and scripts rather than in the print narrative: (i) dated API scraping counts,
+venue crawler quirks, and 21 targeted boundary leads (data/queries.csv, data/rescan_log.csv,
+data/targeted_retrieval.psv); (ii) 4-page vs full-text rescan chronology and AI-on-AI
+59/60 crosscode details (data/agent_crosscode.psv); (iii) 900s Grok 4.7 high-effort
+timeout follow-up log (qtagentbench/results/disclosure-grok-high-900s/) and linkage
+collection gap check (qtagentbench/results/evaluation/linkage_gap_sensitivity.csv);
+(iv) raw simulation seed ID partitions (0-15, 16-1023, 4096-5119, 5120-6143, 6144-7167,
+7168-8191); (v) the initial 30-block hourly LOBSTER calibration pilot
+(qtagentbench/results/evaluation/display_table.tex); and (vi) seven elementary
+workflow-step schematic plates (harness.html, data/harness_cases.json) plus the
+six-resource radar comparison (data/qt_resources/coverage.psv) and the unexecuted
+factorial diagram now superseded by the live 2x2 experiment below.
+
+Review synthesis and consistency fixes (scripts/review_summary.py):
+Reconciled repository counts (9/15 verified accessible agent codebases, 5/15 cited
+specifically in operational/usability text; 6/9 agent and 19/38 catalog repositories
+lacking an explicit SPDX license), p249/p255 OpenAlex history provenance (5/13
+OpenAlex-checked parent agents; 6/15 including p255's five-coauthor link to p172),
+verified PDF page locators (p195, p161, nlpgym), tightened offline-only missingness
+bounds (78/140 to 125/140), and added 2023-2026 temporal/venue trends, Step x Feedback
+x Form cross-tabs, and rhetoric-vs-evidence cue audits (generated/*.tex).
+
+Deterministic benchmark upgrades (no raw journals modified):
+(1) qtagentbench/metrics.py adds exact_sign_flip_p (exact two-sided randomization
+over all 2^C sign flips) and clopper_pearson (exact binomial bounds for ceiling rates).
+(2) qtagentbench/book_sensitivity.py adds liquidation_shortfall() charging a 2-tick
+liquidation friction (1-tick half-spread + 1-tick fee) per unfilled lot
+(terminal_liq_bp, arrival_liq_bp).
+(3) qtagentbench/disclosure_results.py exports disclosure_diagnostics.csv reporting
+ambiguity-recognition Youden's J and 3-model complete-delivery high-effort gains.
+(4) qtagentbench/depth_bps.py evaluates basis-point tolerances (0, 1, 5 bp), parent
+marketable order aggregation (46,778 parents from 98,268 prints), L10 right-censoring
+bounds, and price-invariant relative L1 equivalence classes across all, untied, and
+disjoint subsets.
+
+Live 2x2 Memory x Market Feedback factorial (qtagentbench/data/factorial_design.json):
+Three-venue (Resilient, Standard, Fragile), 4-step, 16-lot execution task (step cap 6,
+terminal miss penalty 9 ticks/lot, 1-tick venue fee, [1, 2, 4] tick ladder, random
+1-step venue halts on steps 2-3) calibrated on 60 disjoint 2003-2008 development
+episodes using deterministic oracles (markov_m0, static_memory, coupled_aware) prior
+to live model queries. Test wave crosses 28 episodes across 14 calendar years (2009-2022)
+x 4 services x m in {0,1} x r in {0,1} = 448 episodes (1,792 SDK calls, reasoning_effort=low,
+180s turn deadline, fresh tool-free session per turn, identical output schema and
+identical step-1 prompts across all four cells), plus a 4-episode (256-call) deep-book
+structural null control. Paired inference clusters at the 14-year level (20,000 bootstrap
+draws, exact 2^14 sign-flip p-values, omit-one-year ranges) and computes zero-API-call
+telescoping attribution by replaying r=0 LLM action sequences inside the r=1 shared book.
+
+26 December 2026 | Empirical-study restructuring and structured-ledger causal ablation
+
+Manuscript genre and Study 1 frame redesign (scripts/study1_audit.py, scripts/adjudication_irr.py):
+Restructured into a 7-section + 4-appendix Empirical Study on Quantitative Trading-Agent
+Benchmarking (removing scoping-review framing and RQ2-RQ3 author-background/OpenAlex proxies):
+- Sec 1 (Introduction & 4 tightly coupled RQs), Sec 2 (Analytical Framework), Sec 3 (Study 1:
+  Flagship Conference Empirical Audit), Sec 4 (Standalone QTAgentBench Suite & Prompt Contract),
+  Sec 5 (Study 2: Record Identification incl. moved NASDAQ LOBSTER L1+L10, Policy Equivalence &
+  Repeatability), Sec 6 (Study 3: Market Feedback, Structured-Ledger Causal Ablation & 25-Year
+  Queue Sensitivity), Sec 7 (Design Guidelines & 4D Threats to Validity), and Appendices A-D.
+- Primary Study 1 frame scoped to 6 flagship AI/ML/DM conference proceedings (NeurIPS, ICML,
+  ICLR, IJCAI, AAAI, KDD; 2023-2026): P_hits=214, P_sought=122, 94/122 (77.0%) retrieved
+  after Wave-1 recovery, including 100% on NeurIPS, ICML, ICLR, and IJCAI; P=80, P_fb=59,
+  A=15 (100% conference). The 5 retrieved paywalled journal inclusions (p2, p75, p77, p78,
+  p108) move cleanly into E_venues=31 with zero silent omissions, eliminating the 73.1%
+  paywalled journal gap.
+- scripts/adjudication_irr.py computes exact Cohen's kappa and Krippendorff's alpha on
+  blinded dual-pass agent coding (59/60 = 98.3%, kappa=0.962, alpha=0.963) while verifying
+  the blank independent human adjudication kit (data/adjudication/).
+
+Hypothesis-driven follow-up causal ablation: structured venue-ledger arm (qtagentbench/factorial_ablation.py, factorial-ledger/):
+- Designed and locked on 26 December 2026 after observing the 24 December 2x2 reversal, without
+  modifying factorial.py or the sealed 448-episode factorial/ journal. Adds a third controlled
+  memory arm m=1_ledger supplying purely observed public-receipt per-venue statistics
+  (cum_submitted, cum_fills, steps_hit, last_agg, last_widen, last_fill_ratio; prior_note=null;
+  identical output JSON schema; zero hidden iceberg or role leakage).
+- Collected 224 episodes (896 calls) across the 4 commercial frontier services on the exact
+  same 28 test episodes (2009-2022), paired with m=0 and m=1_text via 14-year cluster
+  bootstrap and exact 2^14 sign-flip tests (qtagentbench/factorial_ablation_results.py).
+  Note: Extending the suite to frontier-scale (70B+) weight-pinned open models remains
+  documented under Section 7.2 External Validity.
+
+27 December 2026 | Wave-2 conference full-text recovery and forensic cross-audit polish
+
+Wave-2 conference retrieval (data/recovered_v3.psv, scripts/study1_audit.py):
+- Recovered 15 additional full-text PDFs from the 28 remaining conference gaps: all 13
+  open-access AAAI proceedings PDFs via ojs.aaai.org (bringing 5 of 6 conferences—NeurIPS,
+  ICML, ICLR, IJCAI, AAAI—to 100.0% full-text retrieval) plus 2 KDD full texts (ID 148
+  FreQuant author PDF; ID 223 Scenario-Context Rollout arXiv:2602.24037), lifting primary
+  conference retrieval to 109/122 (89.3%) with only 13 KDD publisher-restricted papers
+  remaining (no verified public arXiv/author copies located).
+- Preserved frozen first-pass P=80 / P_fb=59 / A=15 tables untouched while propagating the
+  14 eligible + 1 text-excluded (ID 107) Wave-2 texts into tightened bounds: 85/102 (83.3%)
+  offline across all retrieved eligible conference papers, offline missingness bound
+  73.9%-85.2% (85-98/115), and shared-matching bound 6.9%-51.7% (2-15/29 across 16 retrieved
+  conference agents including AAAI-26 ID 90).
+
+Forensic alignment and zero-API-cost diagnostics:
+- Reconciled AlphaForge (p66) in review.tex to verbatim PDF p. 7 & operations_audit.psv
+  (CNY 3 million, ~9 months, 21.68% excess return over CSI500; still lacks reconciled ledger).
+- Reclassified m=1_ledger explicitly as a hypothesis-driven follow-up causal ablation matching
+  its 26 December 2026 UTC journal timestamps (never pre-collection alongside 24 December 2x2).
+- Added 18 zero-API-cost Step-1 placebo checks for m=1_ledger (all 18 null, p=0.0769-0.9574;
+  factorial_ablation_placebo.csv, Table 37 Panel B) and exact common 6-cell subset contrasts
+  (factorial_ablation_common6.csv) confirming column arithmetic on unequal Grok/Pooled pools.
+- Added streamlined 6-conference priority blank human adjudication form
+  (data/adjudication/conference_priority.csv, 50 conference reports + 20 metrics.csv = 70
+  priority items, 0/70 pending; archived 356-item templates preserved unchanged).
+- Replaced faculty publication links (njit, ntu) in Sec 2.1 with Crossref-verified monographs
+  (Harris 2003, Kissell 2014, Chan 2009), added \cite[Appendix E, p. 23]{liveoption} in App A.1,
+  and unified Table 10 (removing colliding Box 1 numbering).

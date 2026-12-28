@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-19",
+  "status": "Exploratory repeat-depth amendment after the five-draw study. No public registration. Do not change the original design, score, or random streams.",
+  "panel_seed": 19122683,
+  "order_seed": 19122684,
+  "selection": "Cycle through DSPREVO, sampling one sorted root per step from the two original dates with random.Random(panel_seed).choice, without a score input. Use both futures and both original models on Search/disrupted/near. This is a fixed sentinel panel, not the full challenge grid.",
+  "roots": ["2009-0-D", "2017-1-S", "2011-0-P", "2019-1-R", "2020-1-E", "2021-1-V", "2022-1-O"],
+  "cell": ["search", 1, 1],
+  "draws": 128,
+  "new_slots": 3444,
+  "ceiling": 6888,
+  "condition": "Preserve the first five draws. Each of draws 6-128 uses one new SDK session with the same first input and a fresh simulator, then a contingent recovery if admissible. No replacement, no answer transfer, no model substitution. The new draws are shuffled across models, years, flows and draw IDs.",
+  "analysis": "For every k=1..128 report at-least-one and all-k subset bounds within the same model, root and flow, averaging equally over the 14 starts. Also show gate rejection, plan and own-ledger endpoints; cross subsets within root for both-flow coverage. Check the new draws alone through k=123. Report count distributions, intact-root paired uncertainty and the decline of all-success reliability. Independent provider sampling is not observable. Do not treat model resets as market ticks or new dates.",
+  "precision": "128 is a depth budget, not rare-event certification. Include IID sensitivity for 5%, 1%, 0.5% and 0.1% failure, and the one-sided 95% zero-event limit. Never raise a pooled observed pass rate to the kth power.",
+  "paired_driver_sha256": "68bac366552460c740c6564e7877593ea3d83aa46efb0619e52efffdb0f50bbb",
+  "base_manifests": {
+    "stress": "f2c8e80c23222c3192759c4522d485db84668ca85b6e9cf3f2d091d3cfed13a7",
+    "stress-pair": "985f1eaabf4aa93a12851d0d24d58b20a805b051c2fb8dde4c76426e2fbd8f61"
+  }
+}

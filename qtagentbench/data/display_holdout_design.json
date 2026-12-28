@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-23",
+  "status": "Post hoc falsification check specified after seeing the original results and before measuring this complement. No public preregistration. Same five stocks and date, not independent replication, new days or new stocks.",
+  "source": "The level-1 LOBSTER public sample archives and synchronized CSV members identified by display_sources.json. Verify all SHA-256 digests in memory. Retain only non-invertible aggregate counts and loss sums.",
+  "display_sources_sha256": "8bc9b52994b4b923089d53c03793acd8d05e93abe17bebd41d31727983f87f23",
+  "session": "2012-06-21",
+  "symbols": ["AMZN", "AAPL", "GOOG", "INTC", "MSFT"],
+  "regular_hours": "[09:30,16:00) exchange clock; audit occupied minutes, half-hour counts and source rows outside the window. Do not extrapolate beyond the recorded book.",
+  "exclude_hours": [10, 11, 12, 13, 14, 15],
+  "exclude_rows": 150,
+  "segments": "Remove the first 150 rows at or after each listed hour in file order (the original 30 blocks). Split at every removal. Use maximal remaining contiguous row runs; no prior, anchor, neighbor or future state may come from another run or a removed row.",
+  "anchors": "One fixed set for every horizon. Require a previous row, at least 20 following rows and last segment timestamp at least one second after the anchor. Then require message type 4 at the previous same-resting-side best with execution size positive and no greater than that displayed depth. Count boundary, non-visible, off-touch and invalid-size exclusions in that order. No selection on future errors.",
+  "updates": [0, 1, 5, 20],
+  "clock_ms": {"1ms": 1, "100ms": 100, "1s": 1000},
+  "timing": "h=0 uses the anchor's own post-message book for alignment only. Other numeric h advance that many recorded updates in file order. Clock horizons use the last state at or before anchor time plus the indicated delay, consuming all ties in file order. Use exact decimal seconds, not binary floats. Report all horizons.",
+  "target": "Opposite-side probe of the prior displayed depth limited at its prior best price. Fraction available from the future single same-resting-side best alone: zero if the price worsens, otherwise future depth divided by prior depth capped at one; improvements count. Not an observed or simulated trade.",
+  "forecasts": "Frozen prior depth, subtract the observed execution, subtract 100 shares floored at zero, and empty. Normalize each by prior depth. Loss is absolute fraction error, reported in percentage points.",
+  "primary": "All eligible executions with equal weight per event, five updates. Does subtracting the observed execution reduce mean absolute error relative to frozen? Report all four losses and all paired mean differences (first minus second, positive favors second). Better, worse and tie counts compare subtract against frozen.",
+  "samples": {
+    "all": "Every eligible execution.",
+    "untied": "Both immediate neighbors strictly separated in timestamp from the anchor.",
+    "disjoint": "Within each segment take the first eligible anchor, then greedily require the next prior row to follow the last selected interval. Inclusive interval: prior row through the later of the 20-update row and the final row at or before one second after the anchor."
+  },
+  "aggregation": "For each sample and horizon report stock-specific event means, pooled event-weighted means and equal-weight averages of stock means. Repeat both combined weightings leaving each stock out in turn. Counts always denote underlying executions. Descriptive only: no IID, causal or population inference; dependence may remain even for disjoint intervals."
+}

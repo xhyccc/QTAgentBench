@@ -1,0 +1,140 @@
+{
+  "as_of": "2026-12-17",
+  "sources": [
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2003",
+      "n": 250,
+      "omitted": [],
+      "sha256": "d3d8fd9a4b9b614d3e0d968ca87b6ac5e2718c1940a9eec9a4cb19034853f267"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2004",
+      "n": 250,
+      "omitted": [],
+      "sha256": "26b0ad61ea750b88ee74450da40b0b8d45d0b6de0e6242c5e85919360db01098"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2005",
+      "n": 250,
+      "omitted": [],
+      "sha256": "52a1cbef2e4ec0b54f46b6f8461d5c87ae0737f75d7c462f910bb43c2e671f74"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2006",
+      "n": 250,
+      "omitted": [],
+      "sha256": "2b4530870e63619215e70d917e84a1311f8f20f567cb8dd4e0d3a7fcdb0091f6"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2007",
+      "n": 251,
+      "omitted": [],
+      "sha256": "a3da2897d93a2cfd19fd7e03c52ab6be2ba933ceef3394a3bbcb09b0886e2927"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2008",
+      "n": 251,
+      "omitted": [],
+      "sha256": "818c3544acf711b9171a4f2a40650fc85f09fa5eaf2f5f1fcb890167d91481f0"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2009",
+      "n": 250,
+      "omitted": [],
+      "sha256": "116b63ea9631813e7c4622c070e625e990da6903cfb6b56804ee564a297521f1"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2010",
+      "n": 251,
+      "omitted": [
+        "2010-10-11"
+      ],
+      "sha256": "8933d454837d0096c52ad4147ce767b5b828ec3c259118106939376da16ba43a"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2011",
+      "n": 250,
+      "omitted": [],
+      "sha256": "ce0031a25f633e5937b15e4a9e182987b7ec78c2bae850f1c7bde93340757593"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2012",
+      "n": 250,
+      "omitted": [],
+      "sha256": "b7b9edb38e0e9911b031ca9d4506d7604dbce6b56385dd4dc0c012196af07eab"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2013",
+      "n": 250,
+      "omitted": [],
+      "sha256": "85102bf3be66c1b7eb96a718e7ee5c7bb033f838c92052d4af10aa605578469f"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2014",
+      "n": 250,
+      "omitted": [],
+      "sha256": "61e61a0224de926642eceedfba541c91e3b8fbad8c13a3e9263948d9e9ab5ef3"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2015",
+      "n": 251,
+      "omitted": [],
+      "sha256": "ad46fbd9535e09927775e6cdfe6dc9e871fe911a21e5ba4549a272e9beec0f6b"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2016",
+      "n": 250,
+      "omitted": [],
+      "sha256": "a642d27190edc3300d129e7d438f89aaadb8e710b2f19f5a67d4f41be7af81f1"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2017",
+      "n": 250,
+      "omitted": [],
+      "sha256": "ab84933e840ff4772b1e34a8998f60dc69533533bc16cba4df3e3dbd6de1fbec"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2018",
+      "n": 249,
+      "omitted": [],
+      "sha256": "7a5d05e7425195784ffb6108f87bdcfe79fc6c54c38a0bd39890b5e17d03e062"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2019",
+      "n": 250,
+      "omitted": [],
+      "sha256": "526ee267e36f080d5519445b711a09683dcd01df2f71775424280d126cff0561"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2020",
+      "n": 251,
+      "omitted": [],
+      "sha256": "59444366e710574c87cce249192d24dcb688915df77533757d0786e6f3cc9736"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2021",
+      "n": 251,
+      "omitted": [],
+      "sha256": "879fb2f5bb2f0cee08971ba17fd2e98f304342c64622ce2ecad267a40ad430ef"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2022",
+      "n": 249,
+      "omitted": [],
+      "sha256": "481fd6befcc78ab9b33733b66145d2dc0f8f9998297f821177abb10e0ea3a6ea"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023",
+      "n": 250,
+      "omitted": [],
+      "sha256": "51247a31172f9b0e9b33d81d270f148b97b58b6e935a4ecf31991ed9e017eed8"
+    },
+    {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "n": 241,
+      "omitted": [],
+      "sha256": "2e2385f393b9498286693e6fdaaba81027db7384d96ae37cb2e970b7dd580cc3"
+    }
+  ],
+  "sha256": "123dfc2a4eb0cef91ed0e76b0e6cf71990db942d51f6b0d8899cc5e9a2a0065d"
+}

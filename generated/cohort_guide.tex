@@ -1,0 +1,18 @@
+% Columns (llrl): Symbol & Cohort & n & Scope / relationship
+\multicolumn{4}{@{}l}{\textit{Parent systematic review}} \\
+$P_{\mathrm{hits}}$ & Parent venue hits & 266 & Deduplicated 2023--2026 titles across 15 venues (118 screen-outs) \\
+$P_{\mathrm{sought}}$ & Full texts sought & 148 & Qualified titles (55 initially unretrieved; 8 recovered, 47 remain) \\
+$P_{\mathrm{assessed}}$ & Parent full texts assessed & 93 & First-pass retrieved PDFs (8 text-level exclusions leave $P$) \\
+$P$ & Included parent corpus & 85 & Primary parent chart (71/85 offline; 53/85 prior finance history) \\
+$P_{\mathrm{fb}}$ & Parent feedback audit & 63 & All $P$ reports with offline replay (54), mechanical-fill (5), or shared-book (4) endpoints \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Nested agent screen}} \\
+$A_{\mathrm{screen}}$ & Agent full-text screen & 93 & $P$ (85) $+$ recovered texts (8); 29 early, 15 late-only, 49 unmarked \\
+$A_{\mathrm{unmarked}}$ & Unmarked full-text audit & 49 & Zero-marker texts in $A_{\mathrm{screen}}$ (46 parent, 3 recovery; 1 possible) \\
+$A$ & Included nested agents & 15 & 13 parent $+$ 2 recovery (AlphaBench \cite{p249}, AlphaAgentEvo \cite{p255}); ops audit adds AlphaForge \cite{p66} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{External comparison \& software cohorts}} \\
+$E_{\mathrm{nlp}}$ & ACL Anthology comparison & 18 & 2024--2026 NLP finance/trading agent reports outside parent venues \\
+$E_{\mathrm{venues}}$ & Adjacent venues comparison & 26 & OR/MS, WWW, WSDM, ICAIF, TACL and IEEE TBD comparison reports \\
+$E_{\mathrm{boundary}}$ & Targeted boundary retrieval & 21 & 12 marker, 8 expanded and 1 purposive check across unretrieved/rescan leads \\
+$E_{\mathrm{catalog}}$ & Software \& resource catalog & 66 & Curated tools, benchmarks and gyms (38 commit-pinned GitHub repos) \\

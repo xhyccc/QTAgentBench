@@ -1,0 +1,267 @@
+id,year,venue,title,url,status,reason
+1,2023,AIJ,GUBS criterion: Arbitrary trade-offs between cost and probability-to-goal in stochastic planning based on Expected Utility Theory,https://doi.org/10.1016/j.artint.2022.103848,screen-out,"Nonfinancial task, other market design or lexical false positive"
+2,2023,AoS,High-dimensional latent panel quantile regression with an application to asset pricing,https://doi.org/10.1214/22-aos2223,included,
+3,2023,AoS,Characterizing the SLOPE trade-off: A variational perspective and the Donoho–Tanner limit,http://dx.doi.org/10.1214/22-aos2194,screen-out,"Nonfinancial task, other market design or lexical false positive"
+4,2023,AIJ,Automated streamliner portfolios for constraint satisfaction problems,https://doi.org/10.1016/j.artint.2023.103915,screen-out,"Nonfinancial task, other market design or lexical false positive"
+5,2023,AAAI,Copyright-Certified Distillation Dataset: Distilling One Million Coins into One Bitcoin with Your Private Key,http://dx.doi.org/10.1609/aaai.v37i5.25794,screen-out,"Nonfinancial task, other market design or lexical false positive"
+6,2023,AAAI,PEN: Prediction-Explanation Network to Forecast Stock Price Movement with Better Explainability,https://doi.org/10.1609/aaai.v37i4.25648,not retrieved,
+7,2023,AAAI,Optimal Execution via Multi-Objective Multi-Armed Bandits (Student Abstract),http://dx.doi.org/10.1609/aaai.v37i13.26945,screen-out,"Abstract, workshop or event"
+8,2023,AAAI,Accurate Fairness: Improving Individual Fairness without Trading Accuracy,https://doi.org/10.1609/aaai.v37i12.26674,screen-out,"Nonfinancial task, other market design or lexical false positive"
+9,2023,AAAI,Trustworthy Residual Vehicle Value Prediction for Auto Finance,http://dx.doi.org/10.1609/aaai.v37i13.26842,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+10,2023,AAAI,Sequential Graph Attention Learning for Predicting Dynamic Stock Trends (Student Abstract),http://dx.doi.org/10.1609/aaai.v37i13.26982,screen-out,"Abstract, workshop or event"
+11,2023,AAAI,Less Is More: Volatility Forecasting with Contrastive Representation Learning (Student Abstract),http://dx.doi.org/10.1609/aaai.v37i13.26977,screen-out,"Abstract, workshop or event"
+12,2023,AoS,On lower bounds for the bias-variance trade-off,https://doi.org/10.1214/23-aos2279,screen-out,"Nonfinancial task, other market design or lexical false positive"
+13,2023,TKDE,Learning to Understand the Vague Graph for Stock Prediction With Momentum Spillovers,https://doi.org/10.1109/tkde.2023.3310592,not retrieved,
+14,2023,TKDD,A Dynamic Attributes-driven Graph Attention Network Modeling on Behavioral Finance for Stock Prediction,https://doi.org/10.1145/3611311,not retrieved,
+15,2023,TKDE,Exploring Large-Scale Financial Knowledge Graph for SMEs Supply Chain Mining,https://doi.org/10.1109/tkde.2023.3317631,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+16,2023,TKDE,LEVER: Online Adaptive Sequence Learning Framework for High-Frequency Trading,http://dx.doi.org/10.1109/tkde.2023.3336185,not retrieved,
+17,2023,TKDD,"From Asset Flow to Status, Action, and Intention Discovery: Early Malice Detection in Cryptocurrency",https://doi.org/10.1145/3626102,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+18,2024,AoS,Statistical-computational trade-offs in tensor PCA and related problems via communication complexity,https://doi.org/10.1214/23-aos2331,screen-out,"Nonfinancial task, other market design or lexical false positive"
+19,2024,TKDD,PU-Detector: A PU Learning-based Framework for Real Money Trading Detection in MMORPG,https://doi.org/10.1145/3638561,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+20,2024,AIJ,Finding the optimal exploration-exploitation trade-off online through Bayesian risk estimation and minimization,https://doi.org/10.1016/j.artint.2024.104096,screen-out,"Nonfinancial task, other market design or lexical false positive"
+21,2024,TKDD,FiFrauD: Unsupervised Financial Fraud Detection in Dynamic Graph Streams,https://doi.org/10.1145/3641857,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+22,2024,TKDE,Agree to Disagree: Personalized Temporal Embedding and Routing for Stock Forecast,https://doi.org/10.1109/tkde.2024.3374373,not retrieved,
+23,2024,AAAI,Market-GAN: Adding Control to Financial Market Data Generation with Semantic Context,https://doi.org/10.1609/aaai.v38i14.29531,included,
+24,2024,AAAI,Perturbation-Invariant Adversarial Training for Neural Ranking Models: Improving the Effectiveness-Robustness Trade-Off,https://doi.org/10.1609/aaai.v38i8.28730,screen-out,"Nonfinancial task, other market design or lexical false positive"
+25,2024,AAAI,StockMixer: A Simple Yet Strong MLP-Based Architecture for Stock Price Forecasting,https://doi.org/10.1609/aaai.v38i8.28681,not retrieved,
+26,2024,AAAI,CI-STHPAN: Pre-trained Attention Network for Stock Selection with Channel-Independent Spatio-Temporal Hypergraph,https://doi.org/10.1609/aaai.v38i8.28770,not retrieved,
+27,2024,AAAI,What Effects the Generalization in Visual Reinforcement Learning: Policy Consistency with Truncated Return Prediction,https://doi.org/10.1609/aaai.v38i6.28369,screen-out,"Nonfinancial task, other market design or lexical false positive"
+28,2024,AAAI,ECHO-GL: Earnings Calls-Driven Heterogeneous Graph Learning for Stock Movement Prediction,https://doi.org/10.1609/aaai.v38i12.29305,not retrieved,
+29,2024,AAAI,Non-excludable Bilateral Trade between Groups,http://dx.doi.org/10.1609/aaai.v38i9.28857,screen-out,"Nonfinancial task, other market design or lexical false positive"
+30,2024,AAAI,FairTrade: Achieving Pareto-Optimal Trade-Offs between Balanced Accuracy and Fairness in Federated Learning,https://doi.org/10.1609/aaai.v38i10.28971,screen-out,"Nonfinancial task, other market design or lexical false positive"
+31,2024,AAAI,EarnHFT: Efficient Hierarchical Reinforcement Learning for High Frequency Trading,https://doi.org/10.1609/aaai.v38i13.29384,included,
+32,2024,AAAI,Trade-Offs in Fine-Tuned Diffusion Models between Accuracy and Interpretability,https://doi.org/10.1609/aaai.v38i19.30095,screen-out,"Nonfinancial task, other market design or lexical false positive"
+33,2024,AAAI,MASTER: Market-Guided Stock Transformer for Stock Price Forecasting,https://doi.org/10.1609/aaai.v38i1.27767,included,
+34,2024,AAAI,From GARCH to Neural Network for Volatility Forecast,https://doi.org/10.1609/aaai.v38i15.29643,included,
+35,2024,AAAI,How to Trade Off the Quantity and Capacity of Teacher Ensemble: Learning Categorical Distribution to Stochastically Employ a Teacher for Distillation,http://dx.doi.org/10.1609/aaai.v38i16.29746,screen-out,"Nonfinancial task, other market design or lexical false positive"
+36,2024,AAAI,MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction,https://doi.org/10.1609/aaai.v38i13.29381,included,
+37,2024,AAAI,Generative Model Perception Rectification Algorithm for Trade-Off between Diversity and Quality,https://doi.org/10.1609/aaai.v38i12.29234,screen-out,"Nonfinancial task, other market design or lexical false positive"
+38,2024,TKDE,The Capacity and Robustness Trade-Off: Revisiting the Channel Independent Strategy for Multivariate Time Series Forecasting,https://doi.org/10.1109/tkde.2024.3400008,screen-out,"Nonfinancial task, other market design or lexical false positive"
+39,2024,JAIR,On the Trade-off between Redundancy and Cohesiveness in Extractive Summarization,https://doi.org/10.1613/jair.1.15191,screen-out,"Nonfinancial task, other market design or lexical false positive"
+40,2024,TKDD,FETILDA: Evaluation Framework for Effective Representations of Long Financial Documents,https://doi.org/10.1145/3657299,text excluded,"Version uncertain: changed FETILDA title and author list, p1"
+41,2024,TKDE,Digger-Guider: High-Frequency Factor Extraction for Stock Trend Prediction,https://doi.org/10.1109/tkde.2024.3424475,not retrieved,
+42,2024,TKDE,Forecasting Turning Points in Stock Price by Integrating Chart Similarity and Multipersistence,https://doi.org/10.1109/tkde.2024.3444814,not retrieved,
+43,2024,AIJ,An α-regret analysis of adversarial bilateral trade,https://doi.org/10.1016/j.artint.2024.104231,screen-out,"Nonfinancial task, other market design or lexical false positive"
+44,2024,TKDE,ENCODE: Breaking the Trade-Off Between Performance and Efficiency in Long-Term User Behavior Modeling,https://doi.org/10.1109/tkde.2024.3486445,screen-out,"Nonfinancial task, other market design or lexical false positive"
+45,2024,TKDE,Relational Stock Selection via Probabilistic State Space Learning,https://doi.org/10.1109/tkde.2024.3509267,not retrieved,
+46,2024,JAIR,Selfishly Prepaying in Financial Credit Networks,https://doi.org/10.1613/jair.1.16527,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+47,2025,TKDE,Graph Portfolio: High-Frequency Factor Predictors via Heterogeneous Continual GNNs,https://doi.org/10.1109/tkde.2025.3566111,not retrieved,
+48,2025,AIJ,Beyond incompatibility: Trade-offs between mutually exclusive fairness criteria in machine learning and law,https://doi.org/10.1016/j.artint.2024.104280,screen-out,"Nonfinancial task, other market design or lexical false positive"
+49,2025,TKDE,MagicNet: Memory-Aware Graph Interactive Causal Network for Multivariate Stock Price Movement Prediction,https://doi.org/10.1109/tkde.2025.3527480,not retrieved,
+50,2025,JAIR,A Portfolio Approach to Massively Parallel Bayesian Optimization,https://doi.org/10.1613/jair.1.16868,screen-out,"Nonfinancial task, other market design or lexical false positive"
+51,2025,TKDE,RAGIC: Risk-Aware Generative Framework for Stock Interval Construction,https://doi.org/10.1109/tkde.2025.3533492,text excluded,"Version uncertain: changed RAGIC title and model designation, p1"
+52,2025,TKDE,SPIN: Sparse Portfolio Strategy With Irregular News in Fluctuating Markets,https://doi.org/10.1109/tkde.2025.3545115,not retrieved,
+53,2025,JASA,U-Statistic Reduction: Higher-Order Accurate Risk Control and Statistical-Computational Trade-Off,https://doi.org/10.1080/01621459.2024.2448029,screen-out,"Nonfinancial task, other market design or lexical false positive"
+54,2025,AAAI,FactorGCL: A Hypergraph-Based Factor Model with Temporal Residual Contrastive Learning for Stock Returns Prediction,https://doi.org/10.1609/aaai.v39i1.31993,included,
+55,2025,AAAI,Transfer Learning in Financial Time Series with Gramian Angular Field (Student Abstract),https://doi.org/10.1609/aaai.v39i28.35272,screen-out,"Abstract, workshop or event"
+56,2025,AAAI,"Privacy, Utility and Fairness: Navigating Trade-offs in Differentially Private Machine Learning",https://doi.org/10.1609/aaai.v39i28.35205,screen-out,"Nonfinancial task, other market design or lexical false positive"
+57,2025,AAAI,Augmented Lagrangian Risk-constrained Reinforcement Learning for Portfolio Optimization (Student Abstract),https://doi.org/10.1609/aaai.v39i28.35252,screen-out,"Abstract, workshop or event"
+58,2025,AAAI,Trading Off Quality and Uncertainty Through Multi-Objective Optimisation in Batch Bayesian Optimisation,https://doi.org/10.1609/aaai.v39i25.34909,screen-out,"Nonfinancial task, other market design or lexical false positive"
+59,2025,AAAI,Multi-Agent Security Tax: Trading Off Security and Collaboration Capabilities in Multi-Agent Systems,https://doi.org/10.1609/aaai.v39i26.34970,screen-out,"Nonfinancial task, other market design or lexical false positive"
+60,2025,AAAI,Fairness-Accuracy Trade-Offs: A Causal Perspective,https://doi.org/10.1609/aaai.v39i25.34833,screen-out,"Nonfinancial task, other market design or lexical false positive"
+61,2025,AAAI,Multiple Trade-offs: An Improved Approach for Lexicographic Linear Bandits,https://doi.org/10.1609/aaai.v39i20.35491,screen-out,"Nonfinancial task, other market design or lexical false positive"
+62,2025,AAAI,Adaptive Market Making with Inventory Constraints via Online Learning,https://doi.org/10.1609/aaai.v39i20.35492,not retrieved,
+63,2025,AAAI,Pareto Continual Learning: Preference-Conditioned Learning and Adaption for Dynamic Stability-Plasticity Trade-off,https://doi.org/10.1609/aaai.v39i17.33981,screen-out,"Nonfinancial task, other market design or lexical false positive"
+64,2025,AAAI,Logic-Q: Improving Deep Reinforcement Learning-based Quantitative Trading via Program Sketch-based Tuning,https://doi.org/10.1609/aaai.v39i17.34045,included,
+65,2025,AAAI,Linking Industry Sectors and Financial Statements: A Hybrid Approach for Company Classification,https://doi.org/10.1609/aaai.v39i16.33806,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+66,2025,AAAI,AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors,https://doi.org/10.1609/aaai.v39i12.33365,included,
+67,2025,AAAI,Decentralized Convergence to Equilibrium Prices in Trading Networks,https://doi.org/10.1609/aaai.v39i13.33532,screen-out,"Nonfinancial task, other market design or lexical false positive"
+68,2025,AAAI,Hedging and Approximate Truthfulness in Traditional Forecasting Competitions,https://doi.org/10.1609/aaai.v39i13.33533,screen-out,"Nonfinancial task, other market design or lexical false positive"
+69,2025,AAAI,Langevin Multiplicative Weights Update with Applications in Polynomial Portfolio Management,https://doi.org/10.1609/aaai.v39i11.33220,included,
+70,2025,AAAI,DHMoE: Diffusion Generated Hierarchical Multi-Granular Expertise for Stock Prediction,https://doi.org/10.1609/aaai.v39i11.33250,not retrieved,
+71,2025,AAAI,Distribution-Level Feature Distancing for Machine Unlearning: Towards a Better Trade-off Between Model Utility and Forgetting,https://doi.org/10.1609/aaai.v39i3.32256,screen-out,"Nonfinancial task, other market design or lexical false positive"
+72,2025,AAAI,Trade-Offs Between Information and Crowding in Sequential Decisions (Student Abstract),https://doi.org/10.1609/aaai.v39i28.35261,screen-out,"Abstract, workshop or event"
+73,2025,JASA,Financial Data Analytics with R: Monte-Carlo Validation,https://doi.org/10.1080/01621459.2025.2526711,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+74,2025,TKDE,Financial Time Series Prediction With Multi-Granularity Graph Augmented Learning,https://doi.org/10.1109/tkde.2025.3607005,not retrieved,
+75,2025,JASA,Estimation of Out-of-Sample Sharpe Ratio for High Dimensional Portfolio Optimization,https://doi.org/10.1080/01621459.2025.2535757,included,
+76,2025,AIJ,Optimal bailouts and strategic debt forgiveness in financial networks,https://doi.org/10.1016/j.artint.2025.104424,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+77,2025,TKDE,A Causal Perspective of Stock Prediction Models,https://doi.org/10.1109/tkde.2025.3621851,included,
+78,2025,TKDE,Unleashing Expert Opinion From Social Media for Stock Prediction,https://doi.org/10.1109/tkde.2025.3626439,included,
+79,2025,TKDE,A Dynamic-Causal Lens of Stock Interactions: Graph Modeling From Symbolic Movement Patterns,https://doi.org/10.1109/tkde.2025.3638410,not retrieved,
+80,2026,TKDE,Account Risk Detection in Large-Scale Financial Graphs With Auxiliary Asset Prediction,https://doi.org/10.1109/tkde.2026.3650965,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+81,2026,AAAI,Breaking the Stealth-Potency Trade-off in Clean-Image Backdoors with Generative Trigger Optimization,https://doi.org/10.1609/aaai.v40i32.39935,screen-out,"Nonfinancial task, other market design or lexical false positive"
+82,2026,AAAI,Boosting the Robustness-Accuracy Trade-off of SNNs by Robust Temporal Self-Ensemble,https://doi.org/10.1609/aaai.v40i31.39833,screen-out,"Nonfinancial task, other market design or lexical false positive"
+83,2026,AAAI,Controllable Financial Market Generation with Diffusion Guided Meta Agent,https://doi.org/10.1609/aaai.v40i1.37009,included,
+84,2026,AAAI,"Forest vs Tree: The (N, K) Trade-off in Reproducible ML Evaluation",https://doi.org/10.1609/aaai.v40i29.39659,screen-out,"Nonfinancial task, other market design or lexical false positive"
+85,2026,AAAI,TermGPT: Multi-Level Contrastive Fine-Tuning for Terminology Adaptation in Legal and Financial Domains,https://doi.org/10.1609/aaai.v40i2.37075,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+86,2026,AAAI,"FinMMDocR: Benchmarking Financial Multimodal Reasoning with Scenario Awareness, Document Understanding, and Multi-Step Computation",https://doi.org/10.1609/aaai.v40i30.39785,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+87,2026,AAAI,Kronos: A Foundation Model for the Language of Financial Markets,https://doi.org/10.1609/aaai.v40i30.39730,not retrieved,
+88,2026,AAAI,On the Approximation Ratio of Optimal Fixed-Price Mechanisms for Single and Multi-Unit Bilateral Trade,https://doi.org/10.1609/aaai.v40i20.38741,screen-out,"Nonfinancial task, other market design or lexical false positive"
+89,2026,AAAI,FinMathBench: A Formula-Driven Benchmark for Evaluating LLMs’ Math Reasoning Capabilities in Finance,https://doi.org/10.1609/aaai.v40i37.40358,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+90,2026,AAAI,Navigating the Alpha Jungle: An LLM-Powered MCTS Framework for Formulaic Alpha Factor Mining,https://doi.org/10.1609/aaai.v40i2.37069,not retrieved,
+91,2026,AAAI,ProGMLP: A Progressive Framework for GNN-to-MLP Knowledge Distillation with Efficient Trade-offs,https://doi.org/10.1609/aaai.v40i29.39587,screen-out,"Nonfinancial task, other market design or lexical false positive"
+92,2026,AAAI,MARS: A Meta-Adaptive Reinforcement Learning Framework for Risk-Aware Multi-Agent Portfolio Management,https://doi.org/10.1609/aaai.v40i24.39095,included,
+93,2026,AAAI,ArchetypeTrader: Reinforcement Learning for Selecting and Refining Learnable Strategic Archetypes in Quantitative Trading,https://doi.org/10.1609/aaai.v40i34.40166,not retrieved,
+94,2026,AAAI,Breaking the Adversarial Robustness-Performance Trade-off in Text Classification via Manifold Purification,https://doi.org/10.1609/aaai.v40i36.40301,screen-out,"Nonfinancial task, other market design or lexical false positive"
+95,2026,AAAI,MetaTrader: Learning to Generalize RL Trading Policies Beyond Offline Data,https://doi.org/10.1609/aaai.v40i33.40027,not retrieved,
+96,2026,AAAI,CLER: Improving Multimodal Financial Reasoning by Cross-MLLM Error Reflection,https://doi.org/10.1609/aaai.v40i36.40303,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+97,2026,AAAI,Making Every Head Count: Sparse Attention Without the Speed-Performance Trade-off,https://doi.org/10.1609/aaai.v40i41.40800,screen-out,"Nonfinancial task, other market design or lexical false positive"
+98,2026,AAAI,Trade-offs in Large Reasoning Models: An Empirical Analysis of Deliberative and Adaptive Reasoning over Foundational Capabilities,https://doi.org/10.1609/aaai.v40i41.40802,screen-out,"Nonfinancial task, other market design or lexical false positive"
+99,2026,AAAI,PortfolioPilot: An Agentic Platform for Financial Portfolio Management Algorithm Development and Evaluation,https://doi.org/10.1609/aaai.v40i48.42396,not retrieved,
+100,2026,AAAI,Semantics-Preserving Adversarial Attacks on Event-Driven Stock Prediction Models,https://doi.org/10.1609/aaai.v40i44.41099,not retrieved,
+101,2026,AAAI,An Approach Towards Developing Relationally Intelligent Multimodal Framework for Stock Movement Prediction (Student Abstract),https://doi.org/10.1609/aaai.v40i48.42266,screen-out,"Abstract, workshop or event"
+102,2026,AAAI,A Guardrail Framework for Sensitive Financial Information Protection: A Taxonomy-Driven Approach,https://doi.org/10.1609/aaai.v40i47.41498,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+103,2026,AAAI,"Operationalizing Pluralistic Values in Large Language Model Alignment Reveals Trade-offs in Safety, Inclusivity, and Model Behavior",https://doi.org/10.1609/aaai.v40i44.41053,screen-out,"Nonfinancial task, other market design or lexical false positive"
+104,2026,AAAI,Breaking the Trade-Off Between Faithfulness and Expressiveness for Large Language Models,https://doi.org/10.1609/aaai.v40i40.40719,screen-out,"Nonfinancial task, other market design or lexical false positive"
+105,2026,AAAI,An Interactive Simulation Framework by Ensemble Imitation Learning Agents for Training Robust Trading Policies,https://doi.org/10.1609/aaai.v40i47.41493,not retrieved,
+106,2026,AAAI,Agentic Solutions for IT Financial Operations,https://doi.org/10.1609/aaai.v40i48.42387,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+107,2026,AAAI,Market-Aware Event Timeline Summarization: Integrating Price Signals to Improve Financial News Understanding,https://doi.org/10.1609/aaai.v40i48.42370,not retrieved,
+108,2026,JASA,Portfolio Analysis in High Dimensions with Tracking Error and Weight Constraints,https://doi.org/10.1080/01621459.2025.2602832,included,
+109,2026,JASA,Sparse Gaussianized Canonical Correlation Analysis with Applications to Portfolio Analysis,https://doi.org/10.1080/01621459.2025.2603732,not retrieved,
+110,2026,TKDE,Understanding Interactive Stock Dynamics via Sensitivity-Aware Dependency Learning,https://doi.org/10.1109/tkde.2026.3675433,not retrieved,
+111,2026,TKDD,DIBA: Effective Transaction Topology-Based Detection of Illicit Bitcoin Addresses,https://doi.org/10.1145/3800947,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+112,2026,AIJ,ExPred: Explainable stock movement prediction via hybrid reflection and direct preference hierarchical optimization,https://doi.org/10.1016/j.artint.2026.104539,not retrieved,
+113,2026,JASA,Jump Contagion among Stock Market Indices: Evidence from Option Markets,https://doi.org/10.1080/01621459.2026.2635068,not retrieved,
+114,2026,AoS,Statistical-computational trade-offs for recursive adaptive partitioning estimators,https://doi.org/10.1214/25-aos2603,screen-out,"Nonfinancial task, other market design or lexical false positive"
+115,2026,AoS,"Online tensor learning: Computational and statistical trade-offs, adaptivity and optimal regret",https://doi.org/10.1214/25-aos2588,screen-out,"Nonfinancial task, other market design or lexical false positive"
+116,2026,TKDE,Incorporating Realistic Margin Constraints: A Data-Driven Deep Reinforcement Learning Framework for Advanced Portfolio Management,https://doi.org/10.1109/tkde.2026.3701681,not retrieved,
+117,2026,TKDD,Tabular Generative Model with Graph-Theoretical Methodologies toward Effective Financial Fraud Detection,https://doi.org/10.1145/3819586,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+118,2026,TKDE,Forecasting Realized Volatility of Stock Market: A Novel Model Based on VMD and Local-Global Fusion Mechanism,https://doi.org/10.1109/tkde.2026.3718370,not retrieved,
+119,2026,TKDD,Trust-Aware Enterprise Credit Risk Prediction via Variational Autoencoder in Supply Chain Finance,https://doi.org/10.1145/3840289,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+120,2026,TKDD,From Blockchains to Graphs: A Unified Topological Perspective on Cryptocurrency Market Behavior,https://doi.org/10.1145/3874198,not retrieved,
+121,2023,KDD,Robust NLP for Finance (RobustFin),https://doi.org/10.1145/3580305.3599211,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+122,2023,KDD,Learning Multi-Agent Intention-Aware Communication for Optimal Multi-Order Execution in Finance,https://doi.org/10.1145/3580305.3599856,included,
+123,2023,KDD,Efficient Continuous Space Policy Optimization for High-frequency Trading,https://doi.org/10.1145/3580305.3599813,not retrieved,
+124,2023,KDD,Mastering Stock Markets with Efficient Mixture of Diversified Trading Experts,https://doi.org/10.1145/3580305.3599424,not retrieved,
+125,2023,KDD,Evolve Path Tracer: Early Detection of Malicious Addresses in Cryptocurrency,https://doi.org/10.1145/3580305.3599817,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+126,2023,KDD,Demystifying Fraudulent Transactions and Illicit Nodes in the Bitcoin Network for Financial Forensics,https://doi.org/10.1145/3580305.3599803,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+127,2023,KDD,DoubleAdapt: A Meta-learning Approach to Incremental Learning for Stock Trend Forecasting,https://doi.org/10.1145/3580305.3599315,included,
+128,2023,KDD,Financial Default Prediction via Motif-preserving Graph Neural Network with Curriculum Learning,https://doi.org/10.1145/3580305.3599351,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+129,2023,KDD,KDD Workshop on Machine Learning in Finance,https://doi.org/10.1145/3580305.3599223,screen-out,"Abstract, workshop or event"
+130,2023,ICML,Trading-Off Payments and Accuracy in Online Classification with Paid Stochastic Experts,https://proceedings.mlr.press/v202/van-der-hoeven23a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+131,2023,ICML,Brainformers: Trading Simplicity for Efficiency,https://proceedings.mlr.press/v202/zhou23c.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+132,2023,NeurIPS,Realistic Synthetic Financial Transactions for Anti-Money Laundering Models,https://proceedings.neurips.cc/paper_files/paper/2023/hash/5f38404edff6f3f642d6fa5892479c42-Abstract-Datasets_and_Benchmarks.html,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+133,2023,NeurIPS,"PIXIU: A Comprehensive Benchmark, Instruction Dataset and Large Language Model for Finance",https://proceedings.neurips.cc/paper_files/paper/2023/hash/6a386d703b50f1cf1f61ab02a15967bb-Abstract-Datasets_and_Benchmarks.html,included,
+134,2023,NeurIPS,Trading-off price for data quality to achieve fair online allocation,https://proceedings.neurips.cc/paper_files/paper/2023/hash/7e0af0d1bc0ec2a90fc294be2e00447e-Abstract-Conference.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+135,2023,NeurIPS,TradeMaster: A Holistic Quantitative Trading Platform Empowered by Reinforcement Learning,https://proceedings.neurips.cc/paper_files/paper/2023/hash/b8f6f7f2ba4137124ac976286eacb611-Abstract-Datasets_and_Benchmarks.html,included,
+136,2023,NeurIPS,Data-Dependent Bounds for Online Portfolio Selection Without Lipschitzness and Smoothness,https://proceedings.neurips.cc/paper_files/paper/2023/hash/c6483c8a68083af3383f91ee0dc6db95-Abstract-Conference.html,included,
+137,2023,IJCAI,Learning Efficient Truthful Mechanisms for Trading Networks,https://ijcai.org/proceedings/2023/319,screen-out,"Nonfinancial task, other market design or lexical false positive"
+138,2023,IJCAI,Contrastive Learning and Reward Smoothing for Deep Portfolio Management,https://ijcai.org/proceedings/2023/441,included,
+139,2023,IJCAI,StockFormer: Learning Hybrid Trading Machines with Predictive Coding,https://ijcai.org/proceedings/2023/530,included,
+140,2023,IJCAI,Spotlight News Driven Quantitative Trading Based on Trajectory Optimization,https://ijcai.org/proceedings/2023/548,included,
+141,2023,IJCAI,Towards Generalizable Reinforcement Learning for Trade Execution,https://ijcai.org/proceedings/2023/553,included,
+142,2023,IJCAI,Deep Hashing-based Dynamic Stock Correlation Estimation via Normalizing Flow,https://ijcai.org/proceedings/2023/555,included,
+143,2023,IJCAI,Beyond Pure Text: Summarizing Financial Reports Based on Both Textual and Tabular Data,https://ijcai.org/proceedings/2023/581,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+144,2023,ICLR,Trading Information between Latents in Hierarchical Variational Autoencoders,https://iclr.cc/virtual/2023/poster/11811,screen-out,"Nonfinancial task, other market design or lexical false positive"
+145,2024,KDD,BitLINK: Temporal Linkage of Address Clusters in Bitcoin Blockchain,https://doi.org/10.1145/3637528.3672037,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+146,2024,KDD,Machine Learning in Finance,https://doi.org/10.1145/3637528.3671488,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+147,2024,KDD,FNSPID: A Comprehensive Financial News Dataset in Time Series,https://doi.org/10.1145/3637528.3671629,included,
+148,2024,KDD,FreQuant: A Reinforcement-Learning based Adaptive Portfolio Optimization with Multi-frequency Decomposition,https://doi.org/10.1145/3637528.3671668,not retrieved,
+149,2024,KDD,Money Never Sleeps: Maximizing Liquidity Mining Yields in Decentralized Finance,https://doi.org/10.1145/3637528.3671942,not retrieved,
+150,2024,KDD,MacroHFT: Memory Augmented Context-aware Reinforcement Learning On High Frequency Trading,https://doi.org/10.1145/3637528.3672064,included,
+151,2024,KDD,KDD 2024 Finance Day,https://doi.org/10.1145/3637528.3673865,screen-out,"Abstract, workshop or event"
+152,2024,KDD,"A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist",https://doi.org/10.1145/3637528.3671801,included,
+153,2024,KDD,COMET: NFT Price Prediction with Wallet Profiling,https://doi.org/10.1145/3637528.3671621,included,
+154,2024,KDD,Dólares or Dollars? Unraveling the Bilingual Prowess of Financial LLMs Between Spanish and English,https://doi.org/10.1145/3637528.3671554,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+155,2024,ICML,Autonomous Sparse Mean-CVaR Portfolio Optimization,https://proceedings.mlr.press/v235/lin24w.html,included,
+156,2024,NeurIPS,A Globally Optimal Portfolio for m-Sparse Sharpe Ratio Maximization,https://proceedings.neurips.cc/paper_files/paper/2024/hash/1eaa5146756be028ad6fff1efcc8e6bd-Abstract-Conference.html,included,
+157,2024,NeurIPS,CausalStock: Deep End-to-end Causal Discovery for News-driven Multi-stock Movement Prediction,https://proceedings.neurips.cc/paper_files/paper/2024/hash/54d689d58fe54c92aee2d732fc49fca8-Abstract-Conference.html,included,
+158,2024,NeurIPS,FinBen: A Holistic Financial Benchmark for Large Language Models,https://proceedings.neurips.cc/paper_files/paper/2024/hash/adb1d9fa8be4576d28703b396b82ba1b-Abstract-Datasets_and_Benchmarks_Track.html,included,
+159,2024,NeurIPS,Trading Place for Space: Increasing Location Resolution Reduces Contextual Capacity in Hippocampal Codes,https://proceedings.neurips.cc/paper_files/paper/2024/hash/af8af7a2346099926b5c0d9e974df03e-Abstract-Conference.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+160,2024,NeurIPS,Trading off Consistency and Dimensionality of Convex Surrogates for Multiclass Classification,https://proceedings.neurips.cc/paper_files/paper/2024/hash/ba9e6976157ee25a10c2e9d95102590f-Abstract-Conference.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+161,2024,NeurIPS,FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making,https://proceedings.neurips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html,included,
+162,2024,IJCAI,Automatic De-Biased Temporal-Relational Modeling for Stock Investment Recommendation,https://ijcai.org/proceedings/2024/221,included,
+163,2024,IJCAI,A Strategic Analysis of Prepayments in Financial Credit Networks,https://ijcai.org/proceedings/2024/337,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+164,2024,IJCAI,IMM: An Imitative Reinforcement Learning Approach with Predictive Representation Learning for Automatic Market Making,https://ijcai.org/proceedings/2024/663,included,
+165,2024,IJCAI,RSAP-DFM: Regime-Shifting Adaptive Posterior Dynamic Factor Model for Stock Returns Prediction,https://ijcai.org/proceedings/2024/676,included,
+166,2024,IJCAI,RisQNet: Rescuing SMEs from Financial Shocks with a Novel Networked-Loan Risk Assessment,https://ijcai.org/proceedings/2024/817,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+167,2024,IJCAI,Parameter Efficient Instruction Tuning of LLMs for Financial Applications,https://ijcai.org/proceedings/2024/962,text excluded,"Doctoral consortium rather than research paper, p1"
+168,2024,ICLR,Generative Learning for Financial Time Series with Irregular and Scale-Invariant Patterns,https://iclr.cc/virtual/2024/poster/19166,not retrieved,
+169,2025,KDD,Enhancer: A Distribution-Aware Framework with Temporal-Relational Meta-Learning for Stock Prediction,https://doi.org/10.1145/3711896.3736934,not retrieved,
+170,2025,KDD,Multi-period Learning for Financial Time Series Forecasting,https://doi.org/10.1145/3690624.3709422,text excluded,"Fund sales and merchandise volume, not trading, p8"
+171,2025,KDD,8th Workshop on Machine Learning in Finance,https://doi.org/10.1145/3711896.3737860,screen-out,"Abstract, workshop or event"
+172,2025,KDD,AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay,https://doi.org/10.1145/3711896.3736838,included,
+173,2025,KDD,CryptoMixer: Fine-grained market information-aware MLP Networks for Individual Cryptocurrency Trading Prediction,https://doi.org/10.1145/3711896.3736900,not retrieved,
+174,2025,KDD,TempASD: Temporal Anomalous Subgraph Discovery in Large-Scale Dynamic Financial Networks,https://doi.org/10.1145/3711896.3737149,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+175,2025,KDD,FinBERT2: A Specialized Bidirectional Encoder for Bridging the Gap in Finance-Specific Deployment of Large Language Models,https://doi.org/10.1145/3711896.3737219,text excluded,"Financial NLP; stock selection proposed rather than evaluated, p9"
+176,2025,KDD,Learning Universal Multi-level Market Irrationality Factors to Improve Stock Return Forecasting,https://doi.org/10.1145/3690624.3709328,included,
+177,2025,KDD,Progressive Dependency Representation Learning for Stock Ranking in Uncertain Risk Contrasting,https://doi.org/10.1145/3690624.3709189,not retrieved,
+178,2025,KDD,Pre-training Time Series Models with Stock Data Customization,https://doi.org/10.1145/3711896.3737005,included,
+179,2025,KDD,MAD: Multicriteria Anomaly Detection of Suspicious Financial Accounts from Billions of Cash Transactions,https://doi.org/10.1145/3711896.3737244,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+180,2025,KDD,VideoConviction: A Multimodal Benchmark for Human Conviction and Stock Market Recommendations,https://doi.org/10.1145/3711896.3737417,included,
+181,2025,KDD,CAMEF: Causal-Augmented Multi-Modality Event-Driven Financial Forecasting by Integrating Time Series Patterns and Salient Macroeconomic Announcements,https://doi.org/10.1145/3711896.3736872,included,
+182,2025,ICML,Navigating the Social Welfare Frontier: Portfolios for Multi-objective Reinforcement Learning,https://proceedings.mlr.press/v267/kim25ac.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+183,2025,ICML,LOB-Bench: Benchmarking Generative AI for Finance - an Application to Limit Order Book Data,https://proceedings.mlr.press/v267/nagy25a.html,included,
+184,2025,ICML,AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning,https://proceedings.mlr.press/v267/zhu25ag.html,included,
+185,2025,IJCAI,Multi-Scale Temporal Neural Network for Stock Trend Prediction Enhanced by Temporal Hyepredge Learning,https://ijcai.org/proceedings/2025/364,included,
+186,2025,IJCAI,Linear Trading Position with Sparse Spectrum,https://ijcai.org/proceedings/2025/618,included,
+187,2025,IJCAI,Dynamic Higher-Order Relations and Event-Driven Temporal Modeling for Stock Price Forecasting,https://ijcai.org/proceedings/2025/673,included,
+188,2025,IJCAI,AlphaGAT: A Two-Stage Learning Approach for Adaptive Portfolio Selection,https://ijcai.org/proceedings/2025/834,included,
+189,2025,IJCAI,COGRASP: Co-Occurrence Graph Based Stock Price Forecasting,https://ijcai.org/proceedings/2025/837,included,
+190,2025,IJCAI,Asset Pricing with Contrastive Adversarial Variational Bayes,https://ijcai.org/proceedings/2025/842,included,
+191,2025,IJCAI,Attention-based Conditional Random Field for Financial Fraud Detection,https://ijcai.org/proceedings/2025/870,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+192,2025,IJCAI,AI4Contracts: LLM & RAG-Powered Encoding of Financial Derivative Contracts,https://ijcai.org/proceedings/2025/1034,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+193,2025,IJCAI,CoFinDiff: Controllable Financial Diffusion Model for Time Series Generation,https://ijcai.org/proceedings/2025/1040,included,
+194,2025,IJCAI,Enhancing Portfolio Optimization via Heuristic-Guided Inverse Reinforcement Learning with Multi-Objective Reward and Graph-based Policy Learning,https://ijcai.org/proceedings/2025/1054,included,
+195,2025,ICLR,MarS: a Financial Market Simulation Engine Powered by Generative Foundation Model,https://iclr.cc/virtual/2025/poster/29246,included,
+196,2025,ICLR,An Online Learning Theory of Trading-Volume Maximization,https://iclr.cc/virtual/2025/poster/29793,not retrieved,
+197,2026,KDD,Bayesian Robust Financial Trading with Adversarial Synthetic Market Data,https://doi.org/10.1145/3770854.3780175,included,
+198,2026,KDD,KDD 9th Workshop on Machine Learning in Finance,https://doi.org/10.1145/3770855.3818256,screen-out,"Abstract, workshop or event"
+199,2026,KDD,<scp>FinBench:</scp> A Benchmarking Framework for Stock Market Prediction and Portfolio Allocation,https://doi.org/10.1145/3770855.3817595,not retrieved,
+200,2026,KDD,AlphaMaster: Dual-Chain Feedback for Scalable and Diverse Alpha Factor Discovery,https://doi.org/10.1145/3770855.3818120,not retrieved,
+201,2026,KDD,Causal-DFM: Diffusion-Based Causal-Invariant Dynamic Factor Model for Stock Return Prediction,https://doi.org/10.1145/3770855.3818050,not retrieved,
+202,2026,KDD,Chat2Trade: Automating Financial RFQ Parsing with Fine-Tuned LLMs,https://doi.org/10.1145/3770854.3783923,not retrieved,
+203,2026,KDD,"Beyond Knowledge to Agency: Evaluating Expertise, Autonomy, and Integrity in Finance with CNFinBench",https://doi.org/10.1145/3770855.3817482,text excluded,"General finance reasoning and integrity, no clear trading endpoint, p3"
+204,2026,KDD,AlphaForgeBench: Benchmarking End-to-End Trading Strategy Design with Large Language Models,https://doi.org/10.1145/3770855.3817500,included,
+205,2026,KDD,FineFT: Efficient and Risk-Aware Ensemble Reinforcement Learning for Futures Trading,https://doi.org/10.1145/3770854.3780187,included,
+206,2026,KDD,<i>AlphaSearch:</i> Agentic AI for Price Arbitrage in Energy Systems,https://doi.org/10.1145/3770855.3818957,not retrieved,
+207,2026,KDD,Towards Event-Aware Forecasting in DeFi: Insights from On-chain Automated Market Maker Protocols,https://doi.org/10.1145/3770855.3817502,included,
+208,2026,KDD,FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing,https://doi.org/10.1145/3770855.3817468,included,
+209,2026,KDD,Fin-RATE: A Real-world Financial Analytics and Tracking Evaluation Benchmark for LLMs on SEC Filings,https://doi.org/10.1145/3770855.3817528,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+210,2026,KDD,{GS-Fuse}: Granger-Supervised Gated Fusion and Multi-Granularity Alignment for Event-Driven Financial Forecasting,https://doi.org/10.1145/3770855.3817927,included,
+211,2026,KDD,Fighting Numerical Hallucinations via Data-centric Compilation for Online Financial QA,https://doi.org/10.1145/3770855.3818407,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+212,2026,KDD,ResDIF: A Residual Disentanglement Framework for Interpretable Financial Time Series Forecasting via Spectrally-Enhanced Temporal Encoding,https://doi.org/10.1145/3770855.3818080,not retrieved,
+213,2026,KDD,FactorMiner: A Self-Evolving Agent with Skills and Experience Memory for Financial Alpha Discovery,https://doi.org/10.1145/3770855.3818978,included,
+214,2026,KDD,<i>Compliance-to-Code</i> : Enhancing Financial Compliance Checking via Code Generation,https://doi.org/10.1145/3770854.3785703,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+215,2026,KDD,NumCache: KV Cache Compression and Retrieval for Financial Document QA,https://doi.org/10.1145/3770855.3818131,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+216,2026,KDD,A Foundation Model for Multimodal Event Sequences in Financial Applications,https://doi.org/10.1145/3770855.3818311,text excluded,"Bank customer event prediction rather than traded assets, p6"
+217,2026,KDD,BacktestBench: Benchmarking Large Language Models for Automated Quantitative Strategy Backtesting,https://doi.org/10.1145/3770855.3817460,included,
+218,2026,KDD,Integrating Inductive Biases in Transformers via Distillation for Financial Time Series Forecasting,https://doi.org/10.1145/3770855.3817749,included,
+219,2026,KDD,Lifting the Veil of Non-Stationarity in Financial Market,https://doi.org/10.1145/3770855.3817881,not retrieved,
+220,2026,KDD,Disentangled Dual-Granularity Learning for Market-Adaptive Stock Return Forecasting under Non-Stationary Environments,https://doi.org/10.1145/3770855.3817765,not retrieved,
+221,2026,KDD,FinWorld: An All-in-One Open-Source Platform for End-to-End Financial AI Research and Deployment,https://doi.org/10.1145/3770854.3785689,included,
+222,2026,KDD,FinStressTS: A Parametric Synthetic Benchmark for Time-Series Forecasting in Finance,https://doi.org/10.1145/3770855.3817578,included,
+223,2026,KDD,Reinforcement Learning with Scenario-Context Rollout in Portfolio Management,https://doi.org/10.1145/3770855.3817999,not retrieved,
+224,2026,ICML,Trading Complexity for Expressivity Through Structured Generalized Linear Token Mixing,https://proceedings.mlr.press/v306/fagnou26a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+225,2026,ICML,BizFinBench.v2: Towards Reliable LLMs in Finance via Real-User Data and Offline/Online Bilingual Evaluation,https://proceedings.mlr.press/v306/guo26ah.html,included,
+226,2026,ICML,"Towards Professional-Grade Financial Agents: Benchmarking, Tooling, and Structured Reasoning",https://proceedings.mlr.press/v306/huang26ap.html,included,
+227,2026,ICML,Signature-Informed Transformer for Asset Allocation,https://proceedings.mlr.press/v306/hwang26j.html,included,
+228,2026,ICML,Global Merger-Arbitrage Forecasting with Language Models,https://proceedings.mlr.press/v306/jajal26a.html,included,
+229,2026,ICML,Decision-focused Sparse Tangent Portfolio Optimization,https://proceedings.mlr.press/v306/jeon26a.html,included,
+230,2026,ICML,Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG,https://proceedings.mlr.press/v306/ki26a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+231,2026,ICML,Online Conformal Prediction via Universal Portfolio Algorithms,https://proceedings.mlr.press/v306/liu26y.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+232,2026,ICML,Computational Arbitrage in AI Model Markets,https://proceedings.mlr.press/v306/olmedo26a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+233,2026,ICML,MarketSim: Simulating Stock Markets with Large-Scale Generative Agents,https://proceedings.mlr.press/v306/piao26b.html,included,
+234,2026,ICML,The Label Horizon Paradox: Rethinking Supervision Targets in Financial Forecasting,https://proceedings.mlr.press/v306/song26l.html,included,
+235,2026,ICML,Retriever Portfolios: A Principled Approach to Adaptive RAG,https://proceedings.mlr.press/v306/stouras26a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+236,2026,ICML,Hedging on the Frontier: Learning New Tasks with Few Samples,https://proceedings.mlr.press/v306/wegel26a.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+237,2026,ICML,A Linearly Convergent Proximal Subgradient Algorithm for Sparse Portfolio Optimization with Transaction Cost,https://proceedings.mlr.press/v306/yao26s.html,included,
+238,2026,ICML,Position: Evaluating LLMs in Finance Requires Explicit Bias Consideration,https://proceedings.mlr.press/v306/kong26i.html,included,
+239,2026,IJCAI,Dual-Adversarial Dynamic Variational Asset Pricing with Adaptive Spatio-Temporal Feature Clustering for Portfolio Recommendation,https://ijcai.org/proceedings/2026/288,included,
+240,2026,IJCAI,Learning to Price and Stock Under Contextual and Censored Demand,https://ijcai.org/proceedings/2026/483,screen-out,"Nonfinancial task, other market design or lexical false positive"
+241,2026,IJCAI,Vector-Quantized Discrete Latent Factors Meet Financial Priors: Dynamic Cross-Sectional Stock Ranking Prediction for Portfolio Construction,https://ijcai.org/proceedings/2026/492,included,
+242,2026,IJCAI,TransAlpha: Lightweight Design Empowers Stock Return Forecasting,https://ijcai.org/proceedings/2026/580,included,
+243,2026,IJCAI,Fin-PRM: A Domain-Specialized Process Reward Model for Financial Reasoning in Large Language Models,https://ijcai.org/proceedings/2026/683,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+244,2026,IJCAI,DiffLOB: Diffusion Models for Counterfactual Generation in Limit Order Books,https://ijcai.org/proceedings/2026/730,included,
+245,2026,ICLR,Test-Time Efficient Pretrained Model Portfolios for Time Series Forecasting,https://iclr.cc/virtual/2026/poster/10007930,screen-out,"Nonfinancial task, other market design or lexical false positive"
+246,2026,ICLR,Time Optimal Execution of Action Chunk Policies Beyond Demonstration Speed,https://iclr.cc/virtual/2026/poster/10010308,screen-out,"Nonfinancial task, other market design or lexical false positive"
+247,2026,ICLR,Get RICH or Die Scaling: Profitably Trading Inference Compute for Robustness,https://iclr.cc/virtual/2026/poster/10009687,screen-out,"Nonfinancial task, other market design or lexical false positive"
+248,2026,ICLR,EDINET-Bench: Evaluating LLMs on Complex Financial Tasks using Japanese Financial Statements,https://iclr.cc/virtual/2026/poster/10010730,text excluded,"Fraud, earnings and industry tasks, p4"
+249,2026,ICLR,AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining,https://iclr.cc/virtual/2026/poster/10008434,not retrieved,
+250,2026,ICLR,CTBench: Cryptocurrency Time Series Generation Benchmark,https://iclr.cc/virtual/2026/poster/10009451,not retrieved,
+251,2026,ICLR,Reasoning on Time-Series for Financial Technical Analysis,https://iclr.cc/virtual/2026/poster/10009653,included,
+252,2026,ICLR,Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading,https://iclr.cc/virtual/2026/poster/10009501,included,
+253,2026,ICLR,When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms,https://iclr.cc/virtual/2026/poster/10008753,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+254,2026,ICLR,"FinSearchComp: Towards a Realistic, Expert-Level Evaluation of Financial Search and Reasoning",https://iclr.cc/virtual/2026/poster/10011221,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+255,2026,ICLR,AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning,https://iclr.cc/virtual/2026/poster/10007685,not retrieved,
+256,2026,ICLR,Why Keep Your Doubts to Yourself? Trading Visual Uncertainties among Vision-Language Models,https://iclr.cc/virtual/2026/poster/10006437,screen-out,"Nonfinancial task, other market design or lexical false positive"
+257,2026,ICLR,AlphaSAGE: Structure-Aware Alpha Mining via GFlowNets for Robust Exploration,https://iclr.cc/virtual/2026/poster/10006456,not retrieved,
+258,2025,NeurIPS,The Temporal Graph of Bitcoin Transactions,https://proceedings.neurips.cc/paper_files/paper/2025/hash/2c894fcb96e23035f0fcfaf09e3135a2-Abstract-Datasets_and_Benchmarks_Track.html,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+259,2025,NeurIPS,Robust Reinforcement Learning in Finance: Modeling Market Impact with Elliptic Uncertainty Sets,https://proceedings.neurips.cc/paper_files/paper/2025/hash/3c129892b4f9c8326aba665425a470c5-Abstract-Conference.html,included,
+260,2025,NeurIPS,OPHR: Mastering Volatility Trading with Multi-Agent Deep Reinforcement Learning,https://proceedings.neurips.cc/paper_files/paper/2025/hash/4c7dbef8023a15c4b81dc95a6ea08bf3-Abstract-Conference.html,included,
+261,2025,NeurIPS,TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets,https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bf234ecf83cd77bc5b77a24ba9338b0-Abstract-Conference.html,included,
+262,2025,NeurIPS,Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models,https://proceedings.neurips.cc/paper_files/paper/2025/hash/65a655c5a267f678fd3e897e4137ef53-Abstract-Conference.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+263,2025,NeurIPS,Online Portfolio Selection with ML Predictions,https://proceedings.neurips.cc/paper_files/paper/2025/hash/76981cb7a06b5ad53639f5bbe9924388-Abstract-Conference.html,included,
+264,2025,NeurIPS,PHANTOM: A Benchmark for Hallucination Detection in Financial Long-Context QA,https://proceedings.neurips.cc/paper_files/paper/2025/hash/b8badadce3f482ba340ff870f4894441-Abstract-Datasets_and_Benchmarks_Track.html,screen-out,"No direct tradable target evident (e.g. credit, fraud, QA, finance event)"
+265,2025,NeurIPS,Conformal Linguistic Calibration: Trading-off between Factuality and Specificity,https://proceedings.neurips.cc/paper_files/paper/2025/hash/bce2501dd4edbc5d5757a1453757e883-Abstract-Conference.html,screen-out,"Nonfinancial task, other market design or lexical false positive"
+266,2025,NeurIPS,Distributional Adversarial Attacks and Training in Deep Hedging,https://proceedings.neurips.cc/paper_files/paper/2025/hash/bee8c2bc757f6bbc3efd7cf1b979f0c9-Abstract-Conference.html,included,

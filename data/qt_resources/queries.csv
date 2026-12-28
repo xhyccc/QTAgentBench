@@ -1,0 +1,26 @@
+id,date,source,query,limit,status,returned
+Q01,2026-12-18,GitHub,LLM trading benchmark,20,ok,20
+Q02,2026-12-18,GitHub,financial agent benchmark,20,ok,20
+Q03,2026-12-18,GitHub,quant agent benchmark,20,ok,20
+Q04,2026-12-18,GitHub,LLM trading agents,20,ok,20
+Q05,2026-12-18,GitHub,trading gym order book,20,ok,2
+Q06,2026-12-18,GitHub,alpha mining LLM,20,ok,20
+Q07,2026-12-18,GitHub,stock market simulation LLM,20,ok,18
+Q08,2026-12-18,GitHub,trading execution benchmark,20,ok,20
+Q09,2026-12-18,GitHub,trade reconciliation benchmark,20,ok,2
+Q10,2026-12-18,GitHub,quantitative finance benchmark,20,ok,20
+Q11,2026-12-18,GitHub,StockBench in:name,20,ok,15
+Q12,2026-12-18,GitHub,TradingBench in:name,20,ok,1
+Q13,2026-12-18,GitHub,OpenFinGym in:name,20,ok,2
+Q14,2026-12-18,Hugging Face,FinBen,20,ok,20
+Q15,2026-12-18,Hugging Face,InvestorBench,20,ok,0
+Q16,2026-12-18,Hugging Face,stock trading,20,ok,8
+Q17,2026-12-18,Hugging Face,limit order book,20,ok,2
+Q18,2026-12-18,Hugging Face,financial news,20,ok,20
+Q19,2026-12-18,Hugging Face,alpha mining,20,ok,0
+Q20,2026-12-18,Hugging Face,BacktestBench,20,ok,0
+Q21,2026-12-18,Hugging Face,financial agent,20,ok,12
+Q22,2026-12-18,OpenAlex,trading agent benchmark,20,ok,20
+Q23,2026-12-18,OpenAlex,LLM quantitative trading benchmark,20,ok,20
+Q24,2026-12-18,OpenAlex,financial agent gym,20,ok,15
+Q25,2026-12-18,OpenAlex,trade execution simulator benchmark,20,ok,20

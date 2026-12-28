@@ -1,0 +1,96 @@
+venue,year,title,url,original_id,index
+KDD,2023,Mastering Stock Markets with Efficient Mixture of Diversified Trading Experts,https://kdd.org/kdd2023/research-track-papers/,124,https://kdd.org/kdd2023/research-track-papers/
+KDD,2023,Financial Default Prediction via Motif-Preserving Graph Neural Network with Curriculum Learning,https://kdd.org/kdd2023/research-track-papers/,128,https://kdd.org/kdd2023/research-track-papers/
+KDD,2023,DoubleAdapt: A Meta-Learning Approach to Incremental Learning for Stock Trend Forecasting,https://kdd.org/kdd2023/research-track-papers/,127,https://kdd.org/kdd2023/research-track-papers/
+KDD,2023,Evolve Path Tracer: Early Detection of Malicious Addresses in Cryptocurrency,https://kdd.org/kdd2023/ads-track-papers/,125,https://kdd.org/kdd2023/ads-track-papers/
+KDD,2023,Demystifying Fraudulent Transactions and Illicit Nodes in the Bitcoin Network for Financial Forensics,https://kdd.org/kdd2023/ads-track-papers/,126,https://kdd.org/kdd2023/ads-track-papers/
+KDD,2023,Learning Multi-Agent Intention-Aware Communication for Optimal Multi-Order Execution in Finance,https://kdd.org/kdd2023/ads-track-papers/,122,https://kdd.org/kdd2023/ads-track-papers/
+KDD,2023,Efficient Continuous Space Policy Optimization for High-frequency Trading,https://kdd.org/kdd2023/ads-track-papers/,123,https://kdd.org/kdd2023/ads-track-papers/
+KDD,2023,Select and Trade: Towards Unified Pair Trading with Hierarchical Reinforcement Learning,https://kdd.org/kdd2023/ads-track-papers/,,https://kdd.org/kdd2023/ads-track-papers/
+KDD,2024,FreQuant: A Reinforcement-Learning based Adaptive Portfolio Optimization with Multi-frequency Decomposition,https://kdd.org/kdd2024/research-track-papers/,148,https://kdd.org/kdd2024/research-track-papers/
+KDD,2024,MacroHFT: Memory Augmented Context-aware Reinforcement Learning On High Frequency Trading,https://kdd.org/kdd2024/research-track-papers/,150,https://kdd.org/kdd2024/research-track-papers/
+KDD,2024,"A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist",https://kdd.org/kdd2024/research-track-papers/,152,https://kdd.org/kdd2024/research-track-papers/
+KDD,2024,Money Never Sleeps: Maximizing Liquidity Mining Yields in Decentralized Finance,https://kdd.org/kdd2024/research-track-papers/,149,https://kdd.org/kdd2024/research-track-papers/
+KDD,2024,BitLINK: Temporal Linkage of Address Clusters in Bitcoin Blockchain,https://kdd.org/kdd2024/research-track-papers/,145,https://kdd.org/kdd2024/research-track-papers/
+KDD,2024,Dólares or Dollars? Unraveling the Bilingual Prowess of Financial LLMs Between Spanish and English,https://kdd.org/kdd2024/applied-data-science-track-papers/,154,https://kdd.org/kdd2024/applied-data-science-track-papers/
+KDD,2024,COMET: NFT Price Prediction with Wallet Profiling,https://kdd.org/kdd2024/applied-data-science-track-papers/,153,https://kdd.org/kdd2024/applied-data-science-track-papers/
+KDD,2024,FNSPID: A Comprehensive Financial News Dataset in Time Series,https://kdd.org/kdd2024/applied-data-science-track-papers/,147,https://kdd.org/kdd2024/applied-data-science-track-papers/
+KDD,2025,AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay,https://www.kdd.org/kdd2025/research-track-papers-2/,172,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,CAMEF: Causal-Augmented Multi-Modality Event-Driven Financial Forecasting by Integrating Time Series Patterns and Salient Macroeconomic Announcements,https://www.kdd.org/kdd2025/research-track-papers-2/,181,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,CryptoMixer: Fine-grained market information-aware MLP Networks for Individual Cryptocurrency Trading Prediction,https://www.kdd.org/kdd2025/research-track-papers-2/,173,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,Enhancer: A Distribution-Aware Framework with Temporal-Relational Meta-Learning for Stock Prediction,https://www.kdd.org/kdd2025/research-track-papers-2/,169,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,Pre-training Time Series Models with Stock Data Customization,https://www.kdd.org/kdd2025/research-track-papers-2/,178,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,TempASD: Temporal Anomalous Subgraph Discovery in Large-Scale Dynamic  Financial Networks,https://www.kdd.org/kdd2025/research-track-papers-2/,174,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,Progressive Dependency Representation Learning for Stock Ranking in Uncertain Risk Contrasting,https://www.kdd.org/kdd2025/research-track-papers-2/,177,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,Learning Universal Multi-level Market Irrationality Factors to Improve Stock Return Forecasting,https://www.kdd.org/kdd2025/research-track-papers-2/,176,https://www.kdd.org/kdd2025/research-track-papers-2/
+KDD,2025,FinBERT2: A Specialized Bidirectional Encoder for Bridging the Gap in Finance-Specific Deployment of Large Language Models,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/,175,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/
+KDD,2025,MAD: Multicriteria Anomaly Detection of Suspicious Financial Accounts from Billions of Cash Transactions,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/,179,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/
+KDD,2025,Multi-period Learning for Financial Time Series Forecasting,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/,170,https://www.kdd.org/kdd2025/applied-data-science-ads-track-papers-2/
+KDD,2025,VideoConviction: A Multimodal Benchmark for Human Conviction and Stock Market Recommendations,https://www.kdd.org/kdd2025/datasets-and-benchmarks-track-papers-2/,180,https://www.kdd.org/kdd2025/datasets-and-benchmarks-track-papers-2/
+KDD,2026,BacktestBench: Benchmarking Large Language Models for Automated Quantitative Strategy Backtesting,https://doi.org/10.1145/3770855.3817460,217,https://kdd2026.kdd.org/papers/
+KDD,2026,FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing,https://doi.org/10.1145/3770855.3817468,208,https://kdd2026.kdd.org/papers/
+KDD,2026,"Beyond Knowledge to Agency: Evaluating Expertise, Autonomy, and Integrity in Finance with CNFinBench",https://doi.org/10.1145/3770855.3817482,203,https://kdd2026.kdd.org/papers/
+KDD,2026,AlphaForgeBench: Benchmarking End-to-End Trading Strategy Design with Large Language Models,https://doi.org/10.1145/3770855.3817500,204,https://kdd2026.kdd.org/papers/
+KDD,2026,Towards Event-Aware Forecasting in DeFi: Insights from On-chain Automated Market Maker Protocols,https://doi.org/10.1145/3770855.3817502,207,https://kdd2026.kdd.org/papers/
+KDD,2026,Fin-RATE: A Real-world Financial Analytics and Tracking Evaluation Benchmark for LLMs on SEC Filings,https://doi.org/10.1145/3770855.3817528,209,https://kdd2026.kdd.org/papers/
+KDD,2026,AssetOpsBench: A Real-World Evaluation Benchmark for AI-Driven Task Automation in Industrial Asset Management,https://doi.org/10.1145/3770855.3817562,,https://kdd2026.kdd.org/papers/
+KDD,2026,FinStressTS: A Parametric Synthetic Benchmark for Time-Series Forecasting in Finance,https://doi.org/10.1145/3770855.3817578,222,https://kdd2026.kdd.org/papers/
+KDD,2026,FinBench: A Benchmarking Framework for Stock Market Prediction and Portfolio Allocation,https://doi.org/10.1145/3770855.3817595,199,https://kdd2026.kdd.org/papers/
+KDD,2026,Regime-Adaptive Continual Learning for Portfolio Management,https://doi.org/10.1145/3770855.3817620,,https://kdd2026.kdd.org/papers/
+KDD,2026,AlphaEval: A Comprehensive and Efficient Evaluation Framework for Formula Alpha Mining,https://doi.org/10.1145/3770855.3817727,,https://kdd2026.kdd.org/papers/
+KDD,2026,Integrating Inductive Biases in Transformers via Distillation for Financial Time Series Forecasting,https://doi.org/10.1145/3770855.3817749,218,https://kdd2026.kdd.org/papers/
+KDD,2026,Disentangled Dual-Granularity Learning for Market-Adaptive Stock Return Forecasting under Non-Stationary Environments,https://doi.org/10.1145/3770855.3817765,220,https://kdd2026.kdd.org/papers/
+KDD,2026,Beyond Black Boxes: An Energy-Based Unified Framework for Interpretable Stock Selection,https://doi.org/10.1145/3770855.3817795,,https://kdd2026.kdd.org/papers/
+KDD,2026,Lifting the Veil of Non-Stationarity in Financial Market,https://doi.org/10.1145/3770855.3817881,219,https://kdd2026.kdd.org/papers/
+KDD,2026,GS-Fuse: Granger-Supervised Gated Fusion and Multi-Granularity Alignment for Event-Driven Financial Forecasting,https://doi.org/10.1145/3770855.3817927,210,https://kdd2026.kdd.org/papers/
+KDD,2026,RiskBound: Risk-Aware Boundary-Guided Portfolio Optimization via Action Space Reshaping,https://doi.org/10.1145/3770855.3817928,,https://kdd2026.kdd.org/papers/
+KDD,2026,Reinforcement Learning with Scenario-Context Rollout in Portfolio Management,https://doi.org/10.1145/3770855.3817999,223,https://kdd2026.kdd.org/papers/
+KDD,2026,Causal-DFM: Diffusion-Based Causal-Invariant Dynamic Factor Model for Stock Return Prediction,https://doi.org/10.1145/3770855.3818050,201,https://kdd2026.kdd.org/papers/
+KDD,2026,ResDIF: A Residual Disentanglement Framework for Interpretable Financial Time Series Forecasting via Spectrally-Enhanced Temporal Encoding,https://doi.org/10.1145/3770855.3818080,212,https://kdd2026.kdd.org/papers/
+KDD,2026,AlphaMaster: Dual-Chain Feedback for Scalable and Diverse Alpha Factor Discovery,https://doi.org/10.1145/3770855.3818120,200,https://kdd2026.kdd.org/papers/
+KDD,2026,NumCache: KV Cache Compression and Retrieval for Financial Document QA,https://doi.org/10.1145/3770855.3818131,215,https://kdd2026.kdd.org/papers/
+KDD,2026,A Foundation Model for Multimodal Event Sequences in Financial Applications,https://doi.org/10.1145/3770855.3818311,216,https://kdd2026.kdd.org/papers/
+KDD,2026,Fighting Numerical Hallucinations via Data-centric Compilation for Online Financial QA,https://doi.org/10.1145/3770855.3818407,211,https://kdd2026.kdd.org/papers/
+KDD,2026,Think-like-LSTM: Memory-Augmented Large Language Models via Dynamic Fine-Tuning for Financial Risk Assessment,https://doi.org/10.1145/3770855.3818491,,https://kdd2026.kdd.org/papers/
+KDD,2026,The Autonomous AI Scientist of 2030 Needs Inferential Arbitrage,https://doi.org/10.1145/3770855.3818657,,https://kdd2026.kdd.org/papers/
+KDD,2026,AlphaSearch: Agentic AI for Price Arbitrage in Energy Systems,https://doi.org/10.1145/3770855.3818957,206,https://kdd2026.kdd.org/papers/
+KDD,2026,FactorMiner: A Self-Evolving Agent with Skills and Experience Memory for Financial Alpha Discovery,https://doi.org/10.1145/3770855.3818978,213,https://kdd2026.kdd.org/papers/
+KDD,2026,Bayesian Robust Financial Trading with Adversarial Synthetic Market Data,https://doi.org/10.1145/3770854.3780175,197,https://kdd2026.kdd.org/papers/
+KDD,2026,FineFT: Efficient and Risk-Aware Ensemble Reinforcement Learning for Futures Trading,https://doi.org/10.1145/3770854.3780187,205,https://kdd2026.kdd.org/papers/
+KDD,2026,Chat2Trade: Automating Financial RFQ Parsing with Fine-Tuned LLMs,https://doi.org/10.1145/3770854.3783923,202,https://kdd2026.kdd.org/papers/
+KDD,2026,FinWorld: An All-in-One Open-Source Platform for End-to-End Financial AI Research and Deployment,https://doi.org/10.1145/3770854.3785689,221,https://kdd2026.kdd.org/papers/
+KDD,2026,Can LLM-based Financial Investing Strategies Outperform the Market in Long Run?,https://doi.org/10.1145/3770854.3785702,,https://kdd2026.kdd.org/papers/
+KDD,2026,Compliance-to-Code: Enhancing Financial Compliance Checking via Code Generation,https://doi.org/10.1145/3770854.3785703,214,https://kdd2026.kdd.org/papers/
+NeurIPS,2026,LiveOption: Evaluating LLM Agents in Structured Option Trading with Nonlinear Payoffs,https://neurips.cc/virtual/2026/poster/139572,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Retrieval-Augmented Diffusion Modeling for Stochastic Discount Factor Portfolios,https://neurips.cc/virtual/2026/poster/154413,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Trading Sensing for Structure: Sparse IMU-EMG Fingertip Force Estimation via Neuro-inspired Structured Modeling,https://neurips.cc/virtual/2026/poster/155761,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,FinReasoning: A Hierarchical Benchmark for Reliable Financial Research Reporting,https://neurips.cc/virtual/2026/poster/139378,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,FinMTM: A Multi-Turn Multimodal Benchmark for Financial Reasoning and Agent Evaluation,https://neurips.cc/virtual/2026/poster/139640,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Hermes: A Multi-Scale Spatial-Temporal Hypergraph Network for Stock Time Series Forecasting,https://neurips.cc/virtual/2026/poster/149780,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,AlphaPareto: Formulaic Alpha Discovery with LLM-Guided Multi-Objective Reinforcement Learning,https://neurips.cc/virtual/2026/poster/153971,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Towards Financial World Modeling,https://neurips.cc/virtual/2026/poster/153065,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Learning-Augmented Online Portfolio Selection: Optimal Robustness-Consistency Tradeoffs,https://neurips.cc/virtual/2026/poster/150779,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,AlphaPROBE: Alpha Mining via Principled Retrieval and On-graph Biased Evolution,https://neurips.cc/virtual/2026/poster/150234,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Small Model Portfolios for Many Deployment Profiles: Submodular Coverage under Bundled Constraints,https://neurips.cc/virtual/2026/poster/155994,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,MBABench: Evaluating LLM Agents on End-to-End Spreadsheet Tasks in Finance,https://neurips.cc/virtual/2026/poster/139577,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Stable Alpha: Adversarial Invariant Representation Learning for Nonlinear Asset Pricing  under Temporal Distribution Shifts,https://neurips.cc/virtual/2026/poster/153143,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,The SEC Filings Dataset: Reconstructing U.S. Corporate and Financial Disclosures into Layout-Faithful and Token-Efficient Pretraining Data,https://neurips.cc/virtual/2026/poster/151510,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,Generating Financial Time Series by Matching Random Convolutional Features,https://neurips.cc/virtual/2026/poster/149033,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,LLM eBay: A Simple and Truthful Marketplace for Fine-Tuned LLMs Trading,https://neurips.cc/virtual/2026/poster/151993,,https://neurips.cc/virtual/2026/papers.html
+NeurIPS,2026,TEMPO: Temporal Enforcement via Mode-Separated Policy Optimization for Trustworthy LLM Backtesting,https://neurips.cc/virtual/2026/poster/148926,,https://neurips.cc/virtual/2026/papers.html
+ICLR,2024,Generative Learning for Financial Time Series with Irregular and Scale-Invariant Patterns,https://proceedings.iclr.cc/paper_files/paper/2024/hash/f90fc76b199fe6b0ec2a51aaf72c3277-Abstract-Conference.html,168,https://proceedings.iclr.cc/paper_files/paper/2024
+ICLR,2025,An Online Learning Theory of Trading-Volume Maximization,https://proceedings.iclr.cc/paper_files/paper/2025/hash/2e809adc337594e0fee330a64acbb982-Abstract-Conference.html,196,https://proceedings.iclr.cc/paper_files/paper/2025
+ICLR,2025,MarS: a Financial Market Simulation Engine Powered by Generative Foundation Model,https://proceedings.iclr.cc/paper_files/paper/2025/hash/6261d3bc9e9326ddff055595aabd54e1-Abstract-Conference.html,195,https://proceedings.iclr.cc/paper_files/paper/2025
+ICLR,2026,AlphaSAGE: Structure-Aware Alpha Mining via GFlowNets for Robust Exploration,https://proceedings.iclr.cc/paper_files/paper/2026/hash/06115011841a8d500050261c0ac4b1e4-Abstract-Conference.html,257,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,EDINET-Bench: Evaluating LLMs on Complex Financial Tasks using Japanese Financial Statements,https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e22eef358cd1d2bdb227e6b832cc775-Abstract-Conference.html,248,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Test-Time Efficient Pretrained Model Portfolios for Time Series Forecasting,https://proceedings.iclr.cc/paper_files/paper/2026/hash/1c1b099a19621e4bd2753ac572e1dbd5-Abstract-Conference.html,245,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading,https://proceedings.iclr.cc/paper_files/paper/2026/hash/2db9fbe4f34340cb928c653a6333084b-Abstract-Conference.html,252,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Get RICH or Die Scaling: Profitably Trading Inference Compute for Robustness,https://proceedings.iclr.cc/paper_files/paper/2026/hash/2fb00c27ddcb782ae41066b2b037630f-Abstract-Conference.html,247,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,"FinSearchComp: Towards a Realistic, Expert-Level Evaluation of Financial Search and Reasoning",https://proceedings.iclr.cc/paper_files/paper/2026/hash/4d42358702dff82e1436550a05ade260-Abstract-Conference.html,254,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining,https://proceedings.iclr.cc/paper_files/paper/2026/hash/4f3820576130a8f796ddbf204c841487-Abstract-Conference.html,249,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Why Keep Your Doubts to Yourself? Trading Visual Uncertainties among Vision-Language Models,https://proceedings.iclr.cc/paper_files/paper/2026/hash/5ee7bfb4bacdb8c000d0de45fc529f8e-Abstract-Conference.html,256,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Reasoning on Time-Series for Financial Technical Analysis,https://proceedings.iclr.cc/paper_files/paper/2026/hash/68c1b9784d982fa5575bb45ace7bd64e-Abstract-Conference.html,251,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms,https://proceedings.iclr.cc/paper_files/paper/2026/hash/6dc9a07f0552e7a6fe26d55fdc2baaeb-Abstract-Conference.html,253,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning,https://proceedings.iclr.cc/paper_files/paper/2026/hash/741aab8b41a2987867acc9939ad50383-Abstract-Conference.html,255,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,CTBench: Cryptocurrency Time Series Generation Benchmark,https://proceedings.iclr.cc/paper_files/paper/2026/hash/9b905031125e56a557db38dff4fa8d21-Abstract-Conference.html,250,https://proceedings.iclr.cc/paper_files/paper/2026
+ICLR,2026,Time Optimal Execution of Action Chunk Policies Beyond Demonstration Speed,https://proceedings.iclr.cc/paper_files/paper/2026/hash/fab80bb9d97e9b9ff5c19f91f72838c6-Abstract-Conference.html,246,https://proceedings.iclr.cc/paper_files/paper/2026

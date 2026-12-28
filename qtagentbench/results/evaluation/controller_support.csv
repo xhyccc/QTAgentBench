@@ -1,0 +1,5 @@
+market,paths,events,urgent_events,max_urgent_volume,max_urgent_cheapest,desk_urgent_five_lots,desk_urgent_orders_at_five_ticks,grid,identical_grid
+vacuum,16,8192,2048,23,4,41,0,144,144
+halt,16,8192,2048,23,4,33,0,144,144
+reversal,16,8192,2048,23,5,40,67,144,144
+race,16,8192,2048,23,4,36,0,144,144

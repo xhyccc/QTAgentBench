@@ -1,0 +1,56 @@
+{
+  "design_sha256": "6b81f14b58b97cfeae838363d030d8bb0dde35d2379a6b9ee5e6f149094973e5",
+  "blocks_sha256": "b59664dbace19422d0da35d222475df9db4ee11f33f8fa2523cf9797fda06b4a",
+  "sources": [
+    {
+      "symbol": "AMZN",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AMZN_2012-06-21_1.zip",
+      "sha256": "60f646b628ef73edd37aacde208c992c2454a0012c437a191a0d9cf20b84fd10",
+      "members": {
+        "AMZN_2012-06-21_34200000_57600000_message_1.csv": "9506cea0aab42b2815e13d2f2485b39ef6c0aa212d1bb68f344a52f0a24475f5",
+        "AMZN_2012-06-21_34200000_57600000_orderbook_1.csv": "7c0c4664935a661ec467358a0d1c7bd5ad4e17c8d895c9198af1de3b6e95764a"
+      },
+      "rows": 900
+    },
+    {
+      "symbol": "AAPL",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_1.zip",
+      "sha256": "b50994786f2996ae3c349d6b11a07b412c981a417a17ece44f068f9e12e45058",
+      "members": {
+        "AAPL_2012-06-21_34200000_57600000_message_1.csv": "c04cc8a5d40fb24a2ac459e7e82873e43bbdcc36cdc665ea5d4b8ac77c34d562",
+        "AAPL_2012-06-21_34200000_57600000_orderbook_1.csv": "7f15c4f2e94283f5a70201d356c977a105b39a001fd0f07f42f1186ffd51b387"
+      },
+      "rows": 900
+    },
+    {
+      "symbol": "GOOG",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_GOOG_2012-06-21_1.zip",
+      "sha256": "34ec126261ac19831972f47edd8ab874d52d93b54a9ab623ee4ce89d3f90f5cc",
+      "members": {
+        "GOOG_2012-06-21_34200000_57600000_message_1.csv": "4d1c8b44c9c1c5d5bbb49fb2876cc3bbc1645e2d57694679a6d5116113c07924",
+        "GOOG_2012-06-21_34200000_57600000_orderbook_1.csv": "e0f365aee42d7bf74c0bc0a404c4466dd3d22658b9bc62755820e87e79219697"
+      },
+      "rows": 900
+    },
+    {
+      "symbol": "INTC",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_INTC_2012-06-21_1.zip",
+      "sha256": "e081fde3506cb383f38d018d4a9b49db8b0ebc059ec504c96d02bc82c32d0acd",
+      "members": {
+        "INTC_2012-06-21_34200000_57600000_message_1.csv": "05cea980b24bf176db211452896dd55cdb34630f8acb6e740e04bcd6f781866e",
+        "INTC_2012-06-21_34200000_57600000_orderbook_1.csv": "66f23e8942930cb48d463df35efb8372aabd912e7d522d52c2d7ff966d805887"
+      },
+      "rows": 900
+    },
+    {
+      "symbol": "MSFT",
+      "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_MSFT_2012-06-21_1.zip",
+      "sha256": "613f9638c95b4b04894d046f784ac7bb7cbc0744f5bd873ee2d67d2cb7570928",
+      "members": {
+        "MSFT_2012-06-21_34200000_57600000_message_1.csv": "f18cdf11c12f1eb665e7b9d58f4ca7f512113a255bf2d7a558581124e2e54c63",
+        "MSFT_2012-06-21_34200000_57600000_orderbook_1.csv": "c506a85116319e22b0a36d80d8a2848ffcba5d4d347cde1c92eb9fbfdc866d20"
+      },
+      "rows": 900
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+resource,kind,functions,task,source,readme,key
+FNSPID,data,DS,Link market news with prices,https://doi.org/10.1145/3637528.3671629,https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md,p147
+FinTexTS,data,DS,Pair textual context with financial time series,https://doi.org/10.1145/3770855.3817468,https://github.com/leejaehoon2016/FinTexTS/blob/8aa427de4831b266092c3af9c8a4d536d0e397dc/README.md,p208
+VideoConviction,data,DS,Multimodal analyst conviction and recommendations,https://doi.org/10.1145/3711896.3737417,,p180
+FinStressTS,data,DV,Controlled time-series stress cases,https://doi.org/10.1145/3770855.3817578,,p222
+Financial news sentiment,data,DS,Classify financial messages,https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment,,https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment
+L2 order book sample,data,DE,Historical order book snapshots; access conditions apply,https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data,,https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data
+Treasury par curves,data,DS,"Daily Treasury par yield observations, not executable quotes",https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024
+FinAgent,agent,DP,Combine observations and reflection in trading decisions,https://doi.org/10.1145/3637528.3671801,,p152
+FinCon,agent,PR,Analyst-manager coordination and reflection,https://proceedings.neurips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html,https://github.com/The-FinAI/FinCon/blob/3ee6854ad6e45a86d9a858a6d5306213dcfc2003/README.md,p161
+TradingAgents,agent,DSPR,Research debate and portfolio decisions,https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/README.md,https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/README.md,repo
+FinMem,agent,P,Layered memory for trading,https://doi.org/10.1109/tbdata.2025.3593370,https://github.com/pipiku915/FinMem-LLM-StockTrading/blob/be814aa47970de9bf2fdd6a1d5a60ae5cf361b46/README.md,extfinmem
+AlphaAgent,agent,SV,Generate and refine factors via historical feedback,https://doi.org/10.1145/3711896.3736838,https://github.com/RndmVariableQ/AlphaAgent/blob/b42cb397025510da44355db9dcf278304321f589/README.md,p172
+AlphaAgentEvo,agent,SV,Tool-based revision of candidate expressions,https://iclr.cc/virtual/2026/poster/10007685,,p255
+FactorMiner,agent,S,Reuse skills in factor discovery,https://doi.org/10.1145/3770855.3818978,,p213
+Merger-arbitrage research,agent,DS,Delegate research for deal-completion forecasts,https://proceedings.mlr.press/v306/jajal26a.html,,p228
+TiMi,agent,PE,Separate strategy design from bot execution,https://iclr.cc/virtual/2026/poster/10009501,,p252
+CryptoTrade,agent,DP,Reflect on cryptocurrency decisions,https://aclanthology.org/2024.emnlp-main.63/,https://github.com/Xtra-Computing/CryptoTrade/blob/210da73af5f17992be425e61305524a5c24dae40/README.md,nlpcrypto
+FAMA,agent,S,Neural and symbolic factor search,https://aclanthology.org/2024.findings-acl.233/,,nlpfama
+FLAG-Trader,agent,P,"Buy, hold or sell policy",https://aclanthology.org/2025.findings-acl.716/,,nlpflag
+QuantAgents,agent,PR,Risk meetings and position decisions,https://aclanthology.org/2025.findings-emnlp.945/,,nlpquant
+META,agent,SP,Retrieve settled transactions by cosine similarity before synthesizing a directional decision,https://aclanthology.org/2026.findings-aacl.57/,,nlpmemory
+CARAG,agent,DS,Retrieve call context for return-sign prediction,https://aclanthology.org/2026.eacl-long.141/,https://github.com/luweihai/CARAG/blob/858a6c0750e5781fcccd53efb91554ab155b10bd/README.md,nlpcarag
+AlphaQuanter,agent,PV,Tool-assisted policy with explicit backtest parameters,https://aclanthology.org/2026.findings-acl.456/,,nlpquanter
+HedgeAgents,agent,PR,Coordinate asset specialists with a manager,https://doi.org/10.1145/3701716.3715232,,exthedge
+FinVision,agent,S,Revise stock predictions,https://doi.org/10.1145/3677052.3698688,,extvision
+FactorMAD,agent,S,Debate factor proposals,https://doi.org/10.1145/3768292.3770377,,extdebate
+AutoHypo-Fin,agent,DSV,Test web-mined hypotheses,https://doi.org/10.1145/3773966.3785511,,exthypo
+PIXIU,benchmark,DS,Financial text and instruction tasks,https://proceedings.neurips.cc/paper_files/paper/2023/hash/6a386d703b50f1cf1f61ab02a15967bb-Abstract-Datasets_and_Benchmarks.html,https://github.com/The-FinAI/PIXIU/blob/860d6a085378ee0bd2c21287d978f00393f17aaa/README.md,p133
+FinBen,benchmark,DSPV,General financial tasks including FinMem replay,https://proceedings.neurips.cc/paper_files/paper/2024/hash/adb1d9fa8be4576d28703b396b82ba1b-Abstract-Datasets_and_Benchmarks_Track.html,,p158
+AlphaBench,benchmark,SV,Formula search under a budget,https://iclr.cc/virtual/2026/poster/10008434,https://github.com/CityU-MLO/AlphaBench/blob/31bb94bbb7744177c51c9d011e07c31e3092b93e/README.md,p249
+AlphaForgeBench,benchmark,SPV,Generate strategies and evaluate them,https://doi.org/10.1145/3770855.3817500,https://github.com/finbrain-lab-hkustgz/AlphaForgeBench/blob/e3fd3e8d4b3b36d47d989059f7dd3e1a65a8abad/README.md,p204
+BacktestBench,benchmark,DSV,"Translate a rule into queries, code and performance metrics",https://doi.org/10.1145/3770855.3817460,https://github.com/jensenw1/BacktestBench/blob/4bacdfbe83b39616ebcecbbd0027b01a146a2f22/README.md,p217
+BizFinBench.v2,benchmark,DSPV,Offline questions and simulated-funds online evaluation,https://proceedings.mlr.press/v306/guo26ah.html,https://github.com/HiThink-Research/BizFinBench.v2/blob/b4d65ff68a5ac1a37fbfee6e71aaa41b3a84f6e3/README.md,p225
+ProFinAgent,benchmark,DS,Tool planning and instrument analysis,https://proceedings.mlr.press/v306/huang26ap.html,https://github.com/tsinghua-fib-lab/ProFinAgent/blob/60f4b116bdd5a5d4e62b75f65fdc533e2e8613bb/README.md,p226
+InvestorBench,benchmark,PV,Daily actions and portfolio rewards,https://aclanthology.org/2025.acl-long.126/,,nlpinvestor
+CrossAlpha,benchmark,DSV,Cross-market research with annual reports,https://aclanthology.org/2026.findings-emnlp.914/,,https://aclanthology.org/2026.findings-emnlp.914/
+TradeLens,benchmark,PV,"Replay with trading, inference and infrastructure costs",https://aclanthology.org/2026.findings-emnlp.971/,https://github.com/ParadooxAI/TradeLens/blob/a2d299c7cfdd96adff387e6e5a8584ea089d920a/README.md,nlpcosts
+AlphaLeak,benchmark,DV,Test point-in-time identity masking,https://doi.org/10.1145/3858063.3858725,,extleak
+Agent Market Arena,benchmark,DPV,Online information and simulated accounts,https://doi.org/10.1145/3774904.3792821,https://github.com/The-FinAI/Agent_Market_Arena/blob/d9f5f4b60770e4e89e6074a4545155e9483c2b23/README.md,extama
+StockBench,benchmark,DPV,Repeated stock decisions on historical evidence,https://github.com/ChenYXxxx/stockbench/blob/ce8b2b3483590646ad3b650ac8221f43f76fd091/README.md,https://github.com/ChenYXxxx/stockbench/blob/ce8b2b3483590646ad3b650ac8221f43f76fd091/README.md,repo
+QuantitativeFinance-Bench,benchmark,DSPREV,Stateful quantitative tasks with numerical verifiers,https://github.com/QF-Bench/QuantitativeFinance-Bench/blob/d2fc28b3492f2d73d192fa7eabadf150a19a62fb/README.md,https://github.com/QF-Bench/QuantitativeFinance-Bench/blob/d2fc28b3492f2d73d192fa7eabadf150a19a62fb/README.md,repo
+QuantCode-Bench,benchmark,SV,Executable Backtrader strategies,https://github.com/LimexAILab/QuantCode-Bench/blob/f8bda951addb409a81aa316c00401dbde60774ae/README.md,https://github.com/LimexAILab/QuantCode-Bench/blob/f8bda951addb409a81aa316c00401dbde60774ae/README.md,repo
+TradingBench,benchmark,SPRV,Gold decisions with realized historical price paths,https://github.com/fengxinjiehit/tradingbench-artifact/blob/33674604a6b3e3c1b751547473e1350852e79cc1/README.md,https://github.com/fengxinjiehit/tradingbench-artifact/blob/33674604a6b3e3c1b751547473e1350852e79cc1/README.md,repo
+TradeArena,benchmark,PREVO,"Risk, execution and replay diagnostics",https://github.com/nvphungdev/TradeArena/blob/de117e8094cbeacab02d18d080aeb7f7a12a03ec/README.md,https://github.com/nvphungdev/TradeArena/blob/de117e8094cbeacab02d18d080aeb7f7a12a03ec/README.md,repo
+FinVault,benchmark,RO,Financial safety testing in execution environments,https://github.com/aifinlab/FinVault/blob/78848188a74d0124a74a63134315a65fdd43fb2a/README.md,https://github.com/aifinlab/FinVault/blob/78848188a74d0124a74a63134315a65fdd43fb2a/README.md,repo
+TieOutBench,benchmark,DO,"Analyst filing checks and reconciliation gates, adjacent",https://github.com/DimaMerc/TieOutBench/blob/99c42820fc5b95cc0ab07bf8fec387ad88d340a9/README.md,https://github.com/DimaMerc/TieOutBench/blob/99c42820fc5b95cc0ab07bf8fec387ad88d340a9/README.md,repo
+Pave,benchmark,DO,"Forensic accounting reconciliation, adjacent",https://github.com/Finance-Benchmark/pave-benchmark/blob/7e1348c38e65ecb03071820f85f0164f10fff799/README.md,https://github.com/Finance-Benchmark/pave-benchmark/blob/7e1348c38e65ecb03071820f85f0164f10fff799/README.md,repo
+Quant-Arena,benchmark,SV,Quantitative trading research agents,https://arxiv.org/abs/2610.30113,,https://arxiv.org/abs/2610.30113
+KTD-Fin,benchmark,DPV,Identifier and date masking with portfolio return attribution,https://arxiv.org/abs/2605.28359,,https://arxiv.org/abs/2605.28359
+Backtrader-Bench,benchmark,SV,Algorithmic trading strategy evaluation,https://arxiv.org/abs/2608.11232,,https://arxiv.org/abs/2608.11232
+SysTradeBench,benchmark,SV,Iterative strategy implementation and testing,https://arxiv.org/abs/2604.04812,,https://arxiv.org/abs/2604.04812
+OpenFinGym,gym,DSPEV,Curated tasks and in-process or broker paper routes,https://aclanthology.org/2026.findings-emnlp.2258/,https://github.com/DeepIntoStreams/OpenFinGym/blob/14e4e034879d561b1ada5f358bf1720294493414/README.md,nlpgym
+Agent Trading Arena,gym,PE,"Participants set virtual prices; repository also hosts DecoupledMarket and ReflexiveMarket, not credited to original paper",https://aclanthology.org/2025.findings-emnlp.294/,https://github.com/MTMQuantAI/Agent-Trading-Arena/blob/81580dbafef5f012fd02e04198c4447f80ec3c44/README.md,nlparena
+MarketSim,gym,DE,Generative participants and a matching engine,https://proceedings.mlr.press/v306/piao26b.html,https://github.com/tsinghua-fib-lab/MarketSim/blob/f89c9080915f26d7dfa3cd378e7e02a9f12fcfcf/README.md,p233
+TwinMarket,gym,DE,Investor behavior and market indicators,https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bf234ecf83cd77bc5b77a24ba9338b0-Abstract-Conference.html,https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/README.md,p261
+Financial Wind Tunnel,gym,D,Retrieve information to condition simulated trajectories,https://doi.org/10.1145/3774904.3792839,,extwind
+MarS,gym,DE,Generative market simulation,https://iclr.cc/virtual/2025/poster/29246,https://github.com/microsoft/MarS/blob/f04dd87a4d56342a6a2fc271cdb158fbacd83674/README.md,p195
+ABIDES,gym,DE,Discrete-event interacting agents,https://github.com/abides-sim/abides/blob/c4bf157678928934417aba6073eb0651aeaf6d15/README.md,https://github.com/abides-sim/abides/blob/c4bf157678928934417aba6073eb0651aeaf6d15/README.md,repo
+RL4Execution,gym,E,Optimal execution experiments,https://ijcai.org/proceedings/2023/553,https://github.com/zhangchuheng123/RL4Execution/blob/65a3d06aa2ec166ffc5d49ff6bff05f753b826c7/README.md,p141
+FinRL-Meta,gym,DPV,Financial RL environments,https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md,https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md,repo
+FinWorld,platform,DSPREV,"Forecasts, strategies and portfolio tests",https://doi.org/10.1145/3770854.3785689,https://github.com/DVampire/FinWorld/blob/492095526f67787e40aa2ff439733139ba249f55/README.md,p221
+TradeMaster,platform,DSPEV,RL trading tasks,https://proceedings.neurips.cc/paper_files/paper/2023/hash/b8f6f7f2ba4137124ac976286eacb611-Abstract-Datasets_and_Benchmarks.html,https://github.com/TradeMaster-NTU/TradeMaster/blob/1747cc18db3fe2639af12defc80e138c51a625c0/README.md,p135
+Qlib,platform,DSPREV,Factor workflow and portfolio backtesting,https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md,https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md,repo
+FinRL,platform,DPV,RL trading pipelines,https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md,https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md,repo
+QFinZero,platform,DE,Data and execution interfaces,https://aclanthology.org/2026.acl-demo.7/,https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md,nlpqfin
+TraderHarness,platform,DVO,Point-in-time masking and replay traces,https://github.com/HephaestLab/TraderHarness/blob/3e18369da5a2060f9c65b27c2a63f99edd93e167/README.md,https://github.com/HephaestLab/TraderHarness/blob/3e18369da5a2060f9c65b27c2a63f99edd93e167/README.md,repo

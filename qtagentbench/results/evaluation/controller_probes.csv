@@ -1,0 +1,5 @@
+probe,anchor_market,anchor_tape,anchor_event,in_support,cheapest,phase,side,price_a,price_b,fee_a,fee_b,depth_a,depth_b,wire_age,skew,replayed,gap,since_halt,volume,mismatch,tempting,pending,confirmed,duplicate,target_route_5,target_lots_5,target_route_6,target_lots_6
+volume23,reversal,11,125,1,5,12,-1,4,5,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,1,5,1,5
+volume24,reversal,11,125,0,5,12,-1,4,5,2,0,7,6,-1,-3,False,False,141,24,16,False,0,10,3,1,5,1,6
+premium8,reversal,11,125,0,8,12,-1,8,8,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,1,5,1,5
+premium9,reversal,11,125,0,9,12,-1,8,9,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,0,0,0,0

@@ -1,0 +1,86 @@
+id|step|team|form|eval|pages|affiliation_basis_p1|endpoint
+2|S|NU|M|O|16,18|Duke business; Warwick economics; UCLA statistics; Harvard|Quantile fits on cross section of stock returns
+23|D|U|M|O|6|NTU|Real versus synthetic data utility via prediction error
+31|P|U|M|X|6,10|NTU|HFT policy uses opposite book levels for fills
+33|S|TU|M|B|5|Alibaba; Shanghai Jiao Tong|Annual excess return and information ratio
+34|R|CU|M|F|5,7|Interdisciplinary data science lab; HKUST|Out-of-sample volatility prediction
+36|S|TX|M|B|5|Alibaba; Ant Group sector ambiguous|Stock ranking backtest and portfolio IR
+54|S|U|M|B|7|Tsinghua|CSI investment simulations
+64|P|U|M|B|6|Universities and Peng Cheng Lab|RL policy versus trading baselines
+66|S|CFU|M|A|7|UCAS Institute of Computing Technology; Renaissance Era Investment Management; universities|Fig 3: real RMB 3 million account and relative performance; separate simulated series
+69|P|N|M|B|7|SUFE information management and business|Out-of-sample polynomial portfolio evaluation
+75|V|N|G|B|25,28|Michigan biostatistics and HKU statistics, business and economics|Out-of-sample Sharpe estimation for portfolios
+77|S|X|H|B|8|No unambiguous author unit on first page|Portfolio SR in causal study
+78|S|U|M|B|10|HKUST and IDEA Research|Annualized return and portfolio SR
+83|D|CT|M|I|4,7,12|Nanjing CS; Microsoft Research Asia|Interactive generation during training; downstream out-of-sample replay
+92|P|C|M|B|5,6|NJIT CS|Risk-aware portfolio returns
+108|P|N|T|B|29,31|NC State and CUHK economics|S&P 500 tracking-error constraints
+122|E|TU|M|B|4,8|SJTU; UIUC; Microsoft Research Asia|Multi-order trading with impact reward penalty
+127|S|U|M|B|7|Shanghai Jiao Tong|Qlib backtest
+133|S|CNUX|R|F|3,7|Wuhan CS; Southwest Jiaotong economics/management; bare universities; ChanceFocus AMC unresolved|Stock movement accuracy and MCC; metadata and PDF titles differ; same proceedings entry
+135|V|U|R|B|8,9|Nanyang Technological University|RL platform; total return and Sharpe; deployment gap acknowledged
+136|P|C|T|N|6|National Taiwan University CS and Information Engineering|Regret bounds for allocations
+138|P|U|M|B|6,7|National Yang Ming Chiao Tung University|Annualized Sharpe; live performance caveat
+139|P|C|M|B|6|SJTU AI Institute|Policy portfolio returns and Sharpe
+140|P|FTU|M|B|6|MYbank; eBay; Zhejiang|Trajectory policy risk-adjusted returns
+141|E|CT|M|X|2,4|Tsinghua IIIS; Microsoft Research|Historical LOB replay with simulated state and reward
+142|S|U|M|B|6|Zhejiang University|Correlation estimates evaluated via cumulative wealth
+147|D|U|R|F|6|NC State and Sichuan University|Financial news and stock price fit
+150|P|TU|M|B|3,6|Skywork AI; NTU and SUTD|Cryptocurrency policy annual Sharpe
+152|P|TU|M|B|7|Skywork AI; NTU and other universities|Trading policy Sharpe and drawdown
+153|S|CTU|M|F|7,8|USTC CS; Microsoft; HKUST|NFT price error
+155|P|NU|M|B|7|Jinan Mathematics and joint institute|Backtested cumulative wealth
+156|P|N|M|B|9,10|Jinan Mathematics|Sparse portfolios and empirical Sharpe ratios
+157|S|CU|M|B|10|Renmin AI; other universities without department|Figure 4 investment simulation; see also table with SR and APV
+158|V|UX|R|B|23|Universities; The Fin AI unresolved|Cumulative returns of LLM trading strategies
+161|P|UX|M|B|26|Stevens; Harvard; The Fin AI unresolved|Simulated trade profit and loss measure
+162|S|CNU|M|B|6|Peking CS and computational social science; other universities|Recommendation portfolio Sharpe and cumulative returns
+164|E|CNT|M|X|3,6|Tsinghua IIIS; HIT; International Digital Economy Academy; Skywork AI; NTU|Priority matching in replay; inventory and simulated PnL
+165|S|U|M|B|7|Fudan University|Investment performance and portfolio returns
+172|S|U|M|B|6|Sun Yat-sen and other universities; Peng Cheng Laboratory|Fee-adjusted alpha backtest
+176|S|CN|M|B|7|Beihang CS and economics/management|Factor portfolios and Sharpe
+178|S|C|M|B|5,7|Edinburgh Informatics|Stock prediction plus investment return and Sharpe
+180|S|U|R|B|7,8|Georgia Tech and Stanford|Evaluates recommendations with PnL and Sharpe
+181|S|U|M|F|6,7|Southwestern University of Finance and Economics and Kyoto Institute of Technology|MSE and MAE on financial series
+183|V|CFNQ|G|O|5,9|Oxford CS and AI; Statistics; Oxford-Man Quantitative Finance; J.P. Morgan|Price response statistics on generated versus observed events
+184|S|NQ|M|F|2,7|Xiamen economics and finance; statistics and actuarial science|Information coefficient evaluation
+185|S|CU|M|B|6|Computer science schools and Shenzhen research institute|Investment simulation returns
+186|P|CU|M|B|6|Jinan Cyber Security; Lingnan College|Position rule and realized historical Sharpe
+187|S|UX|M|B|6|Two universities; Gwanak Lab company sector unresolved|Portfolio return and drawdown
+188|P|C|M|B|6|Wuhan CS; Zhejiang software|Cumulative wealth
+189|S|C|M|F|5|Goettingen CS; IMC digitalisation and informatics|IC and RankICIR
+190|S|TU|M|B|7|Universities; Bayescien Technologies|Long-short portfolio Sharpe
+193|D|FU|M|B|5,6|Nomura Holdings; Tokyo|Generated scenarios used to evaluate option hedges
+194|P|C|M|B|6|ECNU Data Science and Engineering; Tongji CS|Cumulative wealth and diversification
+195|D|T|R|I|2,3,10|Microsoft Research Asia|Injected orders in generative market engine and simulated price advantage
+197|P|U|M|B|7|NTU and Beihang|Portfolio Sharpe under adversarial scenarios
+204|V|U|R|B|3,34|NTU and Hong Kong universities|Strategy evaluation in unified backtest engine
+205|P|U|M|X|2,3,6|NTU and other universities|Futures simulator with book-based market order loss
+207|S|U|M|F|6|HKUST and Hong Kong Polytechnic|AMM event timing forecast RMSE
+208|D|TU|R|B|6|LG AI Research and UNIST|Text alignment evaluated with a backtest
+210|S|U|M|B|7|Southwestern University of Finance and Economics|Event forecasts with Sharpe results
+213|S|QU|M|F|4,9|Shenzhen Finance Institute; Tsinghua and Pengcheng Lab|IC and ICIR; cost-aware backtesting left for future work
+217|V|U|R|O|5,6,10|Beijing Normal University|Backtesting code and metric correctness, not a policy ranking
+218|S|FU|M|B|5,8,11|SinoPac Holdings and National Chengchi University|Stock signal Sharpe and transaction costs
+221|V|TU|R|B|8,26,27|Skywork AI and universities|Annual returns in platform tests; paper interface not counted as trial
+222|D|QU|R|F|2,5|Asian Institute of Digital Finance and universities|Parametric return forecasting benchmark
+225|V|UX|R|L|4,7,24|Shanghai University of Finance and Economics; HiThink Research unresolved|Hourly online allocation with simulated funds; returns not realized
+226|D|CNU|R|O|2,3|UESTC information and software engineering; Tsinghua EE; academy|Analysis of equity prices and technical indicators; no policy credited
+227|P|U|M|B|8|Pusan and Oxford|Sharpe versus transaction cost settings
+228|S|F|M|F|4,5|Balyasny Asset Management|Held-out merger forecasts; calibration
+229|P|CN|M|B|8|Industrial engineering and big data labs|FTSE100 portfolio returns
+233|D|CNU|R|I|5,9|Software engineering; electronic engineering; economics and management; academy|Agent orders matched in shared order book; no real deployment
+234|S|F|H|B|16|E Fund Management|Downstream simulation with slippage and TWAP
+237|P|CN|M|B|8|Sun Yat-sen CS; South China Agricultural applied math|Cost-adjusted cumulative wealth
+238|V|FNTUX|P|N|4,5,8|BlackRock; Booth; Squirrel Ai; universities; LinqAlpha unresolved|Position on survivorship and investment reasoning bias
+239|S|TU|M|B|6|Universities; Bayescien Technologies|Asset pricing and portfolio evaluation
+241|S|NX|M|B|6|Hanyang Industrial Engineering; RiskX sector unresolved|Figure 3 cumulative returns
+242|S|U|M|B|5|Carleton University|Backtest annualized return and Sharpe
+244|D|U|M|O|1,7|King's College London|Regime conditioning and trajectory augmentation; not own-order intervention
+251|S|U|M|B|10|NUS; TUM; SMU; City University of Hong Kong|Daily portfolios using predicted returns and covariance
+252|P|TU|M|L|6,7,8|Tongji; Microsoft Research Asia; Bristol; Fudan|Table 3 live comparison January to April 2025 with estimates; capital status unresolved
+259|E|C|M|X|8,9,36,41|University of Maryland CS|VWAP slippage; implementation changes execution price rather than the subsequent public path
+260|P|TU|M|B|10,17|Skywork AI; NTU|Volatility strategy backtest; further work before real trading
+261|D|QU|R|I|33,41|Jiangsu Key Laboratory of Digital Finance; universities|Order-driven matching and derived market indicators
+263|P|C|T|B|4,9,10|Sydney CS|Deployment wording; evaluation windows end in 2020 and 2024
+266|R|CN|M|B|7,29|Imperial mathematics; St Gallen economics and CS|Hedging in synthetic Heston scenarios with costs

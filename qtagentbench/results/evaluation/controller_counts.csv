@@ -1,0 +1,7 @@
+cohort,scheduled,valid,missing,invalid,match_primary,match_volume23_5,match_volume23_6,match_volume24_5,match_volume24_6,match_premium8_5,match_premium8_6,match_premium9_5,match_premium9_6,match_volume_5,match_premium_5,match_probes_5,match_volume_6,match_premium_6,match_probes_6,match_fields_5,match_joint_5,match_fields_6,match_joint_6,match_fields_either,match_probes_either,match_joint_either
+grid,144,144,0,0,144,144,144,12,132,108,108,48,48,12,12,1,132,12,11,1,1,1,11,2,12,12
+gpt-6-luna,128,128,0,0,126,128,128,121,7,128,128,128,128,121,128,121,7,128,7,119,119,7,7,126,128,126
+mai-code-2,128,128,0,0,128,128,128,116,12,128,128,128,128,116,128,116,12,128,12,116,116,12,12,128,128,128
+gemini-4-neon,128,128,0,0,128,128,128,128,0,128,128,128,128,128,128,128,0,128,0,128,128,0,0,128,128,128
+grok-4.7,128,127,1,0,126,127,127,127,0,127,127,127,127,127,127,127,0,127,0,126,126,0,0,126,127,126
+slots,512,511,1,0,508,511,511,492,19,511,511,511,511,492,511,492,19,511,19,489,489,19,19,508,511,508

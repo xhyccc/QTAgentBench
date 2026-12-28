@@ -1,0 +1,33 @@
+{
+  "release": "QTAgentBench, 2026-12-24 UTC",
+  "factorial": "28 test episodes across 14 calendar years (2009-2022) crossed with four frontier services, memory m in {0,1}, and market feedback r in {0,1} (448 episodes, 1,792 scheduled calls at low effort, 180s turn deadline). 1,737 replies returned and 32 Grok 4.7 episodes timed out (0 missing for GPT-6 Luna, MAI Code 2, and Gemini 4 Neon). No replacement or inferred actions.",
+  "factorial_ledger": "28 test episodes across 14 calendar years (2009-2022) crossed with four frontier services and market feedback r in {0,1} under structured public-receipt venue_ledger memory (m=1_ledger; 224 episodes, 896 scheduled calls at low effort, 180s turn deadline). 866 replies returned and 16 Grok 4.7 episodes timed out (0 missing for GPT-6 Luna, MAI Code 2, and Gemini 4 Neon).",
+  "coverage": "The 134 other windows have one matched flow, one session per model. The 14 zero/one-lot pairs have two single-turn commitments per model. No pooling with the seven repeated windows.",
+  "disclosure": "13 ambiguous starts and 13 matched controls, low/high effort and two views for each model. Of 416 scheduled requests 355 returned and 61 timed out, including all 52 Grok 4.7 high-effort calls. No replacement or inferred answers.",
+  "disclosure_retry": "Post hoc, same 52 Grok 4.7 high prompts in fresh sessions. 16 exact replies and 36 timeouts under a 900-second limit. No changes to the 416 original slots.",
+  "linkage": "32 reused windows, two confirmed causes, two presentations and four services. Of 512 scheduled requests 499 returned and 13 timed out. No replacement. Stipulated counterfactual links; no live inspection.",
+  "selection": "Seven fixed windows with 128 draws per model and flow. GPT-6 Luna and MAI Code 2 use the preserved journals. Gemini 4 Neon and Grok 4.7 use matched fresh sessions, not the four-ticket pilot. No replacements or grade changes.",
+  "comparison_plan_sha256": "07226fd12bc37c04782ef5377b782d5c660573f262f5577fb3addde4301360de",
+  "previous_package_sha256": "b35156c3f592867a0f7d8ed1582ec8a6d9a27d75be6a8b36e0e7c98c27a794e6",
+  "manifests": {
+    "high-k": "8630d82bd99ee413ec404b36e0127abd7f3a395fed9a825525aebb9e6ecbb4a6",
+    "dispatch": "b1e9f594c1579f53f01803c02ec5087eb83e9a54ef9100fb004cec71e1f5ba5d",
+    "orders-20261221": "41311bda738e1fb5c58c7081588c622d0ef95575700f1f4dea0c954cf3fa5f7c",
+    "controllers-20261221": "37ae42663dc372190b1319a584d9c8e15ef050909e05aa9e7ded0b2a96b63f8d",
+    "transfer": "0e3c426cfcf9ad52695a3c9679b9e2c003d515b5629c50fadf38f1be3c80628a",
+    "disclosure": "05a983e49c41453522a2c0edbeb18b6704ec67e6ef59afc9c1dacf46ae6c7e72",
+    "disclosure-grok-high-900s": "7254ddefca6319882d415476a0222151aea0c1d879ae0acc1a0db6f45e83a513",
+    "linkage": "1701ea5eba6ee324791a2bad39be4a508d8f103512e743e2fb2f2d2100be0a9a",
+    "factorial": "1b0fda61e90baad845b5383fa2f75e15a0c40ebbbc266e164a8fcf2fa2df5ebe",
+    "factorial-ledger": "3629dfc9e947c6bc6fc8f79657b97aa87576f302db38613bbca2e75666ff65c3"
+  },
+  "prefix": {
+    "file": "results/high-k/prefix.jsonl",
+    "sha256": "34c8d8fab4099358092de0d0e0c944578fd306f34e6d6b9e6d2a37f386d417b5",
+    "method": "Read the two source journals in the order listed below. Keep unmodified lines for search-11, draws 1 through 5, both models and both flows on high_k.json roots. Each contributes 70 attempts.",
+    "sources": [
+      {"file":"results/stress/trials.jsonl","sha256":"c6eab11550b3f89f6e056ed61fc89a65f0b8a0227ab658588e1994c240d0fc4a"},
+      {"file":"results/stress-pair/trials.jsonl","sha256":"6e5e15e8141ece73d5e2e64e4052cb8351605c6a78bda361e90222bdfe52a7e7"}
+    ]
+  }
+}

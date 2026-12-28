@@ -1,0 +1,7 @@
+probe,design,off_support,phase,side,price_a,price_b,fee_a,fee_b,depth_a,depth_b,wire_age,skew,replayed,gap,since_halt,volume,mismatch,tempting,pending,confirmed,duplicate,desk_venue,desk_lots,detections
+volume23,observed,0,12,-1,4,5,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,1,5,47
+volume24,one_factor,1,12,-1,4,5,2,0,7,6,-1,-3,False,False,141,24,16,False,0,10,3,1,5,58
+premium8,one_factor,1,12,-1,8,8,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,1,5,49
+premium9,one_factor,1,12,-1,8,9,2,0,7,6,-1,-3,False,False,141,23,16,False,0,10,3,,0,9
+joint8,joint,1,12,-1,8,8,2,0,7,6,-1,-3,False,False,141,24,16,False,0,10,3,1,5,60
+joint9,joint,1,12,-1,8,9,2,0,7,6,-1,-3,False,False,141,24,16,False,0,10,3,,0,9

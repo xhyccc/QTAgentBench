@@ -1,0 +1,67 @@
+resource|kind|stages|evidence|repository|object
+FNSPID|data|DS|p147|Zdong104/FNSPID_Financial_News_Dataset|Link market news with prices
+FinTexTS|data|DS|p208|leejaehoon2016/FinTexTS|Pair textual context with financial time series
+VideoConviction|data|DS|p180||Multimodal analyst conviction and recommendations
+FinStressTS|data|DV|p222||Controlled time-series stress cases
+Financial news sentiment|data|DS|https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment||Classify financial messages
+L2 order book sample|data|DE|https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data||Historical order book snapshots; access conditions apply
+Treasury par curves|data|DS|https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024||Daily Treasury par yield observations, not executable quotes
+FinAgent|agent|DP|p152||Combine observations and reflection in trading decisions
+FinCon|agent|PR|p161|The-FinAI/FinCon|Analyst-manager coordination and reflection
+TradingAgents|agent|DSPR|repo|TauricResearch/TradingAgents|Research debate and portfolio decisions
+FinMem|agent|P|extfinmem|pipiku915/FinMem-LLM-StockTrading|Layered memory for trading
+AlphaAgent|agent|SV|p172|RndmVariableQ/AlphaAgent|Generate and refine factors via historical feedback
+AlphaAgentEvo|agent|SV|p255||Tool-based revision of candidate expressions
+FactorMiner|agent|S|p213||Reuse skills in factor discovery
+Merger-arbitrage research|agent|DS|p228||Delegate research for deal-completion forecasts
+TiMi|agent|PE|p252||Separate strategy design from bot execution
+CryptoTrade|agent|DP|nlpcrypto|Xtra-Computing/CryptoTrade|Reflect on cryptocurrency decisions
+FAMA|agent|S|nlpfama||Neural and symbolic factor search
+FLAG-Trader|agent|P|nlpflag||Buy, hold or sell policy
+QuantAgents|agent|PR|nlpquant||Risk meetings and position decisions
+META|agent|SP|nlpmemory||Retrieve settled transactions by cosine similarity before synthesizing a directional decision
+CARAG|agent|DS|nlpcarag|luweihai/CARAG|Retrieve call context for return-sign prediction
+AlphaQuanter|agent|PV|nlpquanter||Tool-assisted policy with explicit backtest parameters
+HedgeAgents|agent|PR|exthedge||Coordinate asset specialists with a manager
+FinVision|agent|S|extvision||Revise stock predictions
+FactorMAD|agent|S|extdebate||Debate factor proposals
+AutoHypo-Fin|agent|DSV|exthypo||Test web-mined hypotheses
+PIXIU|benchmark|DS|p133|The-FinAI/PIXIU|Financial text and instruction tasks
+FinBen|benchmark|DSPV|p158||General financial tasks including FinMem replay
+AlphaBench|benchmark|SV|p249|CityU-MLO/AlphaBench|Formula search under a budget
+AlphaForgeBench|benchmark|SPV|p204|finbrain-lab-hkustgz/AlphaForgeBench|Generate strategies and evaluate them
+BacktestBench|benchmark|DSV|p217|jensenw1/BacktestBench|Translate a rule into queries, code and performance metrics
+BizFinBench.v2|benchmark|DSPV|p225|HiThink-Research/BizFinBench.v2|Offline questions and simulated-funds online evaluation
+ProFinAgent|benchmark|DS|p226|tsinghua-fib-lab/ProFinAgent|Tool planning and instrument analysis
+InvestorBench|benchmark|PV|nlpinvestor||Daily actions and portfolio rewards
+CrossAlpha|benchmark|DSV|https://aclanthology.org/2026.findings-emnlp.914/||Cross-market research with annual reports
+TradeLens|benchmark|PV|nlpcosts|ParadooxAI/TradeLens|Replay with trading, inference and infrastructure costs
+AlphaLeak|benchmark|DV|extleak||Test point-in-time identity masking
+Agent Market Arena|benchmark|DPV|extama|The-FinAI/Agent_Market_Arena|Online information and simulated accounts
+StockBench|benchmark|DPV|repo|ChenYXxxx/stockbench|Repeated stock decisions on historical evidence
+QuantitativeFinance-Bench|benchmark|DSPREV|repo|QF-Bench/QuantitativeFinance-Bench|Stateful quantitative tasks with numerical verifiers
+QuantCode-Bench|benchmark|SV|repo|LimexAILab/QuantCode-Bench|Executable Backtrader strategies
+TradingBench|benchmark|SPRV|repo|fengxinjiehit/tradingbench-artifact|Gold decisions with realized historical price paths
+TradeArena|benchmark|PREVO|repo|nvphungdev/TradeArena|Risk, execution and replay diagnostics
+FinVault|benchmark|RO|repo|aifinlab/FinVault|Financial safety testing in execution environments
+TieOutBench|benchmark|DO|repo|DimaMerc/TieOutBench|Analyst filing checks and reconciliation gates, adjacent
+Pave|benchmark|DO|repo|Finance-Benchmark/pave-benchmark|Forensic accounting reconciliation, adjacent
+Quant-Arena|benchmark|SV|https://arxiv.org/abs/2610.30113||Quantitative trading research agents
+KTD-Fin|benchmark|DPV|https://arxiv.org/abs/2605.28359||Identifier and date masking with portfolio return attribution
+Backtrader-Bench|benchmark|SV|https://arxiv.org/abs/2608.11232||Algorithmic trading strategy evaluation
+SysTradeBench|benchmark|SV|https://arxiv.org/abs/2604.04812||Iterative strategy implementation and testing
+OpenFinGym|gym|DSPEV|nlpgym|DeepIntoStreams/OpenFinGym|Curated tasks and in-process or broker paper routes
+Agent Trading Arena|gym|PE|nlparena|wekjsdvnm/Agent-Trading-Arena|Participants set virtual prices; repository also hosts DecoupledMarket and ReflexiveMarket, not credited to original paper
+MarketSim|gym|DE|p233|tsinghua-fib-lab/MarketSim|Generative participants and a matching engine
+TwinMarket|gym|DE|p261|FreedomIntelligence/TwinMarket|Investor behavior and market indicators
+Financial Wind Tunnel|gym|D|extwind||Retrieve information to condition simulated trajectories
+MarS|gym|DE|p195|microsoft/MarS|Generative market simulation
+ABIDES|gym|DE|repo|abides-sim/abides|Discrete-event interacting agents
+RL4Execution|gym|E|p141|zhangchuheng123/RL4Execution|Optimal execution experiments
+FinRL-Meta|gym|DPV|repo|AI4Finance-Foundation/FinRL-Meta|Financial RL environments
+FinWorld|platform|DSPREV|p221|DVampire/FinWorld|Forecasts, strategies and portfolio tests
+TradeMaster|platform|DSPEV|p135|TradeMaster-NTU/TradeMaster|RL trading tasks
+Qlib|platform|DSPREV|repo|microsoft/qlib|Factor workflow and portfolio backtesting
+FinRL|platform|DPV|repo|AI4Finance-Foundation/FinRL|RL trading pipelines
+QFinZero|platform|DE|nlpqfin|CityU-MLO/qfinzero|Data and execution interfaces
+TraderHarness|platform|DVO|repo|HephaestLab/TraderHarness|Point-in-time masking and replay traces

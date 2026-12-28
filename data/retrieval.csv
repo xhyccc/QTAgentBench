@@ -1,0 +1,153 @@
+id,attempt,status,pages,sha256,authors
+133,https://proceedings.neurips.cc/paper_files/paper/2023/file/6a386d703b50f1cf1f61ab02a15967bb-Paper-Datasets_and_Benchmarks.pdf,200,16,821bc681c901e0cd2bb4c270c361b9bb6890df015efaa5a8b4675196501a3b84,"Xie, Qianqian; Han, Weiguang; Zhang, Xiao; Lai, Yanzhao; Peng, Min; Lopez-Lira, Alejandro; Huang, Jimin"
+135,https://proceedings.neurips.cc/paper_files/paper/2023/file/b8f6f7f2ba4137124ac976286eacb611-Paper-Datasets_and_Benchmarks.pdf,200,15,ef46a8d2bbf4e82fdfb1ba4d9f442d934dd23d4cadb9791b344d4591a138031c,"Sun, Shuo; Qin, Molei; Zhang, Wentao; Xia, Haochong; Zong, Chuqiao; Ying, Jie; Xie, Yonggang; Zhao, Lingxuan; Wang, Xinrun; An, Bo"
+136,https://proceedings.neurips.cc/paper_files/paper/2023/file/c6483c8a68083af3383f91ee0dc6db95-Paper-Conference.pdf,200,28,1380468d219fa2f0f717239a5827d36e97864a5deccbf3c7f909a8e39d3c04c2,"Tsai, Chung-En; Lin, Ying-Ting; Li, Yen-Huan"
+138,https://ijcai.org/proceedings/2023/0441.pdf,200,9,c9d63de2f1c17ec840d9cdd44fd4ab7c4105a678b10f159ab1cd6b55942a60d9,"Yun-Hsuan Lien , Yuan-Kui Li , Yu-Shuen Wang"
+139,https://ijcai.org/proceedings/2023/0530.pdf,200,9,a76696f3c8aa06377c50cf31cb9de4b566615046808dc9ce03f84537499b7010,"Siyu Gao , Yunbo Wang , Xiaokang Yang"
+140,https://ijcai.org/proceedings/2023/0548.pdf,200,10,6c71da627177a49f72852d37f2c5b6c5153f00ac46990b39106f7d62a5e0c9c5,"Mengyuan Yang , Mengying Zhu , Qianqiao Liang , Xiaolin Zheng , MengHan Wang"
+141,https://ijcai.org/proceedings/2023/0553.pdf,200,9,c065899cf7bae39bd03fffa750006bcde1d73e6fd70efe23fe4f77cc4ea79e35,"Chuheng Zhang , Yitong Duan , Xiaoyu Chen , Jianyu Chen , Jian Li , Li Zhao"
+142,https://ijcai.org/proceedings/2023/0555.pdf,200,9,bf8a167c268734523d22f22b35b087c0062e3e2c3c3cb0545a603ffdb2a500be,"Xiaolin Zheng , Mengpu Liu , Mengying Zhu"
+155,https://raw.githubusercontent.com/mlresearch/v235/main/assets/lin24w/lin24w.pdf,200,17,a2790162761a5436d628ece00c66aed2564ea0d9633f4483d57e022602c7e09d,"Yizun Lin, Yangyu Zhang, Zhao-Rong Lai, Cheng Li"
+156,https://proceedings.neurips.cc/paper_files/paper/2024/file/1eaa5146756be028ad6fff1efcc8e6bd-Paper-Conference.pdf,200,28,27dce79e66e5278e8c75338bf1b414954b69ef30e3599bfaea01356c123109a7,"Lin, Yizun; Lai, Zhao-Rong; Li, Cheng"
+157,https://proceedings.neurips.cc/paper_files/paper/2024/file/54d689d58fe54c92aee2d732fc49fca8-Paper-Conference.pdf,200,23,bf4a83fc2e7d6f3fa5529a33b74f61c36ac5ebe7058fd260e232bd154dfa6c77,"Li, Shuqi; Sun, Yuebo; Lin, Yuxin; Gao, Xin; Shang, Shuo; Yan, Rui"
+158,https://proceedings.neurips.cc/paper_files/paper/2024/file/adb1d9fa8be4576d28703b396b82ba1b-Paper-Datasets_and_Benchmarks_Track.pdf,200,28,4e775230757029347ea7e4672730b96d305f25f8ce6ec61719cc04628698dbbc,"Xie, Qianqian; Han, Weiguang; Chen, Zhengyu; Xiang, Ruoyu; Zhang, Xiao; He, Yueru; Xiao, Mengxi; Li, Dong; Dai, Yongfu; Feng, Duanyu; Xu, Yijing; Kang, Haoqiang; Kuang, Ziyan; Yuan, Chenhan; Yang, Kailai; Luo, Zheheng; Zhang, Tianlin; Liu, Zhiwei; Xiong, Guojun; Deng, Zhiyang; Jiang, Yuechen; Yao, Zhiyuan; Li, Haohang; Yu, Yangyang; Hu, Gang; Huang, Jiajia; Liu, Xiao-Yang; Lopez-Lira, Alejandro; Wang, Benyou; Lai, Yanzhao; Wang, Hao; Peng, Min; Ananiadou, Sophia; Huang, Jimin"
+161,https://proceedings.neurips.cc/paper_files/paper/2024/file/f7ae4fe91d96f50abc2211f09b6a7e49-Paper-Conference.pdf,200,36,82af0bc37198f1110ca5c4c1d79a7fd22512fe879b5219746a9dec922a034a42,"Yu, Yangyang; Yao, Zhiyuan; Li, Haohang; Deng, Zhiyang; Jiang, Yuechen; Cao, Yupeng; Chen, Zhi; Suchow, Jordan W.; Cui, Zhenyu; Liu, Rong; Xu, Zhaozhuo; Zhang, Denghui; Subbalakshmi, Koduvayur; Xiong, Guojun; He, Yueru; Huang, Jimin; Li, Dong; Xie, Qianqian"
+162,https://ijcai.org/proceedings/2024/0221.pdf,200,10,46c620a35ac06103eeba4fa329865a6cc45836d98ecd51e24c8900252baf3807,"Weijun Chen , Shun Li , Xipu Yu , Heyuan Wang , Wei Chen , Tengjiao Wang"
+164,https://ijcai.org/proceedings/2024/0663.pdf,200,9,cdb35b33bae2687ecca54a98e3f06c7da385fc88390a2841e64bed5cfeea709e,"Hui Niu , Siyuan Li , Jiahao Zheng , Zhouchi Lin , Bo An , Jian Li , Jian Guo"
+165,https://ijcai.org/proceedings/2024/0676.pdf,200,9,6164e6129321498c0c9e706fdba5a4627259c6fb1c04ce3d25aab47a2fbb172d,"Quanzhou Xiang , Zhan Chen , Qi Sun , Rujun Jiang"
+167,https://ijcai.org/proceedings/2024/0962.pdf,200,2,713a93dcf7d92d39dd1ac5c66876d5fba48222c5cc9409f07a91d4b9fa25f453,Subhendu Khatuya
+168,https://openreview.net/pdf?id=CdjnzWsQax,403,0,,
+183,https://raw.githubusercontent.com/mlresearch/v267/main/assets/nagy25a/nagy25a.pdf,200,24,093cc21a6d24bfbe9c34c109a26f33a284003fa2acf57060c8c38b215cf51ce4,"Peer Nagy, Sascha Yves Frey, Kang Li, Bidipta Sarkar, Svitlana Vyetrenko, Stefan Zohren, Ani Calinescu, Jakob Nicolaus Foerster"
+184,https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhu25ag/zhu25ag.pdf,200,17,35c73160d59ac72b9dae2adde0989d7952ec1ac5b209951e83e2544565b76c42,"Zhoufan Zhu, Ke Zhu"
+185,https://ijcai.org/proceedings/2025/0364.pdf,200,9,f4c1cbf884e750989efad3784801b4ba916a79a179d9047f344eeea931e531b1,"Lingyun Song , Haodong Li , Siyu Chen , Xinbiao Gan , Binze Shi , Jie Ma , Yudai Pan , Xiaoqi Wang , Xuequn Shang"
+186,https://ijcai.org/proceedings/2025/0618.pdf,200,9,8411caebef1852bb19652e66da9d58655f09954f5b77da9161321b4761b22650,"Zhao-Rong Lai , Haisheng Yang"
+187,https://ijcai.org/proceedings/2025/0673.pdf,200,9,41a688e1f55112e96b43c4f270f8d420a7301b7355c0279ae90ae2d46583c725,"Kijeong Park , Sungchul Hong , Jong-June Jeon"
+188,https://ijcai.org/proceedings/2025/0834.pdf,200,9,c297ea45bc5e0cc87362c7b53aaf840f08d4a748c1ee8ad8472ffcdd5beb9536,"Shicheng Li , Jinshan Zhang , Feng Wang"
+189,https://ijcai.org/proceedings/2025/0837.pdf,200,9,9c146541988e95d0b770418ba4bf0a39330f71441805575a310d932198ce3b25,"Zhengze Li , Zilin Song , Tingting Yuan , Xiaoming Fu"
+190,https://ijcai.org/proceedings/2025/0842.pdf,200,8,e82697bdcbe494191a8426af23339333ecbb87e2cac1b130e036b39cde4ee764,"Ruirui Liu , Huichou Huang , Johannes Ruf"
+193,https://ijcai.org/proceedings/2025/1040.pdf,200,9,be0d975956d94c0cfda11685500bc6adb663fe50d1cdbd24b3449cebb5e24b86,"Yuki Tanaka , Ryuji Hashimoto , Takehiro Takayanagi , Zhe Piao , Yuri Murayama , Kiyoshi Izumi"
+194,https://ijcai.org/proceedings/2025/1054.pdf,200,9,db9b0dcad5d52ff58a62cfc00cf72e785af5314de2dfbb0643219a0930655225,"Wenyi Zhang , Renjun Jia , Yanhao Wang , Dawei Cheng , Minghao Zhao , Cen Chen"
+195,https://openreview.net/pdf?id=Yqk7EyT52H,403,0,,
+196,https://openreview.net/pdf?id=OvU9u6wS2J,403,0,,
+225,https://raw.githubusercontent.com/mlresearch/v306/main/assets/guo26ah/guo26ah.pdf,200,35,dfd650290d272266f74a12aadcd2f975bc4a4b32fa59d8ac82de362425100855,"Xin Guo, Rongjunchen Zhang, Guilong Lu, Xuntao Guo, Jia Shuai, Zhi Yang, Liwen Zhang"
+226,https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26ap/huang26ap.pdf,200,20,9c46369c0f820cc66ba14c92c738b2a6ab7d558b19e151dbf270e06cda63740b,"Cheng Huang, Jinghua Piao, Ranran Wang, Yong Li"
+227,https://raw.githubusercontent.com/mlresearch/v306/main/assets/hwang26j/hwang26j.pdf,200,24,8d2f3facbebb899b6d5fbf14c406480bc9b93f615ed07209c43c59a9c2bb673c,"Yoontae Hwang, Stefan Zohren"
+228,https://raw.githubusercontent.com/mlresearch/v306/main/assets/jajal26a/jajal26a.pdf,200,25,497c78d3616b9ff8c2ad6eee152e25309aae471288cbc05a9e0248b0ea9347d9,"Hinal Jajal, Michał Mucha, Charles Sweat, Chris Pulman, Charlie Flanagan, Peter Anderson"
+229,https://raw.githubusercontent.com/mlresearch/v306/main/assets/jeon26a/jeon26a.pdf,200,18,35f40a9df34232d0d5386d8be00ff0c0d7a759fa8e6a572590eeaffe93abef82,"Haeun Jeon, Seunghoon Choi, Hyunglip Bae, Yongjae Lee, Woo Chang Kim"
+233,https://raw.githubusercontent.com/mlresearch/v306/main/assets/piao26b/piao26b.pdf,200,318,ff5078da511d348bfdb3b40b0078af7242bd73bbdc6979b686c7200e010b28cd,"Jinghua Piao, Zhentao Liu, Cheng Huang, Jiarui Huang, Songwei Li, Ranran Wang, Yong Li"
+234,https://raw.githubusercontent.com/mlresearch/v306/main/assets/song26l/song26l.pdf,200,30,144985d895bce1057beb6bf916177c95b1996572f32df00be968e32053785ce9,"Chen-Hui Song, Shuoling Liu, Liyuan Chen"
+237,https://raw.githubusercontent.com/mlresearch/v306/main/assets/yao26s/yao26s.pdf,200,24,b8336ed7587ebcb506458c83255708b235dc31c9401787b404c74d8570237e82,"Xiaoting Yao, Na Zhang"
+238,https://raw.githubusercontent.com/mlresearch/v306/main/assets/kong26i/kong26i.pdf,200,22,95dbee54934e26b3adac2b2ba59f78e00942693645fe6f2c3856383d4ade0c6f,"Yaxuan Kong, Hoyoung Lee, Yoontae Hwang, Alejandro Lopez-Lira, Bradford Levy, Dhagash Mehta, Qingsong Wen, Chanyeol Choi, Yongjae Lee, Stefan Zohren"
+239,https://ijcai.org/proceedings/2026/0288.pdf,200,9,913d3177741fb691694db4d9f0f6ecb637da416a7cddc60e59ae7575ffd05e6e,"Yupeng Fang , Ruirui Liu , Xinyu Xia , Huichou Huang , Johannes Ruf , Qingyao Wu"
+241,https://ijcai.org/proceedings/2026/0492.pdf,200,9,5c4c6b57ffa02acf57f4522e8bc768bbecefafe636af7dab57f948c3427c0d83,"Namhyoung Kim , Jae Wook Song"
+242,https://ijcai.org/proceedings/2026/0580.pdf,200,9,b0dea83e4f84da8ebf6ebc4062f17569ef4b67c6ae154b88d82340c75619db73,Xiao Yang
+244,https://ijcai.org/proceedings/2026/0730.pdf,200,9,f0285a8a059353d30dd11f26965c0669551ef82bddd6a540fff364c64e6efb2c,"Zhuohan Wang , Carmine Ventre"
+248,https://openreview.net/pdf?id=Dxns0cj15A,403,0,,
+249,https://openreview.net/pdf?id=d97Q8r7ZKZ,403,0,,
+250,https://openreview.net/pdf?id=RzT2sombPD,403,0,,
+251,https://openreview.net/pdf?id=PcjIe5xNaY,403,0,,
+252,https://openreview.net/pdf?id=ROEwZAxqyS,403,0,,
+255,https://openreview.net/pdf?id=lNmZrawUMu,403,0,,
+257,https://openreview.net/pdf?id=zRKF4ln2VE,403,0,,
+259,https://proceedings.neurips.cc/paper_files/paper/2025/file/3c129892b4f9c8326aba665425a470c5-Paper-Conference.pdf,200,41,6a977ddef7ffe7a9218ab08a1320cad1691c3bd9b97ee77687cf2d10070dfef4,"Ma, Shaocong; Huang, Heng"
+260,https://proceedings.neurips.cc/paper_files/paper/2025/file/4c7dbef8023a15c4b81dc95a6ea08bf3-Paper-Conference.pdf,200,31,e61e4794adb82c98fe32f7d6b8ba3719742174ba92e0055058ce73d58ac68b57,"Chen, Zeting; Cai, Xinyu; Qin, Molei; An, Bo"
+261,https://proceedings.neurips.cc/paper_files/paper/2025/file/5bf234ecf83cd77bc5b77a24ba9338b0-Paper-Conference.pdf,200,51,83ce10cd3cf3b8e89d3a3c43b5136030239d09183713e56b7aeade74336284bd,"YANG, Yuzhe; Zhang, Yifei; Wu, Minghao; Zhang, Kaidi; Zhang, Yunmiao; Yu, Honghai; Hu, Yan; Wang, Benyou"
+263,https://proceedings.neurips.cc/paper_files/paper/2025/file/76981cb7a06b5ad53639f5bbe9924388-Paper-Conference.pdf,200,21,909d36f26e2aa1f04c0059b9733c93ba3c2d7c9ca6421183d930f35c00083ade,"Zhang, Ziliang; Zhao, Tianming; Zomaya, Albert"
+266,https://proceedings.neurips.cc/paper_files/paper/2025/file/bee8c2bc757f6bbc3efd7cf1b979f0c9-Paper-Conference.pdf,200,33,73d730122c4d23522dd6c09a55442778a991e9c92f3558f03f7d7afeee3c0e25,"He, Guangyi; Sutter, Tobias; Gonon, Lukas"
+6,https://ojs.aaai.org/index.php/AAAI/article/download/25648/25420,520,0,,Shuqi Li; Weiheng Liao; Yuhan Chen; Rui Yan
+13,https://doi.org/10.1109/tkde.2023.3310592,landing page only,0,,Rong Xing; Rui Cheng; Jiwen Huang; Qing Li; Jingmei Zhao
+14,https://dl.acm.org/doi/pdf/10.1145/3611311,403,0,,Qiuyue Zhang; Yunfeng Zhang; Xunxiang Yao; Shilong Li; Caiming Zhang; Пэйдэ Лю
+16,https://dx.doi.org/10.1109/tkde.2023.3336185,landing page only,0,,Zixuan Yuan; Junming Liu; Haoyi Zhou; Denghui Zhang; Hao Liu; Nengjun Zhu; Hui Xiong
+22,https://doi.org/10.1109/tkde.2024.3374373,landing page only,0,,Heyuan Wang; Tengjiao Wang; Shun Li; Jiayi Zheng; Weijun Chen; Wei Chen
+25,https://ojs.aaai.org/index.php/AAAI/article/download/28681/29322,520,0,,Jinyong Fan; Yanyan Shen
+26,https://ojs.aaai.org/index.php/AAAI/article/download/28770/29478,520,0,,Hongjie Xia; Huijie Ao; Long Li; Yu Liu; Sen Liu; Guangnan Ye; Hongfeng Chai
+28,https://ojs.aaai.org/index.php/AAAI/article/download/29305/30462,520,0,,Mengpu Liu; Mengying Zhu; Xiuyuan Hugh Wang; Guofang Ma; Jianwei Yin; Xiaolin Zheng
+41,https://doi.org/10.1109/tkde.2024.3424475,landing page only,0,,Yang Liu; Chang Xu; Min Hou; Weiqing Liu; Jiang Bian; Qi Liu; Tie‐Yan Liu
+42,https://doi.org/10.1109/tkde.2024.3444814,landing page only,0,,Shangzhe Li; Yingke Liu; Xueyuan Chen; Junran Wu; Ke Xu
+45,https://doi.org/10.1109/tkde.2024.3509267,landing page only,0,,Qiang Gao; Zhengxiang Liu; Li Huang; Kunpeng Zhang; Jun Wang; Guisong Liu
+47,https://doi.org/10.1109/tkde.2025.3566111,landing page only,0,,Min Hu; Zhizhong Tan; Bin Liu; Guosheng Yin
+49,https://doi.org/10.1109/tkde.2025.3527480,landing page only,0,,Di Luo; Shuqi Li; Weiheng Liao; Rui Yan
+52,https://doi.org/10.1109/tkde.2025.3545115,landing page only,0,,Mengying Zhu; Mengyuan Yang; Yan Wang; Fei Qing Wu; Qianqiao Liang; Chaochao Chen; Hua Wei; Xiaolin Zheng
+62,https://ojs.aaai.org/index.php/AAAI/article/download/35492/37647,520,0,,Shan Xue; Ye Du; Liang Jie Xu
+70,https://ojs.aaai.org/index.php/AAAI/article/download/33250/35405,520,0,,Weijun Chen; Yanze Wang
+74,https://doi.org/10.1109/tkde.2025.3607005,landing page only,0,,Peng Fei Zhu; Yuante Li; Qinyuan Liu; Dawei Cheng; Changjun Jiang
+79,https://doi.org/10.1109/tkde.2025.3638410,landing page only,0,,Haotian Liu; Bowen Hu; Yadong Zhou; Yuxun Zhou
+87,https://ojs.aaai.org/index.php/AAAI/article/download/39730/43691,520,0,,Yu Shi; Zongliang Fu; Shuo Chen; Bohan Zhao; Wei Xu; Changshui Zhang; Jian Li
+90,https://ojs.aaai.org/index.php/AAAI/article/download/37069/41031,520,0,,Yu Shi; Yitong Duan; Jian Li
+93,https://ojs.aaai.org/index.php/AAAI/article/download/40166/44127,520,0,,Chuqiao Zong; Molei Qin; Haochong Xia; Bo An
+95,https://doi.org/10.1609/aaai.v40i33.40027,520,0,,Haochen Yuan; Minting Pan; Yunbo Wang; Siyu Gao; Xiaokang Yang
+99,https://ojs.aaai.org/index.php/AAAI/article/download/42396/46357,520,0,,Jared Chan Xu Yang; Haokai Ma; Yunshan Ma
+100,https://ojs.aaai.org/index.php/AAAI/article/download/41099/45060,520,0,,Aofan Liu; Haoxuan Li; Hongjian Xing; Yuguo Yin; Zijun Li; Yiyan Qi
+105,https://ojs.aaai.org/index.php/AAAI/article/download/41493/45454,520,0,,Julian Zhong-Nan Zhang; Yang Yu
+107,https://doi.org/10.1609/aaai.v40i48.42370,520,0,,Heesoo Park; Sujin Park; Dongjun Lee
+109,https://pmc.ncbi.nlm.nih.gov/articles/PMC13384484/pdf/nihms-2194704.pdf,landing page only,0,,He Di; Hui Zou
+110,https://doi.org/10.1109/tkde.2026.3675433,landing page only,0,,Li Huang; Yanzhe Xie; Zizheng Wang; Qiang Gao; Kunpeng Zhang; Philip S. Yu
+112,https://doi.org/10.1016/j.artint.2026.104539,landing page only,0,,Shuqi Li; Heyue Lin; Xin Liu; Rui Yan
+113,https://www.tandfonline.com/doi/pdf/10.1080/01621459.2026.2635068,403,0,,H. Peter Boswijk; Roger J. A. Laeven; Andrei Lalu; Evgenii Vladimirov
+116,https://doi.org/10.1109/tkde.2026.3701681,landing page only,0,,Jingyi Gu; Wenlu Du; Xinyun Zhao; A M Muntasir Rahman; Guiling Wang
+118,https://doi.org/10.1109/tkde.2026.3718370,landing page only,0,,Mengxin Ou; Siyuan Zhang; Bart Baesens; Yuejin Tan; Xin Lu
+120,https://dl.acm.org/doi/pdf/10.1145/3874198?download=true,403,0,,Jian Xi Yao; Junda Wu; Jingyan Li; Jiajing Sun; Mengxi Yang; Jie Wu
+123,https://doi.org/10.1145/3580305.3599813,403,0,,Li Han; Nan Ding; Guoxuan Wang; Dawei Cheng; Yuqi Liang
+124,https://doi.org/10.1145/3580305.3599424,403,0,,Shuo Sun; Xinrun Wang; Wanqi Xue; Xiaoxuan Lou; Bo An
+148,https://doi.org/10.1145/3637528.3671668,403,0,,Jihyeong Jeon; Jiwon Park; Chanhee Park; U Kang
+149,https://doi.org/10.1145/3637528.3671942,403,0,,Wangze Ni; Zhao Yiwei; Weijie Sun; Lei Chen; Peng Cheng; Chen Jason Zhang; Xuemin Lin
+169,https://doi.org/10.1145/3711896.3736934,403,0,,Weijun Chen; Shun Li; Heyuan Wang; Tengjiao Wang
+173,https://doi.org/10.1145/3711896.3736900,403,0,,Tingsheng Feng; Zhihao Shen; Xi Zhao; Xiaoni Lu; Yuyang Zhou
+177,https://doi.org/10.1145/3690624.3709189,403,0,,Li Huang; Yanzhe Xie; Qiang Gao; Kunpeng Zhang; Guisong Liu; Xueqin Chen
+199,https://doi.org/10.1145/3770855.3817595,403,0,,Sara Pederzoli; Marta Santacroce; Francesco Guerra; Marco Bergianti; Francesco Del Buono
+200,https://doi.org/10.1145/3770855.3818120,403,0,,Haozengran Wang; Shuo Yin; Rong Fu; Mengting Zhang; Jiayi Zeng; Simon James Fong
+201,https://doi.org/10.1145/3770855.3818050,403,0,,Zihao Yin; Yihan He; Xinghan Qin; Jia Ren; Saiji Fu; Xiaokang Wang
+202,https://doi.org/10.1145/3770854.3783923,403,0,,Yixuan Cao; Chunhao Yang; Yifan Wang; Jian Wang; Kun Wan; Gang Xiao; Ping Luo
+206,https://doi.org/10.1145/3770855.3818957,403,0,,Millend Roy; Vladimir Pyltsov
+212,https://doi.org/10.1145/3770855.3818080,403,0,,Chengwei Fu; Gang Xiao; Yuchao Zhang; Yuhang Sun; Jiange Li; Yue Deng
+219,https://doi.org/10.1145/3770855.3817881,403,0,,Vincent Fu; Xinxin Xu; Xuanmeng Zhang; Weichen Xu; Ruilong Ren; Bowen Deng; Xinyu Zhao; Jian Cao; Xixin Cao
+220,https://doi.org/10.1145/3770855.3817765,403,0,,Minghui Su; Xiaobo Guo; Deyu Tian; Binfeng Wang; Peng Zhang
+223,https://doi.org/10.1145/3770855.3817999,403,0,,Vanya Priscillia Bendatu; Yao Lu
+2,https://arxiv.org/pdf/1912.02151,200,51,fe39627a6649499386bb40d160947497a4487275efdd46e9614a98a1932dfe52,Alexandre Belloni; Mingli Chen; Oscar Hernán Madrid Padilla; Zixuan
+23,https://arxiv.org/pdf/2309.07708,200,9,797148e6a5ea6bc127d6d8083fe9b8d7cbd731ee0eac1f82b3aae069e815dc3f,Haochong Xia; Shuo Sun; Xinrun Wang; Bo An
+31,https://arxiv.org/pdf/2309.12891,200,14,a7f29fb39226ca04fae2be98da13a38fc82532e3418288cb1e5fe1595f01783d,Molei Qin; Shuo Sun; Wentao Zhang; Haochong Xia; Xinrun Wang; Bo An
+33,https://arxiv.org/pdf/2312.15235,200,9,7f535d61deffada8ae0c63577489d20d1c87a2044998321968d8b886375734ec,Tong Li; Zhaoyang Liu; Yanyan Shen; Xue Wang; Haokun Chen; Sen Huang
+34,https://arxiv.org/pdf/2402.06642,200,9,aeb959eda90574e9998717a3b066792d2b0e21888250ff656f72bbbbbbcdc309,Pengfei Zhao; Haoren Zhu; Wilfred Ng; Dik Lun Lee
+36,https://arxiv.org/pdf/2402.06633,200,9,05b329b4e306b40df2bccc613e2f817744702dbdbe1d7b398765ab9b0a6fa5cb,Hao Qian; Hongting Zhou; Qian Zhao; Hao Chen; Hongxiang Yao; Jingwei Wang; Ziqi Liu; Fei Yu; Zhiqiang Zhang; Jun Zhou
+40,https://arxiv.org/pdf/2206.06952,200,20,57743d62fa7303c01f06ad2d3d7edd730c1b5edaf2dbbe0841c5509ebe59834f,Bolun Xia; Vipula Rawte; Aparna Gupta; Mohammed Javeed Zaki
+51,https://arxiv.org/pdf/2402.10760,200,12,224cde0be0a94730f33e9315ff055b414ded2ecac62bf08f5f6ef61e387b53b7,Jingyi Gu; Wenlu Du; Guiling Wang
+54,https://arxiv.org/pdf/2502.05218,200,9,76fc4fd7630a3a1bde794869fe8d96158b3dcdafa0b0cda894680c110c8320fd,Yitong Duan; Weiran Wang; Jian Li
+64,https://arxiv.org/pdf/2310.05551,200,9,0bce3ff093db2fdf24e95e1458919bf565f19239e332894eb679b292146068cd,Zhiming Li; Junzhe Jiang; Yushi Cao; Aixin Cui; Bozhi Wu; Bo Li; Yang Liu; Danny Dongning Sun
+66,https://arxiv.org/pdf/2406.18394,200,10,2cdbf35a34897f82ff80e0d0e42c11ef960eec6bfdfd6912160270f0b512e03e,Hao Shi; Weili Song; Xinting Zhang; Jiahe Shi; Cuicui Luo; Xiang Ao; Hamid R. Arian; Luis Seco
+69,https://arxiv.org/pdf/2502.19210,200,25,29a51852953c660c416307c407b6513e8283f87b78c8b97e89dd968677f9aa38,Yi Feng; Xiao Wang; Tian Xie
+75,https://arxiv.org/pdf/2406.03954,200,111,a822efb55e2bf154820ef570857bb2fc912110cf185b5ac2e5a0fd542dab0cc7,Xuran Meng; Yuan Cao; Weichen Wang
+77,https://arxiv.org/pdf/2503.20987,200,12,fd4109a0dcd7caaf4123bf778a1d55a7cae2e22f4f09f4827f32273298fa07ba,Songci Xu; Qiangqiang Cheng; Chi-Guhn Lee
+78,https://arxiv.org/pdf/2504.10078,200,14,95cc90dd32b0cce2877a91deb0c449a6472b19a516e8c881a958d09db284fd2e,Wanyun Zhou; Saizhuo Wang; Xiang Li; Yiyan Qi; Jian Guo; Xiaowen Chu
+83,https://arxiv.org/pdf/2408.12991,200,14,c7390ae698a30a9ff9a8303fae52a7959369ee1c66b7d29290acd042a1f04317,Yu-Hao Huang; Chang Xu; Yang Liu; Weiqing Liu; Wu-Jun Li; Jiang Bian
+92,https://arxiv.org/pdf/2508.01173,200,8,bce9a1eddb7ee2a70f338f45e07ceb4298ec7bc67f666962ebb83ecd3bd9f028,Jiayi Chen; Jing Li; Guiling Wang
+108,https://arxiv.org/pdf/2402.17523,200,179,638a492d2264649e74773f9fe508ba4c12725ca99549036047a67cb563f3c687,Mehmet Caner; Qingliang Fan
+122,https://arxiv.org/pdf/2307.03119,200,13,b396f3bdd4c3c70c466d22659118825860c56de1c5dfbbfbb69792d984c61393,Yuchen Fang; Zhenggang Tang; Kan Ren; Weiqing Liu; Li Zhao; Jiang Bian; Dongsheng Li; Weinan Zhang; Yong Yu; Tie-Yan Liu
+127,https://arxiv.org/pdf/2306.09862,200,14,169763d27bdbd139c72f8d2c88c7085f96e61ff956e219b62c13d6fedd8ace65,Lifan Zhao; Shuming Kong; Yanyan Shen
+147,https://arxiv.org/pdf/2402.06698,200,11,545df02494067468b930dbdca7019491e60bf94b7eb029a99355b488be51e03c,Zihan Dong; Xinyu Fan; Zhiyuan Peng
+150,https://arxiv.org/pdf/2406.14537,200,10,f36a8260c071a2788fb6391e3fc4982386d8bb303b74464b79a57014499ab76f,Chuqiao Zong; Chaojie Wang; Molei Qin; Lei Feng; Xinrun Wang; Bo An
+152,https://arxiv.org/pdf/2402.18485,200,43,c5964450c7dd29c00cc92cbc845cd14223d08f04429f6b4b0c612c8678b69922,Wentao Zhang; Lingxuan Zhao; Haochong Xia; Shuo Sun; Jiaze Sun; Molei Qin; Xinyi Li; Yuqing Zhao; Yilei Zhao; Xinyu Cai; Longtao Zheng; Xinrun Wang; Bo An
+153,https://arxiv.org/pdf/2405.10640,200,12,785ab26f3a354c1405ca9687040e1a49231e394c687897ea9ded40bcd6969a70,Tianfu Wang; Liwei Deng; Chao Wang; Jianxun Lian; Yue Yan; Nicholas Jing Yuan; Qi Zhang; Hui Xiong
+170,https://arxiv.org/pdf/2511.08622,200,12,5cb431628023b71cef68328f913f0a1a572c42da5dd94714eb6001338c15f991,Xu Zhang; Zhengang Huang; Yunzhi Wu; Xun Lu; Erpeng Qi; Yunkai Chen; Zhongya Xue; Qitong Wang; Peng Wang; Wei Wang
+172,https://arxiv.org/pdf/2502.16789,200,10,70de13d41a724aaac160b9f76ae0ce35df01dd06730b4924ed40bbd6e7fee1ae,Ziyi Tang; Zechuan Chen; Jiarui Yang; Jiayao Mai; Yongsen Zheng; Keze Wang; Jinrui Chen; Liang Lin
+175,https://arxiv.org/pdf/2506.06335,200,12,d70812f9aa87a63576abb17eea26b4e2ef22cc18a2c16c3aceefb21492fb0ea0,Xuan Xu; Fufang Wen; Beilin Chu; Zhibing Fu; Qinhong Lin; Jiaqi Liu; Binjie Fei; Yu Li; Linna Zhou; Zhongliang Yang
+176,https://arxiv.org/pdf/2502.04737,200,12,c54dec53c49509ad38d9a03c6d9a4b8a7cb445f0c94862ddeba08fcc4be5fb70,Chen Yang; Jingyuan Wang; Xiaohan Jiang; Junjie Wu
+178,https://arxiv.org/pdf/2506.16746,200,12,ac75537a62bbbb57bc87ddf495c993efdd125f98dd01e5ba0196c0e590dfa5ab,Mengyu Wang; Tiejun Ma; Shay B. Cohen
+180,https://arxiv.org/pdf/2507.08104,200,18,3a423d22d91065f91e65acefe19b657c15ccce6d44dc1d4104fc10baaff01089,Michael Galarnyk; Veer Kejriwal; Agam Shah; Yash Bhardwaj; Nicholas Watney Meyer; Anand Krishnan; Sudheer Chava
+181,https://arxiv.org/pdf/2502.04592,200,12,004f5d8fcfc8a3af0017c64d2873967c5d221001d6e2f6cd878831b3df15f7ff,Yang Zhang; Wenbo Yang; Jun Wang; Qiang Ma; Jie Xiong
+195,https://arxiv.org/pdf/2409.07486,200,36,0c99e230be680ed5c59aeb075e4e5032142f046d6d2350376071cc13ce43494d,
+197,https://arxiv.org/pdf/2601.17008,200,12,d9e8e90399ac93bc93efc4331ac7576920b6b5120ee86c0e4263528f0bb33a82,Haochong Xia; Simin Li; Ruixiao Xu; Zhixia Zhang; Hongxiang Wang; Zhiqian Liu; Teng Yao Long; Molei Qin; Chuqiao Zong; Bo An
+203,https://arxiv.org/pdf/2512.09506,200,88,703921f92fb38ee2ca3e9dd32007d1fcfc13a818debc51ffe6e471a53f07cf10,Jinru Ding; Chao Ding; Yidong Jiang; Wenrao Pang; Boyi Xiao; Zhiqiang Liu; Jiayuan Chen; Yun Zhong; Tiantian Yuan; Junming Guan; Dawei Cheng; Jie Xu
+204,https://arxiv.org/pdf/2602.18481,200,80,209d52f22b625cff7a27b5842b7ba2a49b92b1889d6fe05ceda49195db4bb452,Wentao Zhang; Mingxuan Zhao; Jincheng Gao; Jieshun You; Huaiyu Jia; Yilei Zhao; Bo An; Shuo Sun
+205,https://arxiv.org/pdf/2512.23773,200,28,0e25cb3b9da5fa9c68f50c1701e7c8ec42b6187aed8f778bd4deac9b55e94862,Molei Qin; Xinyu Cai; Yewen Li; Haochong Xia; Chuqiao Zong; Shuo Sun; Xinrun Wang; Bo An
+207,https://arxiv.org/pdf/2604.20374,200,18,c2f1631c1d4879c824e6f0e3416ac3dd8caef939e235d44c5f5928a4699b137c,Huaiyu Jia; Jieshun You; Jingyu Liu; Yizhi Luo; Shuo Sun
+208,https://arxiv.org/pdf/2603.02702,200,12,8037f427f64eb89b335e27c81ccdb1912d1903f1e55ef0d817c9015289100203,Jaehoon Lee; Suhwan Park; Taeyoon Lim; Seunghan Lee; Jun Seo; Dongwan Kang; Hwanil Choi; Minjae Kim; Sungdong Yoo; Soonyoung Lee; Yongjae Lee; Wonbin Ahn
+210,https://arxiv.org/pdf/2605.28520,200,12,b644126c474131bea30276c05e3ac494cc05d178de71f168c260358e9cedb8b6,Yang Zhang; En Chun; Ziyun Mao; Yulu Wu; Jun Wang
+213,https://arxiv.org/pdf/2602.14670,200,12,f061594f1410ca963607e55a97e67e06077d18af062a5b29113600a38708b29a,Yanlong Wang; Jian Xu; Hongkang Zhang; Shao-Lun Huang; Danny Dongning Sun; Xiao-Ping Zhang
+216,https://arxiv.org/pdf/2607.09955,200,9,4519b8e953aecfe22dc6a9504d5c6200e51ed6dafa0ba9e117476ac307ecb376,Nikita Rusakov; Vladislav Meshkov; Konstantin Zorin; Gleb Zaripov; Alexander Uglov; Alexey Vasilev; Anton Klenitskiy
+217,https://arxiv.org/pdf/2605.17937,200,25,4bb942e01c2440b40a6232feebf2ce9e4d54f7ed514b2b464e8c9fa0a1ee0dfd,Zhensheng Wang; Wenmian Yang; Qingtai Wu; Lequan Ma; Yiquan Zhang; Weijia Jia
+218,https://arxiv.org/pdf/2603.16985,200,12,cf30e80d6126d3f1056802938aacd54b8c0c7ddbf51c595c049bb34a7c3d9f23,Yu-Chen Den; Kuan-Yu Chen; Kendro Vincent; Tien-Hao Chang
+221,https://arxiv.org/pdf/2508.02292,200,30,a8de2e3f616aef34b88be11012f63c75442218278dff18a954dad0fc0da2ae83,Wentao Zhang; Yilei Zhao; Chuqiao Zong; Xinrun Wang; Bo An
+222,https://arxiv.org/pdf/2606.03184,200,12,e9f08f4dca67fd1417edda60ac301fb77150b256fde332c5dc73926348d5882b,Jiaze Sun; Kelvin J.L. Koa; Ruiyang Ni; Yize Liu; Haonan Chen; Ke-Wei Huang
+248,https://arxiv.org/pdf/2506.08762,200,18,4ca85fa585bbef23cc02840ab94f621f6266ba8f8fec087396521b4984d6eb83,
+251,https://arxiv.org/pdf/2511.08616,200,21,36941f1c117e6d9fb4285e7bf26ac01c218149c03a22205ce4be5f04c581e3de,
+252,https://arxiv.org/pdf/2510.04787,200,17,2fb945c939b595a2a86af040b667079d2528e00996fef3c9fd6e7b3268f52adb,

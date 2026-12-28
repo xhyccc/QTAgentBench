@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qtagentbench"
+version = "1.0.0"
+description = "Offline-reproducible diagnostic benchmark suite for evaluating quantitative trading agents under record ambiguity, policy equivalence, and market feedback."
+readme = "README.md"
+license = {text = "LicenseRef-MITNC-1.0"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Haoyi Xiong"},
+  {name = "Peng Diao"},
+  {name = "Yinjie Yaowang"},
+  {name = "Yuchen Li"},
+]
+keywords = ["quantitative-trading", "llm-agents", "benchmark", "market-microstructure", "counterfactual-evaluation"]
+dependencies = [
+  "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+live = [
+  "microsoft-copilot-sdk==2.0.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/xhyccc/QTAgentBench"
+Repository = "https://github.com/xhyccc/QTAgentBench"
+Issues = "https://github.com/xhyccc/QTAgentBench/issues"
+
+[tool.setuptools.packages.find]
+include = ["qtagentbench*"]

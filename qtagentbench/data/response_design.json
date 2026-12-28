@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-23",
+  "status": "Exploratory post hoc extension. Frozen before replay on the following disjoint tape IDs. No new model calls and no change to any existing grade.",
+  "question": "How often would a desk approve a generated controller on private-preview performance and reject it under shared execution on the same path, or the reverse?",
+  "primary": "For the archived returned proposals from each service, measure the percentage of paired controller-path evaluations that pass the existing service gate in preview but fail in the shared book. Report the reverse separately, and a paired net difference in percentage points. Denominator includes both failures and both passes. Give opposite extremes for the unknown proposal, which could change all its paths together.",
+  "tapes": [7168, 8192],
+  "pairing": "IDs in [7168,8192) shared across four released regimes and all returned rules. Each proposal receives its own evolving receipts and reservations. Only a private-preview fill leaves supply for the rival and future ticks. Keep every tick, no anticipatory adaptation or new messages. Check preview against an inactive controller. Group identical programs with multiplicities. Report distinct programs, not thousands of independent model draws.",
+  "sensitivity": "Use the original 90% threshold (461 of 512 lots) and fixed 80%, 95% alternatives. Count matched differences at all integer thresholds using the identity that the sum of pass indicators from one to 512 equals timely fills on a rejection-free path, zero otherwise. For the reference, use paired tape IDs for pointwise 95% Wilson intervals on discordance. Report all outcomes and every regime. This is a generator-specific mechanism, not an estimate of false approvals in production."
+}

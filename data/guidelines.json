@@ -1,0 +1,30 @@
+{
+  "scr": {
+    "title": "PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and Explanation",
+    "doi": "10.7326/M18-0850",
+    "journal": "Annals of Internal Medicine",
+    "year": 2018,
+    "author": "Andrea C. Tricco and Erin Lillie and Wasifa Zarin and Kelly K. O'Brien and Heather Colquhoun and Danielle Levac and David Moher and Micah D.J. Peters and Tanya Horsley and Laura Weeks and Susanne Hempel and Elie A. Akl and Christine Chang and Jessie McGowan and Lesley Stewart and Lisa Hartling and Adrian Aldcroft and Michael G. Wilson and Chantelle Garritty and Simon Lewin and Christina M. Godfrey and Marilyn T. Macdonald and Etienne V. Langlois and Karla Soares-Weiser and Jo Moriarty and Tammy Clifford and Özge Tunçalp and Sharon E. Straus",
+    "volume": "169",
+    "number": "7",
+    "pages": "467-473"
+  },
+  "prisma": {
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "doi": "10.1136/bmj.n71",
+    "journal": "BMJ",
+    "year": 2021,
+    "author": "Matthew J Page and Joanne E McKenzie and Patrick M Bossuyt and Isabelle Boutron and Tammy C Hoffmann and Cynthia D Mulrow and Larissa Shamseer and Jennifer M Tetzlaff and Elie A Akl and Sue E Brennan and Roger Chou and Julie Glanville and Jeremy M Grimshaw and Asbjørn Hróbjartsson and Manoj M Lalu and Tianjing Li and Elizabeth W Loder and Evan Mayo-Wilson and Steve McDonald and Luke A McGuinness and Lesley A Stewart and James Thomas and Andrea C Tricco and Vivian A Welch and Penny Whiting and David Moher",
+    "pages": "n71"
+  },
+  "search": {
+    "title": "PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews",
+    "doi": "10.1186/s13643-020-01542-z",
+    "journal": "Systematic Reviews",
+    "year": 2021,
+    "author": "Melissa L. Rethlefsen and Shona Kirtley and Siw Waffenschmidt and Ana Patricia Ayala and David Moher and Matthew J. Page and Jonathan B. Koffel and Heather Blunt and Tara Brigham and Steven Chang and Justin Clark and Aislinn Conway and Rachel Couban and Shelley de Kock and Kelly Farrah and Paul Fehrmann and Margaret Foster and Susan A. Fowler and Julie Glanville and Elizabeth Harris and Lilian Hoffecker and Jaana Isojarvi and David Kaunelis and Hans Ket and Paul Levay and Jennifer Lyon and Jessie McGowan and M. Hassan Murad and Joey Nicholson and Virginia Pannabecker and Robin Paynter and Rachel Pinotti and Amanda Ross-White and Margaret Sampson and Tracy Shields and Adrienne Stevens and Anthea Sutton and Elizabeth Weinfurter and Kath Wright and Sarah Young",
+    "volume": "10",
+    "number": "1",
+    "articleno": "39"
+  }
+}

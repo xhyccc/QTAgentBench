@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "palette_id": "fills-v1",
+  "paper_id": "forecasts-to-fills",
+  "status": "frozen",
+  "description": "Blue: observed counts and data. Purple: policy or model. Orange: intervention or supplementary search. Gray: context.",
+  "semantic": {
+    "canvas": "#FFFFFF", "ink": "#172033", "muted": "#505D70",
+    "stroke": "#CBD5E1", "neutral": "#64748B", "accent": "#12588C",
+    "secondary": "#68439A", "success": "#15803D", "warning": "#A84A09",
+    "danger": "#B91C1C"
+  },
+  "chart_roles": {
+    "ours": "#12588C", "strong_baseline": "#68439A", "other_baselines": "#64748B",
+    "upper_bound": "#172033", "positive": "#15803D", "negative": "#B91C1C",
+    "uncertainty": "#CBD5E1"
+  },
+  "rules": {
+    "freeze_before_final_figures": true, "same_entity_same_color_across_figures": true,
+    "ours_color_constant": true, "baseline_color_constant": true,
+    "status_color_requires_redundant_encoding": true, "maximum_semantic_hues": 5,
+    "card_tints_derive_from_semantic_hues": true, "background_policy": "white"
+  }
+}

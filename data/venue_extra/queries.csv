@@ -1,0 +1,4 @@
+date,scope,total,rows,matched,url,sha256
+2026-12-17,WWW industry: two targeted checks,57,57,2,https://www2026.thewebconf.org/accepted/industry.html,fc76ed663f22c99949a7b1fb562bef73ddf0486b148a059e3c18cf0f15a64d0c
+2026-12-17,FinMem metadata,1,1,1,https://api.crossref.org/works/10.1109/tbdata.2025.3593370,82b915a8d099de19bdd90cb551593e20f6fa6a2d0499603b34e3a2319db413b5
+2026-12-17,FinMem abstract,1,1,1,https://api.openalex.org/works/https://doi.org/10.1109/tbdata.2025.3593370,ccedb1c9c754fd2b0e1b2df8c25de5667d7f72759ccd3d77f3a50ab0a928bd4d

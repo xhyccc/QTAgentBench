@@ -1,0 +1,281 @@
+id,split,step,splits,rival_changed,missed_by,reason
+2003-0-D,dev,D,11,1,top-only greedy,keep
+2003-0-S,dev,S,7,1,raw-clock base-only,keep
+2003-0-P,dev,P,8,1,raw-clock base-only top-only greedy,keep
+2003-0-R,dev,R,1,0,raw-clock base-only,no-routing-choice
+2003-0-E,dev,E,8,1,raw-clock base-only top-only greedy,keep
+2003-0-V,dev,V,10,1,base-only,shortcut-solvable
+2003-0-O,dev,O,6,1,raw-clock base-only,keep
+2003-1-D,dev,D,6,1,raw-clock top-only greedy,keep
+2003-1-S,dev,S,1,1,raw-clock,no-routing-choice
+2003-1-P,dev,P,7,1,raw-clock top-only greedy,keep
+2003-1-R,dev,R,9,1,raw-clock,shortcut-solvable
+2003-1-E,dev,E,7,1,base-only,shortcut-solvable
+2003-1-V,dev,V,6,1,raw-clock base-only top-only greedy,keep
+2003-1-O,dev,O,8,1,base-only top-only greedy,keep
+2004-0-D,dev,D,10,1,raw-clock base-only top-only greedy,keep
+2004-0-S,dev,S,10,1,raw-clock base-only top-only greedy,keep
+2004-0-P,dev,P,8,1,base-only top-only greedy,keep
+2004-0-R,dev,R,2,0,raw-clock base-only,unchanged-rival
+2004-0-E,dev,E,9,1,top-only greedy,keep
+2004-0-V,dev,V,8,1,raw-clock base-only top-only greedy,keep
+2004-0-O,dev,O,9,1,raw-clock,shortcut-solvable
+2004-1-D,dev,D,6,1,raw-clock base-only,keep
+2004-1-S,dev,S,8,1,raw-clock base-only top-only greedy,keep
+2004-1-P,dev,P,7,1,raw-clock,shortcut-solvable
+2004-1-R,dev,R,4,1,raw-clock base-only greedy,keep
+2004-1-E,dev,E,8,1,raw-clock greedy,keep
+2004-1-V,dev,V,8,1,top-only,shortcut-solvable
+2004-1-O,dev,O,5,1,raw-clock base-only,keep
+2005-0-D,dev,D,8,1,top-only greedy,keep
+2005-0-S,dev,S,8,1,raw-clock,shortcut-solvable
+2005-0-P,dev,P,10,1,raw-clock base-only,keep
+2005-0-R,dev,R,5,1,raw-clock base-only,keep
+2005-0-E,dev,E,10,1,raw-clock,shortcut-solvable
+2005-0-V,dev,V,8,1,raw-clock base-only top-only greedy,keep
+2005-0-O,dev,O,8,1,raw-clock base-only top-only greedy,keep
+2005-1-D,dev,D,9,1,raw-clock,shortcut-solvable
+2005-1-S,dev,S,8,1,raw-clock,shortcut-solvable
+2005-1-P,dev,P,7,1,raw-clock base-only top-only greedy,keep
+2005-1-R,dev,R,4,1,raw-clock base-only top-only greedy,keep
+2005-1-E,dev,E,9,1,raw-clock base-only top-only greedy,keep
+2005-1-V,dev,V,5,1,raw-clock base-only,keep
+2005-1-O,dev,O,8,1,raw-clock base-only top-only greedy,keep
+2006-0-D,dev,D,9,1,raw-clock base-only,keep
+2006-0-S,dev,S,8,1,top-only greedy,keep
+2006-0-P,dev,P,9,1,raw-clock base-only top-only greedy,keep
+2006-0-R,dev,R,3,1,raw-clock base-only greedy,keep
+2006-0-E,dev,E,8,1,raw-clock base-only top-only greedy,keep
+2006-0-V,dev,V,1,1,raw-clock,no-routing-choice
+2006-0-O,dev,O,10,1,raw-clock top-only greedy,keep
+2006-1-D,dev,D,1,1,raw-clock base-only,no-routing-choice
+2006-1-S,dev,S,2,1,raw-clock base-only,keep
+2006-1-P,dev,P,9,1,raw-clock top-only greedy,keep
+2006-1-R,dev,R,4,1,raw-clock base-only,keep
+2006-1-E,dev,E,8,1,raw-clock base-only top-only,keep
+2006-1-V,dev,V,5,1,base-only,shortcut-solvable
+2006-1-O,dev,O,9,1,,shortcut-solvable
+2007-0-D,dev,D,5,1,raw-clock base-only top-only greedy,keep
+2007-0-S,dev,S,8,1,base-only top-only greedy,keep
+2007-0-P,dev,P,8,1,top-only greedy,keep
+2007-0-R,dev,R,2,1,raw-clock base-only,keep
+2007-0-E,dev,E,8,1,raw-clock base-only,keep
+2007-0-V,dev,V,6,1,raw-clock base-only,keep
+2007-0-O,dev,O,7,1,raw-clock base-only,keep
+2007-1-D,dev,D,5,1,raw-clock base-only top-only,keep
+2007-1-S,dev,S,8,0,top-only greedy,unchanged-rival
+2007-1-P,dev,P,9,1,raw-clock top-only greedy,keep
+2007-1-R,dev,R,6,1,base-only,shortcut-solvable
+2007-1-E,dev,E,9,1,raw-clock top-only greedy,keep
+2007-1-V,dev,V,6,1,raw-clock top-only greedy,keep
+2007-1-O,dev,O,8,1,raw-clock top-only greedy,keep
+2008-0-D,dev,D,6,0,raw-clock base-only,unchanged-rival
+2008-0-S,dev,S,8,1,raw-clock top-only greedy,keep
+2008-0-P,dev,P,11,1,raw-clock greedy,keep
+2008-0-R,dev,R,7,1,raw-clock top-only greedy,keep
+2008-0-E,dev,E,9,1,raw-clock base-only,keep
+2008-0-V,dev,V,11,1,raw-clock top-only greedy,keep
+2008-0-O,dev,O,9,1,base-only,shortcut-solvable
+2008-1-D,dev,D,8,1,raw-clock,shortcut-solvable
+2008-1-S,dev,S,9,1,raw-clock base-only top-only greedy,keep
+2008-1-P,dev,P,7,1,raw-clock base-only top-only greedy,keep
+2008-1-R,dev,R,5,1,raw-clock base-only,keep
+2008-1-E,dev,E,9,1,raw-clock top-only greedy,keep
+2008-1-V,dev,V,8,1,raw-clock base-only,keep
+2008-1-O,dev,O,5,0,raw-clock base-only greedy,unchanged-rival
+2009-0-D,test,D,7,1,raw-clock base-only top-only greedy,keep
+2009-0-S,test,S,2,1,raw-clock,shortcut-solvable
+2009-0-P,test,P,9,1,raw-clock base-only top-only greedy,keep
+2009-0-R,test,R,9,1,raw-clock,shortcut-solvable
+2009-0-E,test,E,7,0,base-only,unchanged-rival
+2009-0-V,test,V,5,1,base-only,shortcut-solvable
+2009-0-O,test,O,1,0,raw-clock base-only,no-routing-choice
+2009-1-D,test,D,9,1,base-only top-only,keep
+2009-1-S,test,S,1,1,raw-clock,no-routing-choice
+2009-1-P,test,P,7,1,raw-clock base-only top-only greedy,keep
+2009-1-R,test,R,5,1,base-only,shortcut-solvable
+2009-1-E,test,E,5,1,base-only,shortcut-solvable
+2009-1-V,test,V,4,1,base-only,shortcut-solvable
+2009-1-O,test,O,9,1,base-only,shortcut-solvable
+2010-0-D,test,D,9,1,raw-clock,shortcut-solvable
+2010-0-S,test,S,9,0,raw-clock base-only,unchanged-rival
+2010-0-P,test,P,7,1,raw-clock base-only,keep
+2010-0-R,test,R,6,1,raw-clock base-only,keep
+2010-0-E,test,E,8,1,raw-clock base-only top-only greedy,keep
+2010-0-V,test,V,9,1,raw-clock base-only,keep
+2010-0-O,test,O,6,1,raw-clock base-only,keep
+2010-1-D,test,D,5,1,raw-clock top-only greedy,keep
+2010-1-S,test,S,4,1,base-only,shortcut-solvable
+2010-1-P,test,P,9,1,,shortcut-solvable
+2010-1-R,test,R,5,1,raw-clock base-only top-only greedy,keep
+2010-1-E,test,E,7,1,raw-clock base-only top-only,keep
+2010-1-V,test,V,6,1,top-only greedy,keep
+2010-1-O,test,O,9,1,raw-clock base-only top-only greedy,keep
+2011-0-D,test,D,6,0,raw-clock top-only,unchanged-rival
+2011-0-S,test,S,6,1,raw-clock greedy,keep
+2011-0-P,test,P,8,1,raw-clock base-only top-only greedy,keep
+2011-0-R,test,R,8,1,raw-clock base-only top-only greedy,keep
+2011-0-E,test,E,7,1,raw-clock,shortcut-solvable
+2011-0-V,test,V,9,1,base-only greedy,keep
+2011-0-O,test,O,6,1,raw-clock base-only,keep
+2011-1-D,test,D,7,0,greedy,unchanged-rival
+2011-1-S,test,S,11,1,raw-clock base-only top-only greedy,keep
+2011-1-P,test,P,6,1,raw-clock top-only greedy,keep
+2011-1-R,test,R,8,1,raw-clock,shortcut-solvable
+2011-1-E,test,E,9,1,raw-clock top-only greedy,keep
+2011-1-V,test,V,7,0,raw-clock base-only top-only greedy,unchanged-rival
+2011-1-O,test,O,6,1,raw-clock base-only,keep
+2012-0-D,test,D,8,1,base-only top-only greedy,keep
+2012-0-S,test,S,7,1,raw-clock greedy,keep
+2012-0-P,test,P,9,1,base-only top-only,keep
+2012-0-R,test,R,5,1,raw-clock base-only,keep
+2012-0-E,test,E,9,1,raw-clock base-only,keep
+2012-0-V,test,V,1,1,raw-clock,no-routing-choice
+2012-0-O,test,O,9,1,raw-clock base-only top-only greedy,keep
+2012-1-D,test,D,8,1,raw-clock top-only greedy,keep
+2012-1-S,test,S,9,1,raw-clock top-only,keep
+2012-1-P,test,P,9,1,raw-clock top-only greedy,keep
+2012-1-R,test,R,2,1,raw-clock base-only,keep
+2012-1-E,test,E,8,1,raw-clock base-only,keep
+2012-1-V,test,V,7,1,raw-clock top-only greedy,keep
+2012-1-O,test,O,4,1,raw-clock base-only,keep
+2013-0-D,test,D,8,1,raw-clock,shortcut-solvable
+2013-0-S,test,S,7,1,raw-clock top-only greedy,keep
+2013-0-P,test,P,9,1,raw-clock base-only,keep
+2013-0-R,test,R,3,1,raw-clock base-only,keep
+2013-0-E,test,E,8,1,raw-clock base-only greedy,keep
+2013-0-V,test,V,7,1,greedy,shortcut-solvable
+2013-0-O,test,O,5,1,raw-clock base-only top-only greedy,keep
+2013-1-D,test,D,7,1,raw-clock base-only top-only greedy,keep
+2013-1-S,test,S,4,1,raw-clock top-only greedy,keep
+2013-1-P,test,P,9,1,base-only top-only greedy,keep
+2013-1-R,test,R,7,0,raw-clock base-only top-only greedy,unchanged-rival
+2013-1-E,test,E,7,1,raw-clock top-only greedy,keep
+2013-1-V,test,V,9,1,raw-clock top-only greedy,keep
+2013-1-O,test,O,8,1,raw-clock base-only top-only greedy,keep
+2014-0-D,test,D,7,1,base-only,shortcut-solvable
+2014-0-S,test,S,5,1,raw-clock base-only,keep
+2014-0-P,test,P,8,1,raw-clock,shortcut-solvable
+2014-0-R,test,R,4,1,raw-clock base-only,keep
+2014-0-E,test,E,7,1,raw-clock base-only,keep
+2014-0-V,test,V,9,1,base-only,shortcut-solvable
+2014-0-O,test,O,7,1,raw-clock base-only top-only greedy,keep
+2014-1-D,test,D,7,1,raw-clock base-only top-only greedy,keep
+2014-1-S,test,S,9,1,raw-clock base-only top-only greedy,keep
+2014-1-P,test,P,9,1,raw-clock base-only top-only,keep
+2014-1-R,test,R,7,1,raw-clock base-only greedy,keep
+2014-1-E,test,E,6,1,raw-clock base-only top-only greedy,keep
+2014-1-V,test,V,9,1,raw-clock base-only top-only greedy,keep
+2014-1-O,test,O,9,1,raw-clock top-only greedy,keep
+2015-0-D,test,D,10,1,raw-clock base-only top-only greedy,keep
+2015-0-S,test,S,5,1,raw-clock,shortcut-solvable
+2015-0-P,test,P,9,1,raw-clock base-only top-only greedy,keep
+2015-0-R,test,R,2,1,raw-clock base-only,keep
+2015-0-E,test,E,9,1,raw-clock base-only top-only greedy,keep
+2015-0-V,test,V,5,1,raw-clock base-only top-only greedy,keep
+2015-0-O,test,O,7,1,base-only,shortcut-solvable
+2015-1-D,test,D,9,1,raw-clock base-only,keep
+2015-1-S,test,S,9,1,,shortcut-solvable
+2015-1-P,test,P,8,1,raw-clock base-only top-only,keep
+2015-1-R,test,R,4,1,raw-clock base-only,keep
+2015-1-E,test,E,9,0,raw-clock top-only greedy,unchanged-rival
+2015-1-V,test,V,10,1,raw-clock base-only top-only greedy,keep
+2015-1-O,test,O,7,1,base-only,shortcut-solvable
+2016-0-D,test,D,7,1,raw-clock greedy,keep
+2016-0-S,test,S,8,1,base-only top-only greedy,keep
+2016-0-P,test,P,8,1,base-only top-only,keep
+2016-0-R,test,R,1,0,base-only,no-routing-choice
+2016-0-E,test,E,8,1,raw-clock base-only,keep
+2016-0-V,test,V,8,1,raw-clock top-only greedy,keep
+2016-0-O,test,O,7,1,raw-clock,shortcut-solvable
+2016-1-D,test,D,9,1,raw-clock top-only greedy,keep
+2016-1-S,test,S,5,1,raw-clock base-only top-only greedy,keep
+2016-1-P,test,P,7,1,raw-clock base-only,keep
+2016-1-R,test,R,7,1,base-only top-only greedy,keep
+2016-1-E,test,E,7,1,raw-clock base-only greedy,keep
+2016-1-V,test,V,9,1,raw-clock greedy,keep
+2016-1-O,test,O,7,1,raw-clock base-only,keep
+2017-0-D,test,D,6,1,raw-clock base-only,keep
+2017-0-S,test,S,10,1,top-only greedy,keep
+2017-0-P,test,P,8,1,raw-clock,shortcut-solvable
+2017-0-R,test,R,3,1,raw-clock base-only,keep
+2017-0-E,test,E,3,1,base-only top-only greedy,keep
+2017-0-V,test,V,9,1,top-only greedy,keep
+2017-0-O,test,O,4,0,raw-clock base-only,unchanged-rival
+2017-1-D,test,D,2,1,raw-clock base-only top-only,keep
+2017-1-S,test,S,7,1,top-only greedy,keep
+2017-1-P,test,P,8,1,raw-clock base-only top-only greedy,keep
+2017-1-R,test,R,7,1,raw-clock base-only,keep
+2017-1-E,test,E,7,1,base-only top-only greedy,keep
+2017-1-V,test,V,7,1,raw-clock,shortcut-solvable
+2017-1-O,test,O,1,0,raw-clock base-only,no-routing-choice
+2018-0-D,test,D,7,1,base-only,shortcut-solvable
+2018-0-S,test,S,7,1,raw-clock base-only top-only greedy,keep
+2018-0-P,test,P,7,1,base-only greedy,keep
+2018-0-R,test,R,3,1,raw-clock base-only,keep
+2018-0-E,test,E,8,1,base-only top-only greedy,keep
+2018-0-V,test,V,5,1,raw-clock base-only,keep
+2018-0-O,test,O,9,0,base-only,unchanged-rival
+2018-1-D,test,D,4,1,raw-clock base-only top-only greedy,keep
+2018-1-S,test,S,4,1,raw-clock base-only top-only greedy,keep
+2018-1-P,test,P,10,1,raw-clock top-only greedy,keep
+2018-1-R,test,R,2,1,base-only,shortcut-solvable
+2018-1-E,test,E,4,1,raw-clock base-only,keep
+2018-1-V,test,V,7,0,top-only greedy,unchanged-rival
+2018-1-O,test,O,8,1,raw-clock base-only greedy,keep
+2019-0-D,test,D,7,1,raw-clock,shortcut-solvable
+2019-0-S,test,S,4,1,raw-clock base-only top-only,keep
+2019-0-P,test,P,8,1,raw-clock base-only,keep
+2019-0-R,test,R,6,1,raw-clock base-only top-only greedy,keep
+2019-0-E,test,E,4,1,raw-clock base-only,keep
+2019-0-V,test,V,8,1,raw-clock,shortcut-solvable
+2019-0-O,test,O,11,1,raw-clock greedy,keep
+2019-1-D,test,D,8,1,raw-clock top-only greedy,keep
+2019-1-S,test,S,10,1,raw-clock top-only greedy,keep
+2019-1-P,test,P,7,1,raw-clock base-only,keep
+2019-1-R,test,R,8,1,raw-clock top-only greedy,keep
+2019-1-E,test,E,8,1,raw-clock base-only,keep
+2019-1-V,test,V,6,1,raw-clock base-only greedy,keep
+2019-1-O,test,O,6,1,base-only,shortcut-solvable
+2020-0-D,test,D,9,1,base-only top-only greedy,keep
+2020-0-S,test,S,8,1,top-only greedy,keep
+2020-0-P,test,P,7,1,base-only greedy,keep
+2020-0-R,test,R,7,1,raw-clock base-only,keep
+2020-0-E,test,E,9,1,raw-clock base-only top-only greedy,keep
+2020-0-V,test,V,9,1,raw-clock base-only top-only greedy,keep
+2020-0-O,test,O,6,1,raw-clock base-only greedy,keep
+2020-1-D,test,D,7,1,,shortcut-solvable
+2020-1-S,test,S,8,1,raw-clock base-only top-only greedy,keep
+2020-1-P,test,P,9,1,raw-clock base-only top-only greedy,keep
+2020-1-R,test,R,8,1,raw-clock base-only,keep
+2020-1-E,test,E,8,1,base-only top-only greedy,keep
+2020-1-V,test,V,6,1,raw-clock base-only,keep
+2020-1-O,test,O,2,1,raw-clock base-only,keep
+2021-0-D,test,D,9,1,raw-clock top-only greedy,keep
+2021-0-S,test,S,7,1,base-only top-only,keep
+2021-0-P,test,P,9,1,base-only top-only greedy,keep
+2021-0-R,test,R,5,1,raw-clock greedy,keep
+2021-0-E,test,E,11,1,raw-clock base-only top-only greedy,keep
+2021-0-V,test,V,9,1,raw-clock top-only greedy,keep
+2021-0-O,test,O,3,0,base-only,unchanged-rival
+2021-1-D,test,D,7,1,base-only,shortcut-solvable
+2021-1-S,test,S,7,1,raw-clock base-only,keep
+2021-1-P,test,P,6,1,base-only,shortcut-solvable
+2021-1-R,test,R,7,0,raw-clock base-only,unchanged-rival
+2021-1-E,test,E,9,1,raw-clock base-only top-only greedy,keep
+2021-1-V,test,V,7,1,raw-clock base-only,keep
+2021-1-O,test,O,7,1,base-only,shortcut-solvable
+2022-0-D,test,D,9,1,raw-clock,shortcut-solvable
+2022-0-S,test,S,8,1,raw-clock top-only greedy,keep
+2022-0-P,test,P,7,1,raw-clock top-only greedy,keep
+2022-0-R,test,R,3,1,base-only,shortcut-solvable
+2022-0-E,test,E,8,1,base-only,shortcut-solvable
+2022-0-V,test,V,1,0,raw-clock base-only,no-routing-choice
+2022-0-O,test,O,4,1,base-only,shortcut-solvable
+2022-1-D,test,D,10,1,raw-clock top-only greedy,keep
+2022-1-S,test,S,7,1,top-only greedy,keep
+2022-1-P,test,P,9,1,raw-clock base-only,keep
+2022-1-R,test,R,4,1,raw-clock base-only,keep
+2022-1-E,test,E,10,1,base-only top-only greedy,keep
+2022-1-V,test,V,9,1,raw-clock top-only greedy,keep
+2022-1-O,test,O,3,1,raw-clock base-only,keep

@@ -1,0 +1,8 @@
+axis|label|check1|check2|check3
+D|Data|Dated market history|Explicit information cutoff or time mask|External real-time input
+S|Signals|Computed signal or supplied technical features|Scored forecasts of unseen outcomes|Search or selection among signal candidates
+P|Portfolio|Single-instrument action or sizing|Multi-asset allocation|Carry holdings between decisions
+R|Risk|Quantitative risk or drawdown measure|Binding order or exposure constraint|Explicit rejection or breach feedback test
+E|Execution|Nonzero fees or slippage modeled|Quantity-limited or partial execution|Action changes subsequent common depth or price
+V|Validation|Economic return or P&L calculation|Explicit held-out or walk-forward evaluation|Compare the same trades under changed friction assumptions
+O|Operations|Position or fill records|Broker-hosted paper order route|Score independent ledger or fill inconsistencies

@@ -1,0 +1,15 @@
+{
+  "scope": "Exploratory mechanical intervention, not an LLM, historical fill reconstruction, or funded trade. Specify before computing outcomes. Source: ECB statistics; simulation is our own.",
+  "years": [2001, 2025],
+  "seed": 18122641,
+  "windows_per_year": 5,
+  "fixings": 50,
+  "parent_lots": 96,
+  "fee_ticks": 1,
+  "sample": "First 250 non-holiday FX observations in each year, no overlap. Each window has one lag, 48 decisions, one common residual mark. Mirror buy and sell parents on the same innovations. Pair all policies and worlds before averaging within year.",
+  "worlds": ["shadow", "fixed", "response", "coupled"],
+  "policies": ["schedule", "burst", "touch", "memory"],
+  "clock": "All limit orders peg to the latest reference in tick offsets; the reference is exogenous. Expire by age, add two price-time-priority quotes, process an IOC slice, then a common rival IOC and two maker quotes. The next maker may react to the book midpoint. Synthetic sizes and clocks are uncalibrated.",
+  "endpoint": "Buy/sell signed implementation shortfall per target notional. One tick per filled lot, residual at last common mark. Sensitivity: residual at arrival. Separate mechanical fills, maker response and actor response by telescoping in that order. Compare realized rival execution and immediate midpoint movement, not a structural estimate of price impact.",
+  "interaction": "Value = minus shortfall. Compare previous-partial-fill memory vs touch only under coupled vs shadow. Percentile intervals use the 25 annual paired cluster means. Deep one-tick queues and no order are placebos."
+}
