@@ -104,7 +104,7 @@ Both tools are self-contained static HTML applications—open them directly in a
    ```bash
    python3 -B scripts/trace_view.py
    ```
-2. **Double-Blind Human Adjudication Workstation ([Live Online](https://xhyccc.github.io/QTAgentBench/human-verdict/) · Local `human_verdict/index.html`)** — Strictly blinded, simultaneous Chinese–English bilingual HTML workstation for independent human verification of the **50 flagship-conference priority papers** and **20 computational metric checks**, with localStorage autosave, canonical CSV import/export, and client-side Cohen's $\kappa$ / Krippendorff's $\alpha$ calculation. Score completed CSVs from two independent human raters via:
+2. **Double-Blind Human Adjudication Workstation (`human_verdict/index.html`)** — Strictly blinded, simultaneous Chinese–English bilingual HTML workstation for independent human verification of the **50 flagship-conference priority papers** and **20 computational metric checks**, with localStorage autosave, canonical CSV import/export, and client-side Cohen's $\kappa$ / Krippendorff's $\alpha$ calculation. Score completed CSVs from two independent human raters via:
    ```bash
    python3 -B scripts/adjudication_irr.py      --rater-a human_verdict/conference_priority_H1.csv      --rater-b human_verdict/conference_priority_H2.csv      --write-tex
    ```
