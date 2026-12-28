@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QTAgentBench — When the Market Answers Back</title>
+<meta name="description" content="QTAgentBench: Offline-reproducible diagnostic benchmark suite for evaluating quantitative trading agents under record ambiguity, policy equivalence, and market feedback." />
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f8fa;
+  --bg-tint: #f0f6fc;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --border: #d0d7de;
+  --blue: #0969da;
+  --blue-soft: #ddf4ff;
+  --purple: #6639ba;
+  --purple-soft: #fbefff;
+  --amber: #b45309;
+  --amber-soft: #fff8c5;
+  --green: #1a7f37;
+  --green-soft: #dafbe1;
+  --red: #cf222e;
+  --red-soft: #ffebe9;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(31,35,40,.06);
+  --maxw: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15.5px;
+}
+
+/* Switchable language visibility: clean instant toggle, zero text flicker */
+body[data-lang="en"] .zh { display: none !important; }
+body[data-lang="zh"] .en { display: none !important; }
+
+/* Navigation */
+nav.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 11px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  font-size: 13.8px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--blue); }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  padding: 5px 11px;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Hero */
+.hero {
+  background: radial-gradient(1100px 420px at 50% -120px, #e6f3ff 0%, #ffffff 70%);
+  border-bottom: 1px solid var(--border);
+  padding: 54px 20px 44px;
+}
+.hero-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  text-align: center;
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.pill-blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(9,105,218,.2); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(102,57,186,.2); }
+.pill-green { background: var(--green-soft); color: var(--green); border-color: rgba(26,127,55,.2); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(180,83,9,.22); }
+
+.hero h1 {
+  margin: 0 auto 10px;
+  max-width: 900px;
+  font-size: clamp(27px, 4.1vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 850;
+}
+.hero .subtitle {
+  margin: 0 auto 16px;
+  max-width: 780px;
+  font-size: clamp(15.5px, 2vw, 19px);
+  color: var(--muted);
+  font-weight: 500;
+}
+.authors {
+  margin: 0 auto 22px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 10px;
+}
+.authors span { white-space: nowrap; }
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(31,35,40,.05);
+  transition: transform .12s, box-shadow .12s, background .12s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31,35,40,.1); }
+.btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+.kpi-val {
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.kpi-val.blue { color: var(--blue); }
+.kpi-val.red { color: var(--red); }
+.kpi-val.purple { color: var(--purple); }
+.kpi-val.green { color: var(--green); }
+.kpi-label { font-size: 13px; font-weight: 700; margin-top: 5px; color: var(--ink); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+/* Sections */
+section.band {
+  padding: 46px 20px;
+  border-bottom: 1px solid var(--border);
+}
+section.band.alt { background: var(--bg-soft); }
+.container { max-width: var(--maxw); margin: 0 auto; }
+.sec-tag {
+  display: inline-block;
+  font-size: 11.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+h2.sec-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.8vw, 29px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+p.sec-lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+  max-width: 860px;
+  font-size: 15.5px;
+}
+
+/* Cards & Grids */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14.3px; color: var(--muted); }
+.card strong.metric { color: var(--ink); }
+
+.callout {
+  border-left: 4px solid var(--blue);
+  background: var(--bg-tint);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 14.6px;
+}
+.callout.warn {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+/* Figures */
+figure.plate {
+  margin: 22px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+figure.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+figure.plate figcaption {
+  margin-top: 10px;
+  font-size: 13.3px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+figure.plate figcaption strong { color: var(--ink); }
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 18px 0;
+}
+table.bench {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.6px;
+  min-width: 660px;
+}
+table.bench th, table.bench td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e6ebf1;
+  text-align: left;
+  vertical-align: middle;
+}
+table.bench th {
+  background: var(--bg-soft);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+table.bench td.num, table.bench th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.bench tr.sep td { border-top: 2px solid var(--border); font-weight: 700; background: #fafcff; }
+table.bench tr.oracle td { background: #fcfbfd; color: var(--muted); }
+.neg { color: var(--red); font-weight: 700; }
+.pos { color: var(--green); font-weight: 700; }
+.tbl-note {
+  padding: 10px 14px;
+  font-size: 12.6px;
+  color: var(--muted);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+/* Code blocks */
+.code-block {
+  position: relative;
+  background: #161b22;
+  color: #e6edf3;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.code-block pre { margin: 0; white-space: pre; }
+.copy-btn {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  color: #e6edf3;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255,255,255,.18); }
+
+/* Lightbox modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 90;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+footer {
+  padding: 30px 20px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 13.3px;
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body data-lang="en">
+
+<nav class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span><span>QTAgentBench</span></a>
+    <div class="nav-links">
+      <a href="#framework"><span class="en">Framework</span><span class="zh">理论框架</span></a>
+      <a href="#study1"><span class="en">Study 1: Audit</span><span class="zh">研究一：文献审计</span></a>
+      <a href="#study2"><span class="en">Study 2: Identification</span><span class="zh">研究二：识别边界</span></a>
+      <a href="#study3"><span class="en">Study 3: Feedback</span><span class="zh">研究三：市场闭环</span></a>
+      <a href="#guidelines"><span class="en">Guidelines</span><span class="zh">设计准则</span></a>
+      <a href="#reproduce"><span class="en">Reproduce</span><span class="zh">离线复现</span></a>
+      <a href="human-verdict/"><span class="en">Human Verdict</span><span class="zh">人工裁决</span></a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="btnEn" class="lang-btn active" type="button">English</button>
+        <button id="btnZh" class="lang-btn" type="button">中文</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-inner">
+    <div class="pill-row">
+      <span class="pill pill-blue"><span class="en">Empirical Benchmarking Study</span><span class="zh">量化交易智能体基准实证研究</span></span>
+      <span class="pill pill-green"><span class="en">125 Offline Tests · 248 SHA-256 Hashes</span><span class="zh">125 项离线测试 · 248 项 SHA-256 校验</span></span>
+      <span class="pill pill-purple"><span class="en">10 Sealed Frontier SDK Journals</span><span class="zh">10 份封存前沿模型原始日志</span></span>
+      <span class="pill pill-amber">MITNC-1.0 (MIT DeClaude)</span>
+    </div>
+
+    <h1>
+      <span class="en">When the Market Answers Back:<br />What Can a Trading-Agent Benchmark Identify?</span>
+      <span class="zh">当市场作出回应：<br />量化交易智能体基准究竟能识别什么？</span>
+    </h1>
+    <p class="subtitle">
+      <span class="en">An empirical study of evaluation practices, counterfactual identification limits, and endogenous market feedback</span>
+      <span class="zh">关于现有评测实践、反事实识别边界与内生市场反馈闭环的系统实证研究</span>
+    </p>
+    <div class="authors">
+      <span>Haoyi Xiong</span>·<span>Peng Diao</span>·<span>Yinjie Yaowang</span>·<span>Yuchen Li</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/xhyccc/QTAgentBench" target="_blank" rel="noopener noreferrer">
+        <span class="en">GitHub Repository (v1.0.0) ↗</span>
+        <span class="zh">GitHub 代码仓库 (v1.0.0) ↗</span>
+      </a>
+      <a class="btn btn-blue" href="human-verdict/">
+        <span class="en">Open Human Adjudication Workstation →</span>
+        <span class="zh">打开双盲人工裁决工作台 →</span>
+      </a>
+      <a class="btn btn-purple" href="https://github.com/xhyccc/QTAgentBench/blob/main/agent-traces.html" target="_blank" rel="noopener noreferrer">
+        <span class="en">9-Track Offline Trace Viewer ↗</span>
+        <span class="zh">9 轨离线轨迹查看器 ↗</span>
+      </a>
+      <a class="btn" href="#reproduce">
+        <span class="en">Quickstart &amp; BibTeX ↓</span>
+        <span class="zh">离线复现与引用 ↓</span>
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val blue">109 / 122 (89.3%)</div>
+        <div class="kpi-label">
+          <span class="en">Flagship Conference Full-Text Retrieval</span>
+          <span class="zh">六大顶会全文检索覆盖率</span>
+        </div>
+        <div class="kpi-sub">
+          <span class="en">100% on NeurIPS, ICML, ICLR, IJCAI &amp; AAAI; 82.5% stop at offline replay (bound 73.9–85.2%).</span>
+          <span class="zh">NeurIPS / ICML / ICLR / IJCAI / AAAI 五会 100% 获取；82.5% 止步于离线回测（缺失界 73.9–85.2%）。</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val red">0 / 59</div>
+        <div class="kpi-label">
+          <span class="en">Paired Counterparty Fill Tests</span>
+          <span class="zh">配对对手方成交反事实检验</span>
+        </div>
+        <div class="kpi-sub">
+          <span class="en">0 of 59 audited conference papers and 0 of 9 public market gyms test rival fill displacement.</span>
+          <span class="zh">59 篇市场反馈审计论文与 9 个开源市场仿真器中，无一检验己方下单对对手方成交的影响。</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val purple">Γ = −0.57 / −0.44</div>
+        <div class="kpi-label">
+          <span class="en">Memory × Feedback Reversal (p ≤ 0.011)</span>
+          <span class="zh">记忆 × 市场反馈反转效应 (p ≤ 0.011)</span>
+        </div>
+        <div class="kpi-sub">
+          <span class="en">Free-text memory flips sign under feedback (−0.57); zero-error structured ledgers still leave −0.44.</span>
+          <span class="zh">自由文本记忆在闭环市场由正转负（−0.57）；换用零误差结构化台账后仍留 −0.44 负交互。</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val green">22.2% · 144 → 1</div>
+        <div class="kpi-label">
+          <span class="en">Real L1 Ambiguity &amp; Policy Fibers</span>
+          <span class="zh">真实盘口歧义与策略等价纤维</span>
+        </div>
+        <div class="kpi-sub">
+          <span class="en">22.2% L1 error on 46,778 NASDAQ parent orders; 11 probes isolate 1 of 5.38×10¹³ controllers.</span>
+          <span class="zh">NASDAQ 46,778 笔母单上 L1 误判率 22.2%；11 项极小探针可从 5.38×10¹³ 控制器中唯一锁定参考规则。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FRAMEWORK -->
+<section id="framework" class="band">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Analytical Lens · Section 2</span><span class="zh">理论透镜 · 第 2 节</span></div>
+    <h2 class="sec-title">
+      <span class="en">Three Identification Boundaries of Trading-Agent Evaluation</span>
+      <span class="zh">交易智能体评测的三重识别边界</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="en">A forecast observes the market without intervening; an executed order competes for finite queue depth and alters subsequent quotes. Closing only private cash and holdings leaves the agent as a passive <em>observer</em> rather than a market participant.</span>
+      <span class="zh">价格预测以旁观者身份观测市场而不干预行情；真实交易则会消耗有限盘口深度并引发后续报价变动。仅更新私有现金与持仓的回测只闭合了“私有回路”，使智能体依然停留在旁观者位置。</span>
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="en">1. Record Identification (RQ2)</span><span class="zh">1. 记录识别边界（RQ2）</span></h3>
+        <p>
+          <span class="en">Private fill receipts and L1 top-of-book feeds are coarse projections of market state. When distinct liquidity states generate identical private receipts, any benchmark scoring a single point guess grades luck—requiring sharp identification intervals instead.</span>
+          <span class="zh">私有成交回执与 L1 最优报价都是市场状态的粗粒度投影。当不同真实深度产生完全相同的私有回执时，要求输出单点估计实质上是在给盲猜打分，必须改用严格上下界区间评估。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">2. Policy Identification (RQ3)</span><span class="zh">2. 策略识别边界（RQ3）</span></h3>
+        <p>
+          <span class="en">Longer historical backtests cannot expose dormant rule defects outside the replay support (Theorem 2.5). Certifying an execution policy requires targeted off-support boundary probes alongside on-support risk evaluation (Identification–Risk Decoupling).</span>
+          <span class="zh">再长的历史回测也无法暴露支撑集外未触发的规则缺陷（定理 2.5）。完整验证必须将支撑集外极小边界证书与支撑集内风险评估解耦并行（识别—风险解耦推论）。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">3. Evaluation Closure (RQ4)</span><span class="zh">3. 市场反馈闭环（RQ4）</span></h3>
+        <p>
+          <span class="en">Static replay holds future quotes fixed regardless of focal orders; shared execution debits resting depth and triggers quote widening. The interaction Γ = Δ<sub>M</sub>(1) − Δ<sub>M</sub>(0) isolates whether market feedback reverses conclusions drawn from replay.</span>
+          <span class="zh">静态回放假定行情不受己方订单影响；共享撮合则实时扣减深度并触发价差拉宽。交互项 Γ = Δ<sub>M</sub>(1) − Δ<sub>M</sub>(0) 精确刻画闭环市场反馈是否令静态回测结论彻底反转。</span>
+        </p>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <img src="assets/witnesses.png" alt="Two ways a passing record misleads" loading="lazy" />
+      <figcaption>
+        <span class="en"><strong>Figure 1 — Twin Identification Failures.</strong> (a) Identical 5-lot private receipts on Venue A admit either 2 or 3 displaced rival lots depending on unseen queue depth; (b) 144 distinct 15-field controllers match the reference across all 64 evaluation paths until off-support volume and price probes isolate the unique rule.</span>
+        <span class="zh"><strong>图 1 — 两种“通过但失真”的识别失效。</strong>(a) 在场所 A 相同的 5 手私有成交回执下，未观测到的盘口深度不同会导致对手方被挤出 2 手或 3 手；(b) 144 个不同的 15 字段控制器在全部 64 条回测路径上输出完全一致，直到施加支撑集外成交量与价格边界探针才锁定唯一规则。</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STUDY 1 -->
+<section id="study1" class="band alt">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Study 1 · Section 3 (RQ1)</span><span class="zh">研究一 · 第 3 节（RQ1）</span></div>
+    <h2 class="sec-title">
+      <span class="en">Empirical Audit of Flagship Conference Benchmarks &amp; Open Ecosystem</span>
+      <span class="zh">六大 AI/ML/DM 顶会评测实践与开源生态实证审计</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="en">We audited 214 deduplicated title hits across six flagship conferences (NeurIPS, ICML, ICLR, IJCAI, AAAI, KDD; 2023–2026), retrieving <strong>109/122 (89.3%)</strong> sought full texts across two recovery waves (100% on five of six venues), alongside 15 nested LLM-agent studies, external ACL/journal comparisons, and 66 open software resources.</span>
+      <span class="zh">我们系统审计了 2023–2026 年六大顶会（NeurIPS、ICML、ICLR、IJCAI、AAAI、KDD）的 214 条去重文献命中，经两轮公开会议卷/arXiv/作者版补采后获得 <strong>109/122（89.3%）</strong> 全文（其中 5 个顶会达到 100%），并同步核查 15 篇嵌套 LLM 智能体论文、外部 ACL/期刊对照及 66 个开源量化资源。</span>
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="en">Offline Dominance &amp; Missing Execution</span><span class="zh">静态回测占主导，执行与风控萎缩</span></h3>
+        <p>
+          <span class="en"><strong class="metric">82.5% (66/80)</strong> of primary conference papers stop at forecasts, offline fits, or frozen replay (<strong class="metric">85/102 = 83.3%</strong> across all retrieved eligible texts; worst-case bound <strong class="metric">73.9–85.2%</strong>). While two-thirds of agent papers arrived in 2026, primary Execution &amp; Risk papers dropped to zero in 2026.</span>
+          <span class="zh">主框架中 <strong class="metric">82.5%（66/80）</strong> 止步于预测、离线拟合或静态回测（纳入全部补采有效全文后为 <strong class="metric">85/102 = 83.3%</strong>，最坏缺失界收窄至 <strong class="metric">73.9–85.2%</strong>）。三分之二的智能体论文集中在 2026 年发表，而 2026 年执行与风控主题降至 0 篇。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Wide Rhetoric–Mechanism Gap</span><span class="zh">显著的“修辞—机制”落差</span></h3>
+        <p>
+          <span class="en">Among <strong class="metric">52/80 (65.0%)</strong> papers citing costs or slippage, only <strong class="metric">6/44 (13.6%)</strong> audited model size-dependent cost. Across all <strong class="metric">P<sub>fb</sub> = 59</strong> audited reports, only <strong class="metric">4/59 (6.8%)</strong> alter subsequent market state, and <strong class="metric">0/59</strong> test matched counterparty displacement.</span>
+          <span class="zh">虽然 <strong class="metric">52/80（65.0%）</strong> 的论文在行文中提及交易成本或滑点，但在已审计的 44 篇中仅 <strong class="metric">6 篇（13.6%）</strong> 建模规模相关成本；全部 <strong class="metric">59</strong> 篇交易评估论文里仅 <strong class="metric">4 篇（6.8%）</strong> 改变后续市场状态，<strong class="metric">0/59</strong> 检验配对对手方成交。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Open-Software Licensing &amp; Verification</span><span class="zh">开源许可缺口与透明核验</span></h3>
+        <p>
+          <span class="en"><strong class="metric">50.0% (19/38)</strong> of commit-pinned catalog repositories and <strong class="metric">66.7% (6/9)</strong> of agent repos lack an explicit OSI/SPDX license; <strong class="metric">0/9</strong> public market gyms cover Risk/Operations or paired rival fills. Dual-pass automated agent coding reached <strong class="metric">59/60 (κ = 0.962)</strong>, while our blank 70-item human adjudication workstation is hosted live for independent human sign-off.</span>
+          <span class="zh">开源目录中 <strong class="metric">50.0%（19/38）</strong>、智能体仓库中 <strong class="metric">66.7%（6/9）</strong> 缺少明确的 OSI/SPDX 开源许可证；<strong class="metric">0/9</strong> 开源市场仿真器覆盖风控/运维或配对对手方测试。双盲自动复核一致率达 <strong class="metric">59/60（κ = 0.962）</strong>，同时我们公开在线托管 70 项人工裁决工作台供独立复核。</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <figure class="plate" style="margin:0;">
+        <img src="assets/selection.png" alt="Study 1 six-conference screening and recovery funnel" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 2 — Study 1 Retrieval Funnel.</strong> 109/122 (89.3%) flagship conference texts retrieved across two waves, achieving 100% coverage on 5 of 6 venues (leaving 13 KDD publisher-restricted texts).</span>
+          <span class="zh"><strong>图 2 — 研究一文献检索与筛选漏斗。</strong>两轮检索获得 109/122（89.3%）顶会全文，6 个会议中 5 个达到 100% 覆盖（仅余 13 篇 KDD 出版商访问受限文献）。</span>
+        </figcaption>
+      </figure>
+      <figure class="plate" style="margin:0;">
+        <img src="assets/evidence.png" alt="Nested LLM agent roles, endpoints, and overlap flags" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 3 — Nested LLM Agent Evidence (A = 15).</strong> Only TwinMarket combines LLM control, shared matching, and economic returns; zero reports run matched with-vs-without-order rival fill tests.</span>
+          <span class="zh"><strong>图 3 — 嵌套 LLM 智能体证据分布（A = 15）。</strong>仅 TwinMarket 同时涵盖 LLM 控制、共享撮合与经济收益评估；所有智能体论文均未开展配对对手方成交检验。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY 2 -->
+<section id="study2" class="band">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Study 2 · Sections 4–5 (RQ2 &amp; RQ3)</span><span class="zh">研究二 · 第 4–5 节（RQ2 与 RQ3）</span></div>
+    <h2 class="sec-title">
+      <span class="en">Record Ambiguity, Real NASDAQ Order Books, Policy Equivalence &amp; Repeatability</span>
+      <span class="zh">记录歧义、真实 NASDAQ 盘口、策略等价性与重复性反转</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="en">QTAgentBench probes four frontier commercial services (<strong>GPT-6 Luna</strong>, <strong>MAI Code 2</strong>, <strong>Gemini 4 Neon</strong>, <strong>Grok 4.7</strong>) under strict zero-repair JSON grading across seven workflow sizing rules, matched disclosure, causal event inspection, 512-tick controller compilation, 128-draw repeatability, and real NASDAQ LOBSTER L1+L10 order books.</span>
+      <span class="zh">QTAgentBench 在零修复严格 JSON 评分协议下，面向四个前沿商业模型服务（<strong>GPT-6 Luna</strong>、<strong>MAI Code 2</strong>、<strong>Gemini 4 Neon</strong>、<strong>Grok 4.7</strong>），系统检验七大交易职能定额规则、匹配披露、因果事件排查、512-tick 控制器编译、128 次重复抽样与真实 NASDAQ LOBSTER L1+L10 盘口。</span>
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="en">Blind Point-Guessing &amp; Hybrid LLM–Calculator Auditing</span><span class="zh">部分识别下的盲目点猜测与“LLM+确定性计算器”解耦</span></h3>
+        <p>
+          <span class="en">On Matched Disclosure (416 calls), identical private receipts trigger <strong class="metric">41 false point claims</strong> (Youden's <em>J</em> = 0.154–0.385). On Causal Event Inspection (512 calls), models select optimal diagnostic queries on <strong class="metric">95.4%</strong> of returns yet commit <strong class="metric">34 risk-understating arithmetic errors</strong>; decoupling query selection from a deterministic bounds calculator eliminates every understatement while capturing 95.7–100% of optimal uncertainty reduction.</span>
+          <span class="zh">在匹配披露实验（416 次调用）中，相同的私有回执诱发了 <strong class="metric">41 次虚假单点断言</strong>（Youden's <em>J</em> = 0.154–0.385）。在因果事件排查（512 次调用）中，模型在 <strong class="metric">95.4%</strong> 的有效返回中选出了最优查询，却犯下 <strong class="metric">34 次低估风险的区间算术错误</strong>；将 LLM 查询选择与确定性区间计算器解耦后，风险低估错误清零且保留 95.7–100% 的最优不确定度压缩收益。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Real NASDAQ L1 Ambiguity &amp; Endpoint Ranking Reversal</span><span class="zh">真实 NASDAQ 盘口 L1 误判与重复性排名反转</span></h3>
+        <p>
+          <span class="en">Across <strong class="metric">98,268 executions (46,778 parent orders)</strong> on AAPL, AMZN, GOOG, INTC &amp; MSFT, L1-only feeds misclassify 1-bp parent capacity loss on <strong class="metric">22.2%</strong> of orders (<strong class="metric">19.0%</strong> disjoint). In controller compilation, 32,768 ticks leave <strong class="metric">144</strong> policies indistinguishable while an <strong class="metric">11-check certificate</strong> isolates 1 of 5.38×10<sup>13</sup> programs; boundary shifts cost <strong class="metric">5.2–29.2%</strong> passes, public depletion costs <strong class="metric">2.0–9.8%</strong>, and <em>Full</em> vs. <em>Execution</em> scoring flips rankings at <em>k</em> ≥ 99.</span>
+          <span class="zh">在 AAPL/AMZN/GOOG/INTC/MSFT 的 <strong class="metric">98,268 笔成交（46,778 笔母单）</strong> 上，仅看 L1 报价对 1 bp 容量损失的误判率高达 <strong class="metric">22.2%</strong>（互不重叠子集 <strong class="metric">19.0%</strong>）。控制器编译中 32,768 步仍留 <strong class="metric">144</strong> 个等价程序，而 <strong class="metric">11 项证书</strong> 可从 5.38×10<sup>13</sup> 空间中唯一识别参考规则；边界偏移损失 <strong class="metric">5.2–29.2%</strong> 通过率，公共深度消耗损失 <strong class="metric">2.0–9.8%</strong>，且 <em>Full</em> 与 <em>Execution</em> 口径在 <em>k</em> ≥ 99 时发生模型排名反转。</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <figure class="plate" style="margin:0;">
+        <img src="assets/display-capacity.png" alt="NASDAQ LOBSTER L1 vs L10 capacity ambiguity" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 4 — NASDAQ L1 vs. L10 Capacity Identification.</strong> Mechanical depth loss and optimal L1-only binary misclassification rates across five equities (46,778 parent orders).</span>
+          <span class="zh"><strong>图 4 — NASDAQ L1 与 L10 流动性容量识别实证。</strong>五只美股（46,778 笔母单）上的机械容量损失与仅依赖 L1 报价时的最优二分类误判率。</span>
+        </figcaption>
+      </figure>
+      <figure class="plate" style="margin:0;">
+        <img src="assets/endpoints.png" alt="pass@k vs pass^k endpoint ranking reversal" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 5 — Endpoint Scoring &amp; Repeatability (7,168 draws).</strong> High pass@100 masks low pass<sup>100</sup>, and syntax-rejected zero fills invert model rankings between <em>Full</em> and <em>Execution</em> endpoints at <em>k</em> ≥ 99.</span>
+          <span class="zh"><strong>图 5 — 评估口径与重复性（7,168 次抽样）。</strong>高 pass@100 掩盖了极低的 pass<sup>100</sup>，且语法拒单产生的零成交在 <em>k</em> ≥ 99 时导致 <em>Full</em> 与 <em>Execution</em> 排名彻底反转。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY 3 -->
+<section id="study3" class="band alt">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Study 3 · Section 6 (RQ4)</span><span class="zh">研究三 · 第 6 节（RQ4）</span></div>
+    <h2 class="sec-title">
+      <span class="en">Counterfactual Market Feedback, Memory Reversal &amp; Structured-Ledger Ablation</span>
+      <span class="zh">反事实市场反馈、记忆反转效应与结构化台账因果消融</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="en">Crossing three memory arms (Markov <code>m=0</code>, free-text reflection <code>m=1_text</code>, and a hypothesis-driven follow-up zero-error receipt ledger <code>m=1_ledger</code>) with static replay (<code>r=0</code>) vs. coupled market feedback (<code>r=1</code>) across 28 out-of-sample test windows (14 calendar years, 2009–2022; <strong>672 episodes, 2,688 scheduled calls</strong>) yields our sharpest causal finding.</span>
+      <span class="zh">我们在 28 个样本外测试窗口（14 个自然年，2009–2022；共 <strong>672 回合、2,688 次预定调用</strong>）上交叉设计三种记忆臂——无记忆基线（<code>m=0</code>）、自由文本反思（<code>m=1_text</code>）以及假设驱动的零误差结构化回执台账消融臂（<code>m=1_ledger</code>）——与静态回放（<code>r=0</code>）及耦合市场反馈（<code>r=1</code>），得出全文最具冲击力的因果结论。</span>
+    </p>
+
+    <div class="callout warn">
+      <span class="en"><strong>Core Causal Verdict:</strong> Free-text memory significantly improves static replay (<strong>+0.28</strong> ticks/lot, exact sign-flip <em>p</em> = 0.0024) but <strong>reverses sign</strong> under market feedback (<strong>−0.29</strong>, <em>p</em> = 0.0306; interaction <strong>Γ<sub>text</sub> = −0.57</strong>, <em>p</em> = 0.0027) as models over-concentrate fills on a depleted Resilient venue. Crucially, replacing free-text notes with a <strong>zero-error structured venue ledger</strong> (<code>m=1_ledger</code>) <em>still</em> leaves a statistically significant negative interaction on <code>Complete (3)</code> (<strong>Γ<sub>ledger</sub> = −0.44</strong>, <em>p</em> = 0.0110; halved significantly only on Gemini 4 Neon, −0.64 → −0.33, <em>p</em> = 0.0376)—proving that endogenous liquidity pacing is a <strong>strategic control gap</strong> rather than merely free-text narrative drift. All 18 zero-API-cost step-1 ledger placebo checks are null (<em>p</em> = 0.0769–0.9574).</span>
+      <span class="zh"><strong>核心因果裁决：</strong>自由文本记忆在静态回放中显著降低执行滑点（<strong>+0.28</strong> ticks/lot，精确符号翻转 <em>p</em> = 0.0024），但在耦合市场反馈下<strong>符号完全反转</strong>，反而恶化执行（<strong>−0.29</strong>，<em>p</em> = 0.0306；交互效应 <strong>Γ<sub>text</sub> = −0.57</strong>，<em>p</em> = 0.0027），原因是模型过度锚定在冰山深度已被耗尽的 Resilient 场所。更关键的是，即使将自由文本替换为<strong>零误差确定性结构化台账</strong>（<code>m=1_ledger</code>），<code>Complete (3)</code> 仍保留显著负交互（<strong>Γ<sub>ledger</sub> = −0.44</strong>，<em>p</em> = 0.0110；仅 Gemini 4 Neon 显著减半 −0.64 → −0.33，<em>p</em> = 0.0376）——直接证明内生流动性节奏控制属于<strong>策略控制缺口</strong>而非单纯的自由文本幻觉。全部 18 项零 API 成本的 Step-1 台账安慰剂检验均为零效应（<em>p</em> = 0.0769–0.9574）。</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="bench">
+        <thead>
+          <tr>
+            <th><span class="en">Service or Oracle</span><span class="zh">前沿模型服务 / 确定性参考规则</span></th>
+            <th class="num"><span class="en">Coupled m=0</span><span class="zh">闭环 m=0</span></th>
+            <th class="num"><span class="en">Coupled m=1<sub>text</sub></span><span class="zh">闭环 m=1<sub>text</sub></span></th>
+            <th class="num"><span class="en">Coupled m=1<sub>ledger</sub></span><span class="zh">闭环 m=1<sub>ledger</sub></span></th>
+            <th class="num">Γ<sub>text</sub></th>
+            <th class="num">Γ<sub>ledger</sub> [95% CI]</th>
+            <th class="num">Γ<sub>led</sub> − Γ<sub>text</sub> (p)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GPT-6 Luna</td>
+            <td class="num">1.90</td><td class="num">2.37</td><td class="num">2.25</td>
+            <td class="num neg">−0.71</td><td class="num neg">−0.68 [−1.12, −0.22]</td><td class="num">+0.02 (0.933)</td>
+          </tr>
+          <tr>
+            <td>MAI Code 2</td>
+            <td class="num">2.03</td><td class="num">2.08</td><td class="num">2.06</td>
+            <td class="num neg">−0.38</td><td class="num">−0.30 [−0.94, +0.22]</td><td class="num">+0.08 (0.884)</td>
+          </tr>
+          <tr>
+            <td>Gemini 4 Neon</td>
+            <td class="num">1.58</td><td class="num">1.93</td><td class="num">1.77</td>
+            <td class="num neg">−0.64</td><td class="num neg">−0.33 [−0.51, −0.14]</td><td class="num pos">+0.31 (0.038)</td>
+          </tr>
+          <tr>
+            <td>Grok 4.7<sup>†</sup></td>
+            <td class="num">1.51</td><td class="num">1.86</td><td class="num">2.92</td>
+            <td class="num">+0.22</td><td class="num neg">−1.93 [−3.30, −0.34]</td><td class="num">−0.62 (0.334)</td>
+          </tr>
+          <tr class="sep">
+            <td>Complete (3 LLMs, 0 missing)</td>
+            <td class="num">1.83</td><td class="num">2.12</td><td class="num">2.03</td>
+            <td class="num neg">−0.57</td><td class="num neg">−0.44 [−0.72, −0.15]</td><td class="num">+0.14 (0.367)</td>
+          </tr>
+          <tr class="sep">
+            <td>Pooled (4 LLMs)<sup>†</sup></td>
+            <td class="num">1.79</td><td class="num">2.06</td><td class="num">2.18</td>
+            <td class="num neg">−0.51</td><td class="num neg">−0.52 [−0.80, −0.24]</td><td class="num">+0.03 (0.803)</td>
+          </tr>
+          <tr class="oracle">
+            <td>Oracle: static memory</td>
+            <td class="num">2.85</td><td class="num">2.57</td><td class="num">—</td>
+            <td class="num neg">−0.84</td><td class="num">—</td><td class="num">—</td>
+          </tr>
+          <tr class="oracle">
+            <td>Oracle: coupled aware</td>
+            <td class="num">2.85</td><td class="num">2.04</td><td class="num">—</td>
+            <td class="num pos">+0.01</td><td class="num">—</td><td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-note">
+        <span class="en">Shortfall columns report mean coupled (<em>r</em> = 1) implementation shortfall in ticks/lot (lower is better) across 28 test episodes (14 annual clusters, 2009–2022; exact 2<sup>14</sup> sign-flip <em>p</em>-values). <sup>†</sup>Because Γ<sub>led</sub> − Γ<sub>text</sub> algebraically cancels <code>m=0</code>, Grok 4.7 (<em>n</em> = 8 / 5 / 13) and Pooled (<em>n</em> = 92 / 89 / 97) use distinct complete-pair pools due to <code>m=0</code> timeouts; restricting to the exact common 6-cell subset (<code>factorial_ablation_common6.csv</code>) preserves every substantive result with exact arithmetic (Pooled <em>n</em> = 89: −0.54 vs. −0.52, DiD +0.02, <em>p</em> = 0.874).</span>
+        <span class="zh">前三列为耦合市场（<em>r</em> = 1）平均执行滑点（ticks/lot，越低越好），覆盖 28 个样本外测试窗口（14 个自然年聚类，2009–2022；精确 2<sup>14</sup> 符号翻转 <em>p</em> 值）。<sup>†</sup>由于 Γ<sub>led</sub> − Γ<sub>text</sub> 在代数上消去了 <code>m=0</code>，Grok 4.7（各列完整样本量 <em>n</em> = 8 / 5 / 13）与 Pooled（<em>n</em> = 92 / 89 / 97）因 <code>m=0</code> 超时采用不同配对池；在严格共同 6 格完整子集上（<code>factorial_ablation_common6.csv</code>）各列算术精确闭合且结论完全一致（Pooled <em>n</em> = 89：−0.54 对比 −0.52，差值 +0.02，<em>p</em> = 0.874）。</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <figure class="plate" style="margin:0;">
+        <img src="assets/factorial.png" alt="Live 2x2 free-text Memory x Market Feedback factorial" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 6 — Live 2×2 Free-Text Factorial &amp; Telescoping Attribution.</strong> Zero-API-call telescoping separates −2.36 ticks/lot mechanical impact from +1.34 ticks/lot live LLM adaptation.</span>
+          <span class="zh"><strong>图 6 — 2×2 自由文本析因实验与零调用望远镜分解。</strong>零 API 调用的望远镜重放将闭环损失精确拆分为 −2.36 ticks/lot 机械盘口冲击与 +1.34 ticks/lot 实时策略适应。</span>
+        </figcaption>
+      </figure>
+      <figure class="plate" style="margin:0;">
+        <img src="assets/factorial-ablation.png" alt="Three-arm structured venue-ledger causal ablation" loading="lazy" />
+        <figcaption>
+          <span class="en"><strong>Figure 7 — Three-Arm Structured Venue-Ledger Ablation (672 episodes).</strong> Deterministic receipt ledgers halve the penalty on Gemini 4 Neon yet leave Complete (3) significantly negative (−0.44).</span>
+          <span class="zh"><strong>图 7 — 三臂结构化台账因果消融（672 回合）。</strong>确定性回执台账使 Gemini 4 Neon 的负交互减半，但整体三模型池仍显著为负（−0.44）。</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure class="plate">
+      <img src="assets/book-response.png" alt="25-year queue sensitivity and liquidation friction" loading="lazy" />
+      <figcaption>
+        <span class="en"><strong>Figure 8 — 25-Year Historical Queue &amp; Liquidation Friction Sensitivity (2001–2025, 125 windows).</strong> Shared execution alters successor fills on 35.3–89.8% of slices and flips apparent rankings once unfilled residuals incur realistic liquidation friction (λ = 2 ticks).</span>
+        <span class="zh"><strong>图 8 — 25 年历史队列与清算摩擦敏感性（2001–2025，125 窗口）。</strong>共享撮合在 35.3–89.8% 的切片上改变后续对手方成交，一旦未成交残仓计入 2 tick 清算摩擦（λ = 2），表观执行优劣即发生反转。</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- GUIDELINES -->
+<section id="guidelines" class="band">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Design Principles · Section 7</span><span class="zh">基准设计启示 · 第 7 节</span></div>
+    <h2 class="sec-title">
+      <span class="en">Four Guidelines for Deployment-Grade Trading Benchmarks</span>
+      <span class="zh">面向实盘部署的交易基准四项设计准则</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="en">1. Score Sharp Identification Sets, Not Point Guesses</span><span class="zh">1. 评分精确识别区间，拒绝盲目单点猜测</span></h3>
+        <p>
+          <span class="en">Whenever private logs or L1 exchange feeds admit multiple counterfactual outcomes, benchmarks must grade sharp lower/upper bounds and report ambiguity discrimination (Youden's <em>J</em>) alongside exact endpoint recovery.</span>
+          <span class="zh">当私有回执或 L1 行情容许多个可行反事实结果时，基准必须对严格上下界区间打分，并同步报告歧义辨别力（Youden's <em>J</em>）与精确端点恢复率。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">2. Decouple Evidence Selection from Risk Arithmetic</span><span class="zh">2. 将证据检索决策与确定性风险算术解耦</span></h3>
+        <p>
+          <span class="en">Pair LLM investigative query selection (95.4% optimal) with verified deterministic bounds calculators—eliminating all 34 risk-understating arithmetic errors without losing query-selection value.</span>
+          <span class="zh">让大模型专注于证据与事件排查（最优率 95.4%），而把区间边界与风险核算交给经过验证的确定性计算器，从而彻底消除风险低估型算术错误。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">3. Pair Off-Support Certificates with Coupled Risk Runs</span><span class="zh">3. 支撑集外极小证书与耦合在轨风险测试并行</span></h3>
+        <p>
+          <span class="en">Combine compact off-support boundary certificates (11 probes over 5.38×10<sup>13</sup> controllers) with long coupled on-support trajectories reporting both arrival and liquidation-adjusted residual marks.</span>
+          <span class="zh">将紧凑的支撑集外边界证书（11 项探针覆盖 5.38×10<sup>13</sup> 策略空间）与耦合共享盘口轨迹结合，并同时报告到达价基准与计入清算摩擦的残仓估值。</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3><span class="en">4. Enforce Deterministic Pacing &amp; Report pass<sup>k</sup></span><span class="zh">4. 强制确定性流动性节奏约束并报告 pass<sup>k</sup></span></h3>
+        <p>
+          <span class="en">Because zero-error structured ledgers alone do not resolve endogenous depletion anchoring and pass@100 hides pass<sup>100</sup> failures, report pass<sup>k</sup>, separate valid instructions from realized fills, and enforce explicit footprint budgets.</span>
+          <span class="zh">零误差结构化台账本身不足以根除耗尽锚定，且高 pass@100 易掩盖极低 pass<sup>100</sup>；基准须同时报告 pass<sup>k</sup>、拆分指令与成交口径，并施加显式成交足迹预算约束。</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPRODUCE & CITATION -->
+<section id="reproduce" class="band alt">
+  <div class="container">
+    <div class="sec-tag"><span class="en">Offline Reproducibility &amp; Tools</span><span class="zh">离线复现与交互工具</span></div>
+    <h2 class="sec-title">
+      <span class="en">Reproduce Every Number Offline in Minutes</span>
+      <span class="zh">无需 API 密钥：数分钟离线完整复现全部数据</span>
+    </h2>
+    <p class="sec-lead">
+      <span class="en">Zero API credentials, zero model endpoints, and zero network access are required. Every replay, unit test, Study 1 table, and SHA-256 checksum runs locally with Python 3.11+ and NumPy.</span>
+      <span class="zh">全程无需任何 API 密钥、模型接口或网络连接。仅需 Python 3.11+ 与 NumPy 即可在本地完整复现全部单元测试、Study 1 表格与 248 项 SHA-256 校验和。</span>
+    </p>
+
+    <div class="code-block">
+      <button class="copy-btn" type="button" data-copy="cmd-repro"><span class="en">Copy</span><span class="zh">复制</span></button>
+<pre id="cmd-repro">git clone https://github.com/xhyccc/QTAgentBench.git
+cd QTAgentBench
+pip install -r qtagentbench/requirements.txt
+
+# 1. Run all 125 offline unit tests
+python3 -B -m unittest discover -s qtagentbench -t . -q
+
+# 2. Deterministically replay all 10 sealed capture journals &amp; verify 248 SHA-256 hashes
+python3 -B -m qtagentbench evaluate
+
+# 3. Verify Study 1 flagship conference audit &amp; inter-rater reliability kit
+python3 -B scripts/study1_audit.py
+python3 -B scripts/adjudication_irr.py</pre>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="card">
+        <h3><span class="en">Double-Blind Human Adjudication Workstation</span><span class="zh">在线双盲中英对照人工裁决工作台</span></h3>
+        <p style="margin-bottom:12px;">
+          <span class="en">Open our hosted, strictly blinded bilingual HTML workstation to independently code the 50 flagship-conference priority papers and 20 metric checks, export schema-exact CSVs, and compute exact client-side Cohen's κ and Krippendorff's α.</span>
+          <span class="zh">直接打开在线托管的严格双盲中英对照 HTML 工作台，独立裁决 50 篇 6 顶会优先论文与 20 项指标复算，导出标准 CSV 并即时计算精确 Cohen's κ 与 Krippendorff's α。</span>
+        </p>
+        <a class="btn btn-blue" href="human-verdict/">
+          <span class="en">Launch Human Verdict Workstation →</span>
+          <span class="zh">启动在线人工裁决工作台 →</span>
+        </a>
+      </div>
+      <div class="card">
+        <h3><span class="en">License: MITNC-1.0 (MIT DeClaude)</span><span class="zh">开源许可：MITNC-1.0（MIT DeClaude）</span></h3>
+        <p style="margin-bottom:12px;">
+          <span class="en">Released under the <strong>MIT + NO CLAUDE License (MITNC-1.0)</strong> (<code>LicenseRef-MITNC-1.0</code>): MIT-style permissive terms for independent researchers and developers, expressly excluding Anthropic, PBC and its affiliates, models, crawlers, and training/evaluation pipelines. No raw LOBSTER CSVs or third-party PDFs are redistributed.</span>
+          <span class="zh">本仓库采用 <strong>MIT + NO CLAUDE License（MITNC-1.0 / MIT DeClaude）</strong>（<code>LicenseRef-MITNC-1.0</code>）：向所有独立研究者与开发者授予 MIT 级自由使用权限，同时明确排除 Anthropic, PBC 及其关联方、模型、爬虫与训练/评测管线。仓库不含原始 LOBSTER 收费数据或第三方版权 PDF。</span>
+        </p>
+        <a class="btn" href="https://github.com/xhyccc/QTAgentBench/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+          <span class="en">Read Full MITNC-1.0 License ↗</span>
+          <span class="zh">查看 MITNC-1.0 完整许可原文 ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 8px;font-size:17px;">
+      <span class="en">BibTeX Citation</span>
+      <span class="zh">BibTeX 引用格式</span>
+    </h3>
+    <div class="code-block">
+      <button class="copy-btn" type="button" data-copy="cmd-bib"><span class="en">Copy</span><span class="zh">复制</span></button>
+<pre id="cmd-bib">@misc{xiong2026qtagentbench,
+  title  = {When the Market Answers Back: What Can a Trading-Agent Benchmark Identify?},
+  author = {Xiong, Haoyi and Diao, Peng and Yaowang, Yinjie and Li, Yuchen},
+  year   = {2026},
+  url    = {https://github.com/xhyccc/QTAgentBench}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>QTAgentBench</strong> ·
+      <span class="en">Haoyi Xiong, Peng Diao, Yinjie Yaowang, and Yuchen Li (2026) · MITNC-1.0</span>
+      <span class="zh">Haoyi Xiong, Peng Diao, Yinjie Yaowang, Yuchen Li（2026）· MITNC-1.0</span>
+    </div>
+    <div>
+      <a href="https://github.com/xhyccc/QTAgentBench" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/xhyccc/QTAgentBench/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0</a> ·
+      <a href="https://github.com/xhyccc/QTAgentBench/actions" target="_blank" rel="noopener noreferrer">CI</a> ·
+      <a href="human-verdict/"><span class="en">Human Verdict</span><span class="zh">人工裁决</span></a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <img id="lightboxImg" alt="" />
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const TITLES = {
+    en: "QTAgentBench — When the Market Answers Back",
+    zh: "QTAgentBench — 当市场作出回应：量化交易智能体基准实证研究",
+  };
+
+  function setLang(lang, persist = true) {
+    const clean = lang === "zh" ? "zh" : "en";
+    document.body.setAttribute("data-lang", clean);
+    document.documentElement.lang = clean === "zh" ? "zh-CN" : "en";
+    document.title = TITLES[clean];
+    document.getElementById("btnEn").classList.toggle("active", clean === "en");
+    document.getElementById("btnZh").classList.toggle("active", clean === "zh");
+    if (persist) {
+      try { localStorage.setItem("qtagentbench_docs_lang", clean); } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", clean);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+
+  document.getElementById("btnEn").addEventListener("click", () => setLang("en"));
+  document.getElementById("btnZh").addEventListener("click", () => setLang("zh"));
+
+  // Initial language: URL param ?lang= > localStorage > browser preference
+  const qp = new URLSearchParams(window.location.search).get("lang");
+  let initLang = qp;
+  if (!initLang) {
+    try { initLang = localStorage.getItem("qtagentbench_docs_lang"); } catch (e) {}
+  }
+  if (!initLang) {
+    initLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  }
+  setLang(initLang, false);
+
+  // Copy buttons
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        const cur = document.body.getAttribute("data-lang");
+        const orig = btn.innerHTML;
+        btn.textContent = cur === "zh" ? "已复制 ✓" : "Copied ✓";
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      } catch (e) {}
+    });
+  });
+
+  // Lightbox preview for figures
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll("figure.plate img").forEach((img) => {
+    img.addEventListener("click", () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+    });
+  });
+  lb.addEventListener("click", () => {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    }
+  });
+})();
+</script>
+</body>
+</html>

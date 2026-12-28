@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>独立人工裁决工作台 / Independent Human Adjudication Workstation — QTAgentBench</title>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f7;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --border: #d0d7de;
+  --accent: #0969da;
+  --accent-soft: #ddf4ff;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --bad: #cf222e;
+  --bad-soft: #ffebe9;
+  --purple: #6639ba;
+  --purple-soft: #fbefff;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(31,35,40,.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 14px;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 20px;
+}
+.head-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border: 1px solid rgba(102,57,186,.2);
+}
+.brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.reviewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.reviewer-bar label {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.reviewer-bar input {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  background: var(--surface);
+}
+.reviewer-bar input.req-empty {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  border-top: 1px solid var(--surface-alt);
+  padding-top: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button, .file-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+button:hover, .file-btn:hover { background: var(--surface-alt); }
+button.primary { background: var(--ok); color: #fff; border-color: var(--ok); }
+button.primary:hover { filter: brightness(0.95); }
+button.blue { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.blue:hover { filter: brightness(0.95); }
+button.danger { color: var(--bad); border-color: rgba(207,34,46,.35); }
+.file-btn input[type="file"] { display: none; }
+
+.blind-banner {
+  background: var(--warn-soft);
+  border-bottom: 1px solid #e6d18a;
+  color: #5c3d00;
+  padding: 7px 20px;
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+main { max-width: 1440px; margin: 0 auto; padding: 16px 20px 40px; }
+.hidden { display: none !important; }
+
+/* Tab 1 layout */
+.split {
+  display: grid;
+  grid-template-columns: 376px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .split { grid-template-columns: 1fr; }
+}
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.side-controls {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: grid;
+  gap: 8px;
+}
+.side-controls input, .side-controls select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12.2px;
+  background: var(--surface);
+}
+.filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.progress-wrap { font-size: 12px; color: var(--muted); }
+.progress-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: #dde3ea;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.progress-fill { height: 100%; background: var(--ok); transition: width .2s; }
+.paper-list {
+  max-height: calc(100vh - 280px);
+  min-height: 360px;
+  overflow-y: auto;
+}
+.paper-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--surface-alt);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+}
+.paper-item:hover { background: #f8fafc; }
+.paper-item.selected {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding-left: 9px;
+}
+.paper-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.rec-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); }
+.pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-todo { background: var(--surface-alt); color: var(--muted); }
+.pill-part { background: var(--warn-soft); color: var(--warn); }
+.pill-done { background: var(--ok-soft); color: var(--ok); }
+.paper-item-title {
+  font-size: 12.8px;
+  font-weight: 500;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.paper-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.meta-chip {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 600;
+}
+.paper-header h2 { margin: 4px 0 6px; font-size: 17px; line-height: 1.35; }
+.authors { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.link-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.link-btn {
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.link-btn.pdf { background: var(--accent); color: #fff; }
+details.abstract-box, details.rubric-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fbfcfd;
+  font-size: 12.8px;
+}
+details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+
+.section-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: #fcfdff;
+}
+.section-card h3 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.section-hint { font-size: 11.8px; color: var(--muted); font-weight: 400; line-height: 1.4; }
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
+.field {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+.field label {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.field .en-title {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.field .sub {
+  display: block;
+  font-size: 11.2px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.field .sub-en {
+  display: block;
+  font-size: 11px;
+  color: #6e7781;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.en-line {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.bi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rubric-box ul { margin: 8px 0 2px; padding-left: 18px; }
+.rubric-box li { margin-bottom: 8px; }
+.rubric-en { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.opt-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.opt-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 500;
+}
+.opt-btn:hover { border-color: var(--accent); }
+.opt-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.opt-btn.active[data-val="positive"],
+.opt-btn.active[data-val="yes"],
+.opt-btn.active[data-val="included"] { background: var(--ok); border-color: var(--ok); }
+.opt-btn.active[data-val="unclear"] { background: var(--warn); border-color: var(--warn); }
+.opt-btn.active[data-val="text_excluded"] { background: var(--bad); border-color: var(--bad); }
+
+.text-input, textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Tab 2 metrics table */
+.metrics-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #fcfdff;
+}
+.metric-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.metric-card h4 { margin: 0; font-size: 14px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--purple); }
+.metric-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Tab 3 IRR & consensus */
+.irr-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.drop-box {
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  background: var(--bg);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+.stat-card .k { font-size: 12px; color: var(--muted); }
+.stat-card .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+table.data-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  margin-top: 10px;
+}
+table.data-tbl th, table.data-tbl td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-alt); font-weight: 700; }
+.code-box {
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #1f2328;
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-top">
+    <div class="brand">
+      <h1>
+        <span>独立人工裁决工作台 / Independent Human Adjudication Workstation</span>
+        <span class="badge">双盲 · 完全离线 / DOUBLE-BLIND · OFFLINE</span>
+      </h1>
+      <p>《When the Market Answers Back》Study 1 人工独立复核（50 篇顶会论文 + 20 项指标复算） · Study 1 Human Verification (50 Flagship Conference Reports + 20 Computational Checks)</p>
+    </div>
+    <div class="reviewer-bar">
+      <label>评审员代号 / Reviewer Code:
+        <input id="reviewerCode" type="text" placeholder="H1 / RaterA" style="width:128px" />
+      </label>
+      <label>日期 / Date:
+        <input id="reviewDate" type="date" style="width:138px" />
+      </label>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab-group">
+      <button class="tab-btn active" data-tab="papers" type="button">
+        1. 顶会论文裁决 / Papers (50) <span id="tabPapersCount"></span>
+      </button>
+      <button class="tab-btn" data-tab="metrics" type="button">
+        2. 指标复算 / Metric Checks (20) <span id="tabMetricsCount"></span>
+      </button>
+      <button class="tab-btn" data-tab="irr" type="button">
+        3. 双人一致性 / Dual-Rater IRR (κ / α)
+      </button>
+    </div>
+    <div class="actions">
+      <label class="file-btn">
+        <span>导入 CSV / Import CSV</span>
+        <input id="importCsvInput" type="file" accept=".csv" />
+      </label>
+      <button id="exportPapersBtn" class="primary" type="button">导出论文 CSV / Export Papers</button>
+      <button id="exportMetricsBtn" class="blue" type="button">导出指标 CSV / Export Metrics</button>
+      <button id="clearStorageBtn" class="danger" type="button">清空草稿 / Reset Draft</button>
+    </div>
+  </div>
+</header>
+
+<div class="blind-banner">
+  <div>
+    <strong>双盲隔离声明：</strong>本界面不含任何 AI 预填标签、论文统计结果或抽样分层标签。两位人类研究者请使用不同代号独立完成裁决，再于标签页 3 比对。<br />
+    <strong>Blinding Protocol:</strong> Zero prior AI labels, paper tables, or strata are shown. Two independent human raters should work under separate reviewer codes before comparing CSVs in Tab 3.
+  </div>
+  <span id="saveStatus" style="font-weight:600;align-self:center"></span>
+</div>
+
+<main>
+  <!-- TAB 1: 50 PRIORITY CONFERENCE PAPERS -->
+  <section id="panel-papers">
+    <div class="split">
+      <aside class="sidebar">
+        <div class="side-controls">
+          <input id="searchInput" type="search" placeholder="搜索编号、标题、会议、作者 / Search ID, title, venue, author..." />
+          <div class="filter-row">
+            <select id="statusFilter">
+              <option value="all">全部状态 / All Status</option>
+              <option value="todo">未开始 / Uncoded</option>
+              <option value="partial">进行中 / In Progress</option>
+              <option value="done">已完成 / Done (14/14)</option>
+            </select>
+            <select id="venueFilter">
+              <option value="all">全部会议 / All Venues</option>
+              <option value="AAAI">AAAI</option>
+              <option value="ICLR">ICLR</option>
+              <option value="ICML">ICML</option>
+              <option value="IJCAI">IJCAI</option>
+              <option value="KDD">KDD</option>
+              <option value="NeurIPS">NeurIPS</option>
+            </select>
+          </div>
+          <div class="progress-wrap">
+            <div style="display:flex;justify-content:space-between">
+              <span id="papersProgressText">已完成 0 / 50 · 0 / 50 done</span>
+              <span id="papersPctText">0%</span>
+            </div>
+            <div class="progress-bar"><div id="papersProgressFill" class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div id="paperList" class="paper-list"></div>
+      </aside>
+
+      <div class="detail" id="paperDetail"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 20 METRIC RECOMPUTATION CHECKS -->
+  <section id="panel-metrics" class="hidden">
+    <div class="metrics-wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:17px">独立计算指标复算核查（20 项） / Computational Recomputation Audit (20 Independent Checks)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:12.6px">
+            请在不查阅论文结果表的前提下，直接基于 <code>qtagentbench/results/</code> 原始数据独立复算以下 20 项指标并填写结果、单位、分母、脚本与差异。<br />
+            Recompute each check independently from raw inputs under <code>qtagentbench/results/</code> without consulting paper tables. Record result, unit, denominator, script, and any discrepancy.
+          </p>
+        </div>
+        <div style="min-width:220px">
+          <div class="progress-wrap">
+            <div style="display:flex;justify-content:space-between">
+              <span id="metricsProgressText">已完成 0 / 20 · 0 / 20 done</span>
+              <span id="metricsPctText">0%</span>
+            </div>
+            <div class="progress-bar"><div id="metricsProgressFill" class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="metricsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DUAL-RATER IRR & CONSENSUS -->
+  <section id="panel-irr" class="hidden">
+    <div class="irr-wrap">
+      <h2 style="margin:0 0 6px;font-size:17px">双人标注一致性计算与分歧仲裁 / Dual-Rater Inter-Rater Reliability (Cohen's κ &amp; Krippendorff's α)</h2>
+      <p style="margin:0;color:var(--muted);font-size:12.8px">
+        上传两位独立评审员导出的 <code>conference_priority_*.csv</code>，本地即时计算精确名义 Cohen's κ 与 Krippendorff's α（与 <code>adjudication_irr.py</code> 数学完全一致），逐项核对分歧并生成回写论文 Table 3 的离线命令。<br />
+        Upload two independently exported <code>conference_priority_*.csv</code> files from Rater A and Rater B to compute exact unweighted nominal Cohen's κ and Krippendorff's α locally, inspect disagreements side by side, and copy the CLI command to regenerate Table 3.
+      </p>
+      <div class="upload-grid">
+        <div class="drop-box">
+          <strong>评审员 A CSV / Rater A CSV</strong>
+          <div id="raterAStatus" style="font-size:12px;color:var(--muted);margin:6px 0">未加载文件 / No file loaded</div>
+          <label class="file-btn"><span>选择 CSV / Choose CSV...</span><input id="raterAFile" type="file" accept=".csv" /></label>
+        </div>
+        <div class="drop-box">
+          <strong>评审员 B CSV / Rater B CSV</strong>
+          <div id="raterBStatus" style="font-size:12px;color:var(--muted);margin:6px 0">未加载文件 / No file loaded</div>
+          <label class="file-btn"><span>选择 CSV / Choose CSV...</span><input id="raterBFile" type="file" accept=".csv" /></label>
+        </div>
+      </div>
+      <div id="irrOutput"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script id="blinded-payload" type="application/json">{"schema_version": "qtagentbench-human-verdict-v1", "priority_columns": ["record", "stratum", "title", "year", "venue", "publication", "eligibility", "step", "form", "endpoint", "quantity_changes_unit_cost_or_fill", "later_market_state", "matched_other_execution", "llm_control", "shared_matching", "economic_return", "matched_other_fill", "capital_verified", "net_cash_pnl_verified", "page_locators", "reviewer_code", "review_date"], "metrics_columns": ["check", "inputs", "task", "independent_result", "unit", "denominator", "method_or_script", "discrepancy", "reviewer_code", "review_date"], "papers": [{"record": "P023", "stratum": "stratified_conference_sample", "title": "Market-GAN: Adding Control to Financial Market Data Generation with Semantic Context", "year": "2024", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v38i14.29531", "pdf_url": "https://arxiv.org/pdf/2309.07708", "authors": "Haochong Xia; Shuo Sun; Xinrun Wang; Bo An", "doi": "10.1609/aaai.v38i14.29531", "pages": "9", "abstract": "Financial simulators play an important role in enhancing forecasting accuracy, managing risks, and fostering strategic financial decision-making. Despite the development of financial market simulation methodologies, existing frameworks often struggle with adapting to specialized simulation context. We pinpoint the challenges as i) current financial datasets do not contain context labels; ii) current techniques are not designed to generate financial data with context as control, which demands greater precision compared to other modalities; iii) the inherent difficulties in generating context-aligned, high-fidelity data given the non-stationary, noisy nature of financial data. To address these challenges, our contributions are: i) we proposed the Contextual Market Dataset with market dynamics, stock ticker, and history state as context, leveraging a market dynamics modeling method that combines linear regression and clustering to extract market dynamics; ii) we present Market-GAN, a novel architecture incorporating a Generative Adversarial Networks (GAN) for the controllable generation with context, an autoencoder for learning low-dimension features, and supervisors for knowledge transfer; iii) we introduce a two-stage training scheme to ensure that Market-GAN captures the intrinsic market distribution with multiple objectives. In the pertaining stage, with the use of the autoencoder and supervisors, we prepare the generator with a better initialization for the adversarial training stage. We propose a set of holistic evaluation metrics that consider alignment, fidelity, data usability on downstream tasks, and market facts. We evaluate Market-GAN with the Dow Jones Industrial Average data from 2000 to 2023 and showcase superior performance in comparison to 4 state-of-the-art time-series generative models."}, {"record": "P031", "stratum": "non_offline_X", "title": "EarnHFT: Efficient Hierarchical Reinforcement Learning for High Frequency Trading", "year": "2024", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v38i13.29384", "pdf_url": "https://arxiv.org/pdf/2309.12891", "authors": "Molei Qin; Shuo Sun; Wentao Zhang; Haochong Xia; Xinrun Wang; Bo An", "doi": "10.1609/aaai.v38i13.29384", "pages": "14", "abstract": "High-frequency trading (HFT) is using computer algorithms to make trading decisions in short time scales (e.g., second-level), which is widely used in the Cryptocurrency (Crypto) market, (e.g., Bitcoin). Reinforcement learning (RL) in financial research has shown stellar performance on many quantitative trading tasks. However, most methods focus on low-frequency trading, e.g., day-level, which cannot be directly applied to HFT because of two challenges. First, RL for HFT involves dealing with extremely long trajectories (e.g., 2.4 million steps per month), which is hard to optimize and evaluate. Second, the dramatic price fluctuations and market trend changes of Crypto make existing algorithms fail to maintain satisfactory performances. To tackle these challenges, we propose an Efficient hieArchical Reinforcement learNing method for High Frequency Trading (EarnHFT), a novel three-stage hierarchical RL framework for HFT. In stage I, we compute a Q-teacher, i.e., the optimal action value based on dynamic programming, for enhancing the performance and training efficiency of second level RL agents. In stage II, we construct a pool of diverse RL agents for different market trends, distinguished by return rates, where hundreds of RL agents are trained with different preferences of return rates and only a tiny fraction of them will be selected into the pool based on their profitability. In stage III, we train a minute-level router which dynamically picks a second-level agent from the pool to achieve stable performance across different markets. Through extensive experiments in various market trends on Crypto markets in a high-fidelity simulation trading environment, we demonstrate that EarnHFT significantly outperforms 6 state-of-art baselines in 6 popular financial criteria, exceeding the runner-up by 30% in profitability."}, {"record": "P033", "stratum": "stratified_conference_sample", "title": "MASTER: Market-Guided Stock Transformer for Stock Price Forecasting", "year": "2024", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v38i1.27767", "pdf_url": "https://arxiv.org/pdf/2312.15235", "authors": "Tong Li; Zhaoyang Liu; Yanyan Shen; Xue Wang; Haokun Chen; Sen Huang", "doi": "10.1609/aaai.v38i1.27767", "pages": "9", "abstract": "Stock price forecasting has remained an extremely challenging problem for many decades due to the high volatility of the stock market. Recent efforts have been devoted to modeling complex stock correlations toward joint stock price forecasting. Existing works share a common neural architecture that learns temporal patterns from individual stock series and then mixes up temporal representations to establish stock correlations. However, they only consider time-aligned stock correlations stemming from all the input stock features, which suffer from two limitations. First, stock correlations often occur momentarily and in a cross-time manner. Second, the feature effectiveness is dynamic with market variation, which affects both the stock sequential patterns and their correlations. To address the limitations, this paper introduces MASTER, a MArkert-guided Stock TransformER, which models the momentary and cross-time stock correlation and leverages market information for automatic feature selection. MASTER elegantly tackles the complex stock correlation by alternatively engaging in intra-stock and inter-stock information aggregation. Experiments show the superiority of MASTER compared with previous works and visualize the captured realistic stock correlation to provide valuable insights."}, {"record": "P034", "stratum": "stratified_conference_sample", "title": "From GARCH to Neural Network for Volatility Forecast", "year": "2024", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v38i15.29643", "pdf_url": "https://arxiv.org/pdf/2402.06642", "authors": "Pengfei Zhao; Haoren Zhu; Wilfred Ng; Dik Lun Lee", "doi": "10.1609/aaai.v38i15.29643", "pages": "9", "abstract": "Volatility, as a measure of uncertainty, plays a crucial role in numerous financial activities such as risk management. The Econometrics and Machine Learning communities have developed two distinct approaches for financial volatility forecasting: the stochastic approach and the neural network (NN) approach. Despite their individual strengths, these methodologies have conventionally evolved in separate research trajectories with little interaction between them. This study endeavors to bridge this gap by establishing an equivalence relationship between models of the GARCH family and their corresponding NN counterparts. With the equivalence relationship established, we introduce an innovative approach, named GARCH-NN, for constructing NN-based volatility models. It obtains the NN counterparts of GARCH models and integrates them as components into an established NN architecture, thereby seamlessly infusing volatility stylized facts (SFs) inherent in the GARCH models into the neural network. We develop the GARCH-LSTM model to showcase the power of GARCH-NN approach. Experiment results validate that amalgamating the NN counterparts of the GARCH family models into established NN models leads to enhanced outcomes compared to employing the stochastic and NN models in isolation."}, {"record": "P036", "stratum": "stratified_conference_sample", "title": "MDGNN: Multi-Relational Dynamic Graph Neural Network for Comprehensive and Dynamic Stock Investment Prediction", "year": "2024", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v38i13.29381", "pdf_url": "https://arxiv.org/pdf/2402.06633", "authors": "Hao Qian; Hongting Zhou; Qian Zhao; Hao Chen; Hongxiang Yao; Jingwei Wang; Ziqi Liu; Fei Yu; Zhiqiang Zhang; Jun Zhou", "doi": "10.1609/aaai.v38i13.29381", "pages": "9", "abstract": "The stock market is a crucial component of the financial system, but predicting the movement of stock prices is challenging due to the dynamic and intricate relations arising from various aspects such as economic indicators, financial reports, global news, and investor sentiment. Traditional sequential methods and graph-based models have been applied in stock movement prediction, but they have limitations in capturing the multifaceted and temporal influences in stock price movements. To address these challenges, the Multi-relational Dynamic Graph Neural Network (MDGNN) framework is proposed, which utilizes a discrete dynamic graph to comprehensively capture multifaceted relations among stocks and their evolution over time. The representation generated from the graph offers a complete perspective on the interrelationships among stocks and associated entities. Additionally, the power of the Transformer structure is leveraged to encode the temporal evolution of multiplex relations, providing a dynamic and effective approach to predicting stock investment. Further, our proposed MDGNN framework achieves the best performance in public datasets compared with the state-of-the-art stock investment methods."}, {"record": "P054", "stratum": "stratified_conference_sample", "title": "FactorGCL: A Hypergraph-Based Factor Model with Temporal Residual Contrastive Learning for Stock Returns Prediction", "year": "2025", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v39i1.31993", "pdf_url": "https://arxiv.org/pdf/2502.05218", "authors": "Yitong Duan; Weiran Wang; Jian Li", "doi": "10.1609/aaai.v39i1.31993", "pages": "9", "abstract": "As a fundamental method in economics and finance, the factor model has been extensively utilized in quantitative investment. In recent years, there has been a paradigm shift from traditional linear models with expert-designed factors to more flexible nonlinear machine learning-based models with data-driven factors, aiming to enhance the effectiveness of these factor models. However, due to the low signal-to-noise ratio in market data, mining effective factors in data-driven models remains challenging. In this work, we propose a hypergraph-based factor model with temporal residual contrastive learning (FactorGCL) that employs a hypergraph structure to better capture high-order nonlinear relationships among stock returns and factors. To mine hidden factors that supplement human-designed prior factors for predicting stock returns, we design a cascading residual hypergraph architecture, in which the hidden factors are extracted from the residual information after removing the influence of prior factors. Additionally, we propose a temporal residual contrastive learning method to guide the extraction of effective and comprehensive hidden factors by contrasting stock-specific residual information over different time periods. Our extensive experiments on real stock market data demonstrate that FactorGCL not only outperforms existing state-of-the-art methods but also mines effective hidden factors for predicting stock returns."}, {"record": "P062", "stratum": "recovered_v3_audit", "title": "Adaptive Market Making with Inventory Constraints via Online Learning", "year": "2025", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v39i20.35492", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/35492/37647", "authors": "Shan Xue; Ye Du; Liang Jie Xu", "doi": "10.1609/aaai.v39i20.35492", "pages": "9", "abstract": "A market maker is a specialist who provides liquidity by continuously offering bid and ask quotes for a financial asset. The market maker’s objective is to maximize profit while avoiding the accumulation of a large position in the asset to control inventory risk. To achieve model-free results, online learning has been applied to design market-making strategies that make no assumptions on the dynamics of the limit order book and asset price. However, existing work primarily focuses on profit rather than inventory risk. To address this limitation, this paper develops market-making strategies with inventory constraints within the online learning framework. To manage inventory risk, we propose two classes of market-making strategies with fixed bid-ask spreads that serve as reference strategies. Each reference strategy can ensure that the inventory remains under control, which enables the online learning algorithms designed for each class of reference strategies to satisfy inventory constraints. Different from the standard online learning model where the gain in each period is assumed to lie within a fixed bounded interval, the gain in our model depends on a state variable (i.e., the inventory size). Thus, a key challenge in analyzing the regret bounds is to bound the difference between the gains of any two reference strategies, which becomes significantly more complicated compared with scenarios without inventory constraints. By tackling these difficulties, we show that these algorithms achieve low regrets. Experimental results illustrate the superior performance of our algorithms in inventory risk control."}, {"record": "P064", "stratum": "stratified_conference_sample", "title": "Logic-Q: Improving Deep Reinforcement Learning-based Quantitative Trading via Program Sketch-based Tuning", "year": "2025", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v39i17.34045", "pdf_url": "https://arxiv.org/pdf/2310.05551", "authors": "Zhiming Li; Junzhe Jiang; Yushi Cao; Aixin Cui; Bozhi Wu; Bo Li; Yang Liu; Danny Dongning Sun", "doi": "10.1609/aaai.v39i17.34045", "pages": "9", "abstract": "Deep reinforcement learning (DRL) has revolutionized quantitative trading (Q-trading) by achieving decent performance without significant human expert knowledge. Despite its achievements, we observe that the current state-of-the-art DRL models are still ineffective in identifying the market trends, causing them to miss good trading opportunity or suffer from large drawdowns when encountering market crashes. To address this limitation, a natural approach is to incorporate human expert knowledge in identifying market trends. Whereas, such knowledge is abstract and hard to be quantified. In order to effectively leverage abstract human expert knowledge, in this paper, we propose a universal logic-guided deep reinforcement learning framework for Q-trading, called Logic-Q. In particular, Logic-Q adopts the program synthesis by sketching paradigm and introduces a logic-guided model design that leverages a lightweight, plug-and-play market trend-aware program sketch to determine the market trend and correspondingly adjusts the DRL policy in a post-hoc manner. Extensive evaluations of two popular quantitative trading tasks demonstrate that Logic-Q can significantly improve the performance of previous state-of-the-art DRL trading strategies."}, {"record": "P066", "stratum": "non_offline_A", "title": "AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors", "year": "2025", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v39i12.33365", "pdf_url": "https://arxiv.org/pdf/2406.18394", "authors": "Hao Shi; Weili Song; Xinting Zhang; Jiahe Shi; Cuicui Luo; Xiang Ao; Hamid R. Arian; Luis Seco", "doi": "10.1609/aaai.v39i12.33365", "pages": "10", "abstract": "The complexity of financial data, characterized by its variability and low signal-to-noise ratio, necessitates advanced methods in quantitative investment that prioritize both performance and interpretability. Transitioning from early manual extraction to genetic programming, the most advanced approach in the alpha factor mining domain currently employs reinforcement learning to mine a set of combination factors with fixed weights. However, the performance of resultant alpha factors exhibits inconsistency, and the inflexibility of fixed factor weights proves insufficient in adapting to the dynamic nature of financial markets. To address this issue, this paper proposes a two-stage formulaic alpha generating framework AlphaForge, for alpha factor mining and factor combination. This framework employs a generative-predictive neural network to generate factors, leveraging the robust spatial exploration capabilities inherent in deep learning while concurrently preserving diversity. The combination model within the framework incorporates the temporal performance of factors for selection and dynamically adjusts the weights assigned to each component alpha factor. Experiments conducted on real-world datasets demonstrate that our proposed model outperforms contemporary benchmarks in formulaic alpha factor mining. Furthermore, our model exhibits a notable enhancement in portfolio returns within the realm of quantitative investment and real money investment."}, {"record": "P069", "stratum": "stratified_conference_sample", "title": "Langevin Multiplicative Weights Update with Applications in Polynomial Portfolio Management", "year": "2025", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v39i11.33220", "pdf_url": "https://arxiv.org/pdf/2502.19210", "authors": "Yi Feng; Xiao Wang; Tian Xie", "doi": "10.1609/aaai.v39i11.33220", "pages": "25", "abstract": "We consider nonconvex optimization problem over simplex, and more generally, a product of simplices. We provide an algorithm, Langevin Multiplicative Weights Update (LMWU) for solving global optimization problems by adding a noise scaling with the non-Euclidean geometry in the simplex. Non-convex optimization has been extensively studied by machine learning community due to its application in various scenarios such as neural network approximation and finding Nash equilibrium. Despite recent progresses on provable guarantee of escaping and avoiding saddle point (convergence to local minima) and global convergence of Langevin gradient based method without constraints, the global optimization with constraints is less studied. We show that LMWU algorithm is provably convergent to interior global minima with a non-asymptotic convergence analysis. We verify the efficiency of the proposed algorithm in real data set from polynomial portfolio management, where optimization of a highly non-linear objective function plays a crucial role."}, {"record": "P083", "stratum": "non_offline_I", "title": "Controllable Financial Market Generation with Diffusion Guided Meta Agent", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i1.37009", "pdf_url": "https://arxiv.org/pdf/2408.12991", "authors": "Yu-Hao Huang; Chang Xu; Yang Liu; Weiqing Liu; Wu-Jun Li; Jiang Bian", "doi": "10.1609/aaai.v40i1.37009", "pages": "14", "abstract": "Generative modeling has transformed many fields, such as language and visual modeling, while its application in financial markets remains under-explored. As the minimal unit within a financial market is an order, order-flow modeling represents a fundamental generative financial task. However, current approaches often yield unsatisfactory fidelity in generating order flow, and their generation lacks controllability, thereby limiting their practical applications. In this paper, we formulate the challenge of controllable financial market generation, and propose a Diffusion Guided Meta Agent (DigMA) model to address it. Specifically, we employ a conditional diffusion model to capture the dynamics of the market state represented by time-evolving distribution parameters of the mid-price return rate and the order arrival rate, and we define a meta agent with financial economic priors to generate orders from the corresponding distributions. Extensive experimental results show that DigMA achieves superior controllability and generation fidelity. Moreover, we validate its effectiveness as a generative environment for downstream high-frequency trading tasks and its computational efficiency."}, {"record": "P090", "stratum": "recovered_v3_agent", "title": "Navigating the Alpha Jungle: An LLM-Powered MCTS Framework for Formulaic Alpha Factor Mining", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i2.37069", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/37069/41031", "authors": "Yu Shi; Yitong Duan; Jian Li", "doi": "10.1609/aaai.v40i2.37069", "pages": "9", "abstract": "Alpha factor mining is pivotal in quantitative investment for identifying predictive signals from complex financial data. While traditional formulaic alpha mining relies on human expertise, contemporary automated methods, such as those based on genetic programming or reinforcement learning, often struggle with search inefficiency or yield alpha factors that are difficult to interpret. This paper introduces a novel framework that integrates Large Language Models (LLMs) with Monte Carlo Tree Search (MCTS) to overcome these limitations. Our framework leverages the LLM's instruction-following and reasoning capability to iteratively generate and refine symbolic alpha formulas within an MCTS-driven exploration. A key innovation is the guidance of MCTS exploration by rich, quantitative feedback from financial backtesting of each candidate factor, enabling efficient navigation of the vast search space. Furthermore, a frequent subtree avoidance mechanism is introduced to enhance search diversity and prevent formulaic homogenization, further improving performance. Experimental results on real-world stock market data demonstrate that our LLM-based framework outperforms existing methods by mining alphas with superior predictive accuracy and trading performance. The resulting formulas are also more amenable to human interpretation, establishing a more effective and efficient paradigm for formulaic alpha mining."}, {"record": "P092", "stratum": "stratified_conference_sample", "title": "MARS: A Meta-Adaptive Reinforcement Learning Framework for Risk-Aware Multi-Agent Portfolio Management", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i24.39095", "pdf_url": "https://arxiv.org/pdf/2508.01173", "authors": "Jiayi Chen; Jing Li; Guiling Wang", "doi": "10.1609/aaai.v40i24.39095", "pages": "8", "abstract": "Reinforcement Learning (RL) has shown significant promise in automated portfolio management; however, effectively balancing risk and return remains a central challenge, as many models fail to adapt to dynamically changing market conditions. We propose Meta-controlled Agents for a Risk-aware System (MARS), a novel framework addressing this through a multi-agent, risk-aware approach. MARS replaces monolithic models with a Heterogeneous Agent Ensemble, where each agent’s unique risk profile is enforced by a Safety-Critic network to span behaviors from capital preservation to aggressive growth. A high-level Meta-Adaptive Controller (MAC) dynamically orchestrates this ensemble, shifting reliance between conservative and aggressive agents to minimize drawdown during downturns while seizing opportunities in bull markets. This two-tiered structure leverages behavioral diversity rather than explicit feature engineering to ensure a disciplined portfolio robust across market regimes. Experiments on major international indexes confirm that our framework significantly reduces maximum drawdown and volatility while maintaining competitive returns."}, {"record": "P093", "stratum": "recovered_v3_audit", "title": "ArchetypeTrader: Reinforcement Learning for Selecting and Refining Learnable Strategic Archetypes in Quantitative Trading", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i34.40166", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/40166/44127", "authors": "Chuqiao Zong; Molei Qin; Haochong Xia; Bo An", "doi": "10.1609/aaai.v40i34.40166", "pages": "8", "abstract": "Quantitative trading using mathematical models and automated execution to generate trading decisions has been widely applied acorss financial markets. Recently, reinforcement learning (RL) has emerged as a promising approach for developing profitable trading strategies, especially in highly volatile markets like cryptocurrency. However, existing RL methods for cryptocurrency trading face two critical drawbacks: 1) Prior RL algorithms segment markets using handcrafted indicators (e.g., trend or volatility) to train specialized sub-policies. However, these coarse labels oversimplify market dynamics into rigid categories, biasing policies toward obvious patterns like trend-following and neglecting nuanced but lucrative opportunities. 2) Current RL methods fail to systematically use demonstration data. While some approaches ignore demonstrations altogether, others rely on “optimal” yet overly granular trajectories or human-crafted strategies, both of which can overwhelm learning and introduce significant bias, resulting in high variance and significant profit losses. To address these problems, we propose ArchetypeTrader, a novel reinforcement learning framework that automatically selects and refines data-driven trading archetypes distilled from demonstrations. The framework operates in three phases: 1) We use dynamic programming (DP) to generate representative expert trajectories and train a vector-quantized encoder-decoder architecture to distill these demonstrations into discrete, reusable strategic archetypes through self-supervised learning, capturing nuanced market-behavior patterns without human heuristics. 2) We then train an RL agent to select contextually appropriate archetypes from the learned codebook and reconstruct action sequences for the upcoming horizons, effectively performing demonstration-guided strategy reuse. 3) We finally train a policy adapter that leverages hindsight-informed rewards to dynamically refine the archetype actions based on real-time market observations and performance, enabling more fine-grained decision-making and yielding profitable and robust trading strategies. Extensive experiments on four popular cryptocurrency trading pairs demonstrate that ArchetypeTrader significantly outperforms state-of-the-art approaches in both profit generation and risk management."}, {"record": "P099", "stratum": "recovered_v3_audit", "title": "PortfolioPilot: An Agentic Platform for Financial Portfolio Management Algorithm Development and Evaluation", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i48.42396", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/42396/46357", "authors": "Jared Chan Xu Yang; Haokai Ma; Yunshan Ma", "doi": "10.1609/aaai.v40i48.42396", "pages": "3", "abstract": "Developing new portfolio-management algorithms typically demands substantial programming effort, limiting rapid experimentation and excluding finance professionals without coding skills. Current robo-advisory tools offer pre-built but rigid strategies, restricting customization and experimentation. We introduce PortfolioPilot, an open-source, agentic platform that enables users to generate bespoke portfolio through natural-language descriptions. Leveraging the Anthropic Claude API, PortfolioPilot dynamically synthesizes executable TypeScript algorithms that run in the frontend with security validation. The system integrates real-time backtesting with historical market data, classical optimization algorithms (Markowitz, LSTM, ARIMA), and interactive performance visualizations."}, {"record": "P105", "stratum": "recovered_v3_audit", "title": "An Interactive Simulation Framework by Ensemble Imitation Learning Agents for Training Robust Trading Policies", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i47.41493", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/41493/45454", "authors": "Julian Zhong-Nan Zhang; Yang Yu", "doi": "10.1609/aaai.v40i47.41493", "pages": "8", "abstract": "The reliable deployment of reinforcement learning (RL) for real-world algorithmic trading is critically hindered by the ``simulation-to-reality gap.'' Standard industry backtesting on static historical data ignores market impact—the feedback loop where an agent's trades influence price dynamics—leading to strategies that are fragile and untrustworthy in live markets. To solve this significant problem, we present a novel and emerging application of AI: a framework for building an interactive, responsive market simulator. Our system first uses imitation learning (IL) to automatically train an ensemble of agents, each learning a distinct trading strategy from a different historical market regime (e.g., bull, bear). This creates a data-driven proxy for a diverse population of real-world traders. We then deploy an innovative Action Synthesis Network to synthesize the actions of this ensemble, generating a realistic, synthetic price trajectory that endogenously models the market's reaction to trades. This interactive environment is then used to train a final RL policy. We evaluate our system on NASDAQ-100 (QQQ) data, and the results demonstrate strong potential for deployment. The RL policy trained in our responsive simulator achieves significantly more robust performance, exhibiting superior downside protection during market downturns compared to various traditional baselines. This application provides a scalable and technically sound methodology for building more realistic training environments, presenting a clear path toward the development and eventual deployment of more resilient and effective algorithmic trading strategies."}, {"record": "P107", "stratum": "recovered_v3_audit", "title": "Market-Aware Event Timeline Summarization: Integrating Price Signals to Improve Financial News Understanding", "year": "2026", "venue": "AAAI", "publication": "https://doi.org/10.1609/aaai.v40i48.42370", "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/42370/46331", "authors": "Heesoo Park; Sujin Park; Dongjun Lee", "doi": "10.1609/aaai.v40i48.42370", "pages": "3", "abstract": "We present a practical system that supports in-depth analysis of cryptocurrency markets through timeline-based event detection and contextual summarization. Our framework processes continuous news streams, identifies price-relevant events, and organizes them into semantic timelines with concise background summaries generated by large language models (LLMs). This design allows traders and analysts to retrospectively explore events alongside price charts, facilitating a deeper understanding of how news developments relate to market fluctuations. By transforming unstructured news data into structured insights, the system provides a valuable tool for market analysis, risk evaluation, and behavioral studies in volatile trading environments."}, {"record": "P138", "stratum": "stratified_conference_sample", "title": "Contrastive Learning and Reward Smoothing for Deep Portfolio Management", "year": "2023", "venue": "IJCAI", "publication": "https://ijcai.org/proceedings/2023/441", "pdf_url": "https://ijcai.org/proceedings/2023/0441.pdf", "authors": "Yun-Hsuan Lien , Yuan-Kui Li , Yu-Shuen Wang", "doi": "", "pages": "9", "abstract": ""}, {"record": "P140", "stratum": "unmarked_possible", "title": "Spotlight News Driven Quantitative Trading Based on Trajectory Optimization", "year": "2023", "venue": "IJCAI", "publication": "https://ijcai.org/proceedings/2023/548", "pdf_url": "https://ijcai.org/proceedings/2023/0548.pdf", "authors": "Mengyuan Yang , Mengying Zhu , Qianqiao Liang , Xiaolin Zheng , MengHan Wang", "doi": "", "pages": "10", "abstract": ""}, {"record": "P141", "stratum": "non_offline_X", "title": "Towards Generalizable Reinforcement Learning for Trade Execution", "year": "2023", "venue": "IJCAI", "publication": "https://ijcai.org/proceedings/2023/553", "pdf_url": "https://ijcai.org/proceedings/2023/0553.pdf", "authors": "Chuheng Zhang , Yitong Duan , Xiaoyu Chen , Jianyu Chen , Jian Li , Li Zhao", "doi": "", "pages": "9", "abstract": ""}, {"record": "P148", "stratum": "recovered_v3_audit", "title": "FreQuant: A Reinforcement-Learning based Adaptive Portfolio Optimization with Multi-frequency Decomposition", "year": "2024", "venue": "KDD", "publication": "https://doi.org/10.1145/3637528.3671668", "pdf_url": "https://jihyeong-jeon.github.io/resources/24KDD_FreQuant.pdf", "authors": "Jihyeong Jeon; Jiwon Park; Chanhee Park; U Kang", "doi": "10.1145/3637528.3671668", "pages": "11", "abstract": ""}, {"record": "P152", "stratum": "nested_agent", "title": "A Multimodal Foundation Agent for Financial Trading: Tool-Augmented, Diversified, and Generalist", "year": "2024", "venue": "KDD", "publication": "https://doi.org/10.1145/3637528.3671801", "pdf_url": "https://arxiv.org/pdf/2402.18485", "authors": "Wentao Zhang; Lingxuan Zhao; Haochong Xia; Shuo Sun; Jiaze Sun; Molei Qin; Xinyi Li; Yuqing Zhao; Yilei Zhao; Xinyu Cai; Longtao Zheng; Xinrun Wang; Bo An", "doi": "10.1145/3637528.3671801", "pages": "43", "abstract": ""}, {"record": "P155", "stratum": "stratified_conference_sample", "title": "Autonomous Sparse Mean-CVaR Portfolio Optimization", "year": "2024", "venue": "ICML", "publication": "https://proceedings.mlr.press/v235/lin24w.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/lin24w/lin24w.pdf", "authors": "Yizun Lin, Yangyu Zhang, Zhao-Rong Lai, Cheng Li", "doi": "", "pages": "17", "abstract": ""}, {"record": "P158", "stratum": "nested_agent", "title": "FinBen: A Holistic Financial Benchmark for Large Language Models", "year": "2024", "venue": "NeurIPS", "publication": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/adb1d9fa8be4576d28703b396b82ba1b-Abstract-Datasets_and_Benchmarks_Track.html", "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/adb1d9fa8be4576d28703b396b82ba1b-Paper-Datasets_and_Benchmarks_Track.pdf", "authors": "Xie, Qianqian; Han, Weiguang; Chen, Zhengyu; Xiang, Ruoyu; Zhang, Xiao; He, Yueru; Xiao, Mengxi; Li, Dong; Dai, Yongfu; Feng, Duanyu; Xu, Yijing; Kang, Haoqiang; Kuang, Ziyan; Yuan, Chenhan; Yang, Kailai; Luo, Zheheng; Zhang, Tianlin; Liu, Zhiwei; Xiong, Guojun; Deng, Zhiyang; Jiang, Yuechen; Yao, Zhiyuan; Li, Haohang; Yu, Yangyang; Hu, Gang; Huang, Jiajia; Liu, Xiao-Yang; Lopez-Lira, Alejandro; Wang, Benyou; Lai, Yanzhao; Wang, Hao; Peng, Min; Ananiadou, Sophia; Huang, Jimin", "doi": "", "pages": "28", "abstract": ""}, {"record": "P161", "stratum": "nested_agent", "title": "FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making", "year": "2024", "venue": "NeurIPS", "publication": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html", "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/f7ae4fe91d96f50abc2211f09b6a7e49-Paper-Conference.pdf", "authors": "Yu, Yangyang; Yao, Zhiyuan; Li, Haohang; Deng, Zhiyang; Jiang, Yuechen; Cao, Yupeng; Chen, Zhi; Suchow, Jordan W.; Cui, Zhenyu; Liu, Rong; Xu, Zhaozhuo; Zhang, Denghui; Subbalakshmi, Koduvayur; Xiong, Guojun; He, Yueru; Huang, Jimin; Li, Dong; Xie, Qianqian", "doi": "", "pages": "36", "abstract": ""}, {"record": "P164", "stratum": "non_offline_X", "title": "IMM: An Imitative Reinforcement Learning Approach with Predictive Representation Learning for Automatic Market Making", "year": "2024", "venue": "IJCAI", "publication": "https://ijcai.org/proceedings/2024/663", "pdf_url": "https://ijcai.org/proceedings/2024/0663.pdf", "authors": "Hui Niu , Siyuan Li , Jiahao Zheng , Zhouchi Lin , Bo An , Jian Li , Jian Guo", "doi": "", "pages": "9", "abstract": ""}, {"record": "P172", "stratum": "nested_agent", "title": "AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay", "year": "2025", "venue": "KDD", "publication": "https://doi.org/10.1145/3711896.3736838", "pdf_url": "https://arxiv.org/pdf/2502.16789", "authors": "Ziyi Tang; Zechuan Chen; Jiarui Yang; Jiayao Mai; Yongsen Zheng; Keze Wang; Jinrui Chen; Liang Lin", "doi": "10.1145/3711896.3736838", "pages": "10", "abstract": ""}, {"record": "P183", "stratum": "stratified_conference_sample", "title": "LOB-Bench: Benchmarking Generative AI for Finance - an Application to Limit Order Book Data", "year": "2025", "venue": "ICML", "publication": "https://proceedings.mlr.press/v267/nagy25a.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nagy25a/nagy25a.pdf", "authors": "Peer Nagy, Sascha Yves Frey, Kang Li, Bidipta Sarkar, Svitlana Vyetrenko, Stefan Zohren, Ani Calinescu, Jakob Nicolaus Foerster", "doi": "", "pages": "24", "abstract": ""}, {"record": "P184", "stratum": "stratified_conference_sample", "title": "AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning", "year": "2025", "venue": "ICML", "publication": "https://proceedings.mlr.press/v267/zhu25ag.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhu25ag/zhu25ag.pdf", "authors": "Zhoufan Zhu, Ke Zhu", "doi": "", "pages": "17", "abstract": ""}, {"record": "P195", "stratum": "non_offline_I", "title": "MarS: a Financial Market Simulation Engine Powered by Generative Foundation Model", "year": "2025", "venue": "ICLR", "publication": "https://iclr.cc/virtual/2025/poster/29246", "pdf_url": "https://arxiv.org/pdf/2409.07486", "authors": "", "doi": "", "pages": "36", "abstract": ""}, {"record": "P205", "stratum": "non_offline_X", "title": "FineFT: Efficient and Risk-Aware Ensemble Reinforcement Learning for Futures Trading", "year": "2026", "venue": "KDD", "publication": "https://doi.org/10.1145/3770854.3780187", "pdf_url": "https://arxiv.org/pdf/2512.23773", "authors": "Molei Qin; Xinyu Cai; Yewen Li; Haochong Xia; Chuqiao Zong; Shuo Sun; Xinrun Wang; Bo An", "doi": "10.1145/3770854.3780187", "pages": "28", "abstract": ""}, {"record": "P213", "stratum": "nested_agent", "title": "FactorMiner: A Self-Evolving Agent with Skills and Experience Memory for Financial Alpha Discovery", "year": "2026", "venue": "KDD", "publication": "https://doi.org/10.1145/3770855.3818978", "pdf_url": "https://arxiv.org/pdf/2602.14670", "authors": "Yanlong Wang; Jian Xu; Hongkang Zhang; Shao-Lun Huang; Danny Dongning Sun; Xiao-Ping Zhang", "doi": "10.1145/3770855.3818978", "pages": "12", "abstract": ""}, {"record": "P217", "stratum": "nested_agent", "title": "BacktestBench: Benchmarking Large Language Models for Automated Quantitative Strategy Backtesting", "year": "2026", "venue": "KDD", "publication": "https://doi.org/10.1145/3770855.3817460", "pdf_url": "https://arxiv.org/pdf/2605.17937", "authors": "Zhensheng Wang; Wenmian Yang; Qingtai Wu; Lequan Ma; Yiquan Zhang; Weijia Jia", "doi": "10.1145/3770855.3817460", "pages": "25", "abstract": ""}, {"record": "P221", "stratum": "nested_agent", "title": "FinWorld: An All-in-One Open-Source Platform for End-to-End Financial AI Research and Deployment", "year": "2026", "venue": "KDD", "publication": "https://doi.org/10.1145/3770854.3785689", "pdf_url": "https://arxiv.org/pdf/2508.02292", "authors": "Wentao Zhang; Yilei Zhao; Chuqiao Zong; Xinrun Wang; Bo An", "doi": "10.1145/3770854.3785689", "pages": "30", "abstract": ""}, {"record": "P223", "stratum": "recovered_v3_audit", "title": "Reinforcement Learning with Scenario-Context Rollout in Portfolio Management", "year": "2026", "venue": "KDD", "publication": "https://doi.org/10.1145/3770855.3817999", "pdf_url": "https://arxiv.org/pdf/2602.24037.pdf", "authors": "Vanya Priscillia Bendatu; Yao Lu", "doi": "10.1145/3770855.3817999", "pages": "13", "abstract": ""}, {"record": "P225", "stratum": "nested_agent", "title": "BizFinBench.v2: Towards Reliable LLMs in Finance via Real-User Data and Offline/Online Bilingual Evaluation", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/guo26ah.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/guo26ah/guo26ah.pdf", "authors": "Xin Guo, Rongjunchen Zhang, Guilong Lu, Xuntao Guo, Jia Shuai, Zhi Yang, Liwen Zhang", "doi": "", "pages": "35", "abstract": ""}, {"record": "P226", "stratum": "nested_agent", "title": "Towards Professional-Grade Financial Agents: Benchmarking, Tooling, and Structured Reasoning", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/huang26ap.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26ap/huang26ap.pdf", "authors": "Cheng Huang, Jinghua Piao, Ranran Wang, Yong Li", "doi": "", "pages": "20", "abstract": ""}, {"record": "P227", "stratum": "stratified_conference_sample", "title": "Signature-Informed Transformer for Asset Allocation", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/hwang26j.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hwang26j/hwang26j.pdf", "authors": "Yoontae Hwang, Stefan Zohren", "doi": "", "pages": "24", "abstract": ""}, {"record": "P228", "stratum": "nested_agent", "title": "Global Merger-Arbitrage Forecasting with Language Models", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/jajal26a.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/jajal26a/jajal26a.pdf", "authors": "Hinal Jajal, Michał Mucha, Charles Sweat, Chris Pulman, Charlie Flanagan, Peter Anderson", "doi": "", "pages": "25", "abstract": ""}, {"record": "P229", "stratum": "stratified_conference_sample", "title": "Decision-focused Sparse Tangent Portfolio Optimization", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/jeon26a.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/jeon26a/jeon26a.pdf", "authors": "Haeun Jeon, Seunghoon Choi, Hyunglip Bae, Yongjae Lee, Woo Chang Kim", "doi": "", "pages": "18", "abstract": ""}, {"record": "P233", "stratum": "nested_agent", "title": "MarketSim: Simulating Stock Markets with Large-Scale Generative Agents", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/piao26b.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/piao26b/piao26b.pdf", "authors": "Jinghua Piao, Zhentao Liu, Cheng Huang, Jiarui Huang, Songwei Li, Ranran Wang, Yong Li", "doi": "", "pages": "318", "abstract": ""}, {"record": "P234", "stratum": "stratified_conference_sample", "title": "The Label Horizon Paradox: Rethinking Supervision Targets in Financial Forecasting", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/song26l.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/song26l/song26l.pdf", "authors": "Chen-Hui Song, Shuoling Liu, Liyuan Chen", "doi": "", "pages": "30", "abstract": ""}, {"record": "P237", "stratum": "stratified_conference_sample", "title": "A Linearly Convergent Proximal Subgradient Algorithm for Sparse Portfolio Optimization with Transaction Cost", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/yao26s.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yao26s/yao26s.pdf", "authors": "Xiaoting Yao, Na Zhang", "doi": "", "pages": "24", "abstract": ""}, {"record": "P238", "stratum": "stratified_conference_sample", "title": "Position: Evaluating LLMs in Finance Requires Explicit Bias Consideration", "year": "2026", "venue": "ICML", "publication": "https://proceedings.mlr.press/v306/kong26i.html", "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kong26i/kong26i.pdf", "authors": "Yaxuan Kong, Hoyoung Lee, Yoontae Hwang, Alejandro Lopez-Lira, Bradford Levy, Dhagash Mehta, Qingsong Wen, Chanyeol Choi, Yongjae Lee, Stefan Zohren", "doi": "", "pages": "22", "abstract": ""}, {"record": "P249", "stratum": "nested_agent", "title": "AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining", "year": "2026", "venue": "ICLR", "publication": "https://iclr.cc/virtual/2026/poster/10008434", "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4f3820576130a8f796ddbf204c841487-Paper-Conference.pdf", "authors": "", "doi": "", "pages": "60", "abstract": ""}, {"record": "P251", "stratum": "stratified_conference_sample", "title": "Reasoning on Time-Series for Financial Technical Analysis", "year": "2026", "venue": "ICLR", "publication": "https://iclr.cc/virtual/2026/poster/10009653", "pdf_url": "https://arxiv.org/pdf/2511.08616", "authors": "", "doi": "", "pages": "21", "abstract": ""}, {"record": "P252", "stratum": "nested_agent", "title": "Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading", "year": "2026", "venue": "ICLR", "publication": "https://iclr.cc/virtual/2026/poster/10009501", "pdf_url": "https://arxiv.org/pdf/2510.04787", "authors": "", "doi": "", "pages": "17", "abstract": ""}, {"record": "P255", "stratum": "nested_agent", "title": "AlphaAgentEvo: Evolution-Oriented Alpha Mining via Self-Evolving Agentic Reinforcement Learning", "year": "2026", "venue": "ICLR", "publication": "https://iclr.cc/virtual/2026/poster/10007685", "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/741aab8b41a2987867acc9939ad50383-Paper-Conference.pdf", "authors": "", "doi": "", "pages": "21", "abstract": ""}, {"record": "P259", "stratum": "non_offline_X", "title": "Robust Reinforcement Learning in Finance: Modeling Market Impact with Elliptic Uncertainty Sets", "year": "2025", "venue": "NeurIPS", "publication": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3c129892b4f9c8326aba665425a470c5-Abstract-Conference.html", "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/3c129892b4f9c8326aba665425a470c5-Paper-Conference.pdf", "authors": "Ma, Shaocong; Huang, Heng", "doi": "", "pages": "41", "abstract": ""}, {"record": "P261", "stratum": "nested_agent", "title": "TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets", "year": "2025", "venue": "NeurIPS", "publication": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bf234ecf83cd77bc5b77a24ba9338b0-Abstract-Conference.html", "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/5bf234ecf83cd77bc5b77a24ba9338b0-Paper-Conference.pdf", "authors": "YANG, Yuzhe; Zhang, Yifei; Wu, Minghao; Zhang, Kaidi; Zhang, Yunmiao; Yu, Honghai; Hu, Yan; Wang, Benyou", "doi": "", "pages": "51", "abstract": ""}], "metrics": [{"check": "Paired window construction", "check_zh": "配对历史窗口构建", "inputs": "../data/stress_design.json, ../stress.py, ../stress_controls.py", "task": "Reconstruct all candidate windows, feasible routes, shortcut failures and reference rival differences without looking at model outcomes.", "task_zh": "在不查看模型输出的前提下，独立重构全部候选历史窗口、可行路由方案、快捷策略失败情况以及基线对手方成交差异。"}, {"check": "Market calibration", "check_zh": "市场状态与基线校准", "inputs": "../data/stream_design.json, ../stream.py", "task": "Recompute development-only Desk service and check that both the selection and sensitivity bands exclude floors and ceilings.", "task_zh": "独立复算仅在开发集（2003–2008）上的 Desk 参考控制器通过率，并核验筛选区间与敏感性区间均未触及 0% 或 100% 天花板/地板。"}, {"check": "Limit book", "check_zh": "限价订单簿 FIFO 撮合", "inputs": "book", "task": "Independently match FIFO queues and revalue residuals; resample whole paired years.", "task_zh": "独立执行先入先出（FIFO）订单簿撮合与残余仓位重估，并在完整配对自然年层面做重抽样统计。"}, {"check": "Scenario handoff", "check_zh": "场景指令交接与成交核算", "inputs": "high-k/prefix.jsonl, high-k/trials.jsonl, orders-20261221/trials.jsonl", "task": "Derive valid notices, sizes, splits, post-shock fills, rescue costs and rival loss from the raw records.", "task_zh": "直接从原始 JSONL 日志推导有效指令通知、下单手数、多场所拆分、冲击后成交量、补救成本及对手方损失。"}, {"check": "Paired scenario reliability", "check_zh": "配对场景可靠性分解", "inputs": "high-k/prefix.jsonl, high-k/trials.jsonl, orders-20261221/trials.jsonl", "task": "Check both flow assignments and the nested plan, private and full outcomes. Identify gate rejections and unobserved messages separately.", "task_zh": "核对两种流向配置以及嵌套的 Plan / Private / Full 三级通过率，分别区分风控门控拒单与未观察到的消息。"}, {"check": "Hidden market variation", "check_zh": "隐藏市场状态变异枚举", "inputs": "../data/stress_roots.jsonl, ../stress_controls.py", "task": "Freeze the plan, vary delivery and flow separately, and enumerate distinct reports and blind coverage per window.", "task_zh": "固定参考下单方案，分别变动行情延迟与流向状态，枚举每个历史窗口的不同五元组报告数与盲猜覆盖率上限。"}, {"check": "Long matched repeats", "check_zh": "长程配对重复抽样（k=128）", "inputs": "high-k, orders-20261221, ../data/model_comparison.json", "task": "Verify disjoint keys, inputs, effort and draws. Reconstruct per-start subsets, tails, missing bounds, paired whole-window differences and overlapping blocks in session start order.", "task_zh": "核验各实验键、输入、推理档位与抽样次数互不重叠；重构各起点子集、尾部分位数、缺失上下界、整窗配对差及按启动时序的重叠区间。"}, {"check": "Event-time tape", "check_zh": "事件时间盘口回放", "inputs": "../data/stream_design.json, ../stream.py", "task": "Replay delayed receipts and public liquidity. Compare first rejection, zero-rejection survival, timed fill ratios and the rival with this slice withheld.", "task_zh": "回放延迟成交回执与共享公共流动性；比较首次拒单时刻、零拒单生存曲线、按时成交占比以及剔除己方切片后对手方成交结果。"}, {"check": "Controller compilation", "check_zh": "控制器程序编译与解码", "inputs": "dispatch, controllers-20261221, ../data/dispatch.txt, ../data/model_comparison.json", "task": "Decode programs independently, separate invalid and unknown replies, and verify subset tails. Keep paths 0-15 distinct from the 16-1023 sensitivity and from boundary probes.", "task_zh": "独立解码模型输出的 15 字段控制器程序，分离语法无效与超时未知回复并核验子集尾部；将主路径 0–15、敏感性路径 16–1023 与边界探针严格区分。"}, {"check": "Matched order windows and abstention", "check_zh": "配对跨窗口覆盖与弃权检验", "inputs": "transfer, ../data/transfer_design.json, ../data/pilot_overlap.json", "task": "Verify complementary windows, one flow per window, one-scalar changes and both commitments per pair. Reconstruct all six contrasts with year and missingness sensitivity.", "task_zh": "核验互补历史窗口、单窗单一流向、单标量变动以及弃权配对双承诺；重构全部六项对比及自然年聚类/缺失界敏感性。"}, {"check": "Receipt identifiability", "check_zh": "成交回执部分识别枚举", "inputs": "../data/stress_design.json, ../data/stress_roots.jsonl", "task": "Enumerate supply states with identical receipts and compute all rival losses. Compare disclosing A only, B only, pooled and venue-specific rival fills. Distinguish realized records from the full grid; retain excluded windows for sensitivity.", "task_zh": "枚举产生完全相同私有回执的所有潜在供给状态并计算全部对手方损失；对比仅披露 A、仅披露 B、合并与分场所回执，并区分实测记录与全网格。"}, {"check": "Evidence and effort", "check_zh": "披露视角与推理档位对照（含 900s 复查）", "inputs": "disclosure, ../data/disclosure_design.json, disclosure-grok-high-900s", "task": "Rebuild matched pairs, compare disclosure and effort and bound unreturned outcomes. Separate uniqueness, exact bounds and delivery. Check the follow-up prompts and timing cutoffs separately; do not substitute fresh replies for original timeouts.", "task_zh": "重建配对样本，对比披露视角与推理档位并界定超时未返回区间；分别报告唯一性识别、精确边界与返回率，将 900s 复查单独核查而不得替换原 120s 超时。"}, {"check": "Controller support and aggregation", "check_zh": "控制器边界支撑集与聚合敏感性", "inputs": "../data/dispatch.txt, ../data/stream_design.json, ../controller_audit.py", "task": "Vary both urgent limits, derive the supports and test minimal probes. Check worst-parent completion at expiry and first disagreements versus lost service under urgent volume changes on fresh tapes.", "task_zh": "遍历紧急手数与价格上限组合，推导支撑集并测试极小探针；在新测试流上核验到期最差母单成交及紧急报量变化引起的首次分歧与通过率损失。"}, {"check": "Ledger factorial", "check_zh": "台账安全机制 2×2×2 析因实验", "inputs": "../stream.py, ../data/stream_design.json", "task": "On tapes 5120-6143 vary deduplication, reservation and public depletion independently. Check preview against an inactive trader, service and timely fills and the paired change in gain for all four regimes.", "task_zh": "在测试流 5120–6143 上独立开关回执去重、在途预留与公共深度扣减；将私有预览与不活跃交易者对照，核验全部四种市场制度下的按时成交与增益变化。"}, {"check": "Provider supply and residual marking", "check_zh": "流动性供给偏移与残余持仓估值", "inputs": "../data/book_design.json, ../book_sensitivity.py", "task": "Recreate paired quote shifts and the deep control. Separate lost volume, improved volume and price-only changes; compare the two residual marks and resample matched years.", "task_zh": "复现配对挂单深度偏移（k∈{-1,0,+1,+6}）与深池对照；区分损失成交量、改善成交量与纯价格变化，对比两种残余持仓盯市口径并按完整自然年重抽样。"}, {"check": "Observed quote forecasts", "check_zh": "NASDAQ 公开盘口事后深度预测", "inputs": "../data/display_design.json, ../data/display_sources.json, ../data/display_holdout_design.json", "task": "Reconstruct both sets of public samples. Check direction, row alignment, exclusion of all hourly blocks from the complement, clock cutoffs, update count, ties, disjoint intervals, alternative weightings and stock exclusions.", "task_zh": "重构全部公开样本，核验方向、行对齐、剔除小时块后的补集、固定时钟截断、更新步数、平局处理、互不重叠子集、等权/事件加权与留一股票稳健性。"}, {"check": "Event attribution", "check_zh": "因果事件归因与混合区间审计", "inputs": "linkage, ../data/linkage_design.json", "task": "From the recorded prompts alone reconcile both feeds and compute conditional minima and maxima. Check optimal inquiries, paired scores, omission bounds, annual resampling and hypothetical value of the delivered choice separately.", "task_zh": "仅依据原始提示词核对两类事件流并计算条件上下界；分别复算最优查询率、配对得分、缺失界、自然年重抽样以及所选查询的理论价值（混合 LLM+计算器）。"}, {"check": "Minimum controller test", "check_zh": "极小控制器识别证书（11 项检验）", "inputs": "../data/dispatch.txt, ../stream.py, ../controller_audit.py", "task": "Enumerate all one- and two-field alternatives. Verify the disjoint witnesses, coverage by the selected records, and the incremental effect of off-support observations. Keep decision agreement separate from service.", "task_zh": "枚举全部单字段与双字段合法改动，验证两两不相交见证集、所选 11 项记录的覆盖完备性以及支撑集外探针的增量辨识力，并将决策一致性与服务通过率分开报告。"}, {"check": "Paired service decisions", "check_zh": "配对私有预览与共享执行决策对比", "inputs": "dispatch, controllers-20261221, ../data/response_design.json", "task": "Replay original proposals on disjoint innovations. Check private preview against inactivity and compare actual gate-clean decisions in both directions at all three thresholds. Keep proposal multiplicities and one missing proposal together.", "task_zh": "在互不重叠的新随机流上重放原始模型提案；将私有预览与不活跃对照比较，并在 80%/90%/95% 三个阈值下双向统计通过翻转率，同时保留提案重数与 1 例缺失提案。"}, {"check": "Cross-resolution capacity", "check_zh": "NASDAQ L1/L10 跨分辨率流动性容量识别", "inputs": "../data/depth_design.json, ../data/display_sources.json, ../data/depth_sources.json", "task": "Join the same execution across resolutions; check both pre-event quotes. Reconstruct mechanical losses at the stated tolerances by sweeping the book twice and group identical snapshots. Distinguish this from a realized market response.", "task_zh": "按严格事件与事前最优报价一致条件关联 L1 与 L10 盘口；在指定基点容忍度下通过两次扫盘重构机械容量损失并对同最优报价分组，注意区分机械损失与实盘响应。"}]}</script>
+<script>
+(() => {
+  "use strict";
+
+  const PAYLOAD = JSON.parse(document.getElementById("blinded-payload").textContent);
+  const PAPERS = PAYLOAD.papers;
+  const METRICS = PAYLOAD.metrics;
+  const PRI_COLS = PAYLOAD.priority_columns;
+  const MET_COLS = PAYLOAD.metrics_columns;
+
+  const NOMINAL_FIELDS = [
+    "eligibility",
+    "step",
+    "form",
+    "endpoint",
+    "quantity_changes_unit_cost_or_fill",
+    "later_market_state",
+    "matched_other_execution",
+    "llm_control",
+    "shared_matching",
+    "economic_return",
+    "matched_other_fill",
+    "capital_verified",
+    "net_cash_pnl_verified",
+  ];
+  const REQUIRED_PAPER_FIELDS = [...NOMINAL_FIELDS, "page_locators"];
+
+  const FIELD_DEFS = {
+    eligibility: {
+      zh: "纳入资格 (eligibility)",
+      en: "Eligibility",
+      sub_zh: "是否针对可交易标的、交易决策、执行或交易市场环境",
+      sub_en: "Targets tradable instruments, trading decisions, execution, or market environments",
+      opts: [
+        ["included", "included · 纳入"],
+        ["text_excluded", "text_excluded · 全文排除"],
+        ["unclear", "unclear · 边界待议"],
+      ],
+    },
+    step: {
+      zh: "主交易职能阶段 (step)",
+      en: "Primary Trading Function",
+      sub_zh: "D数据/仿真 · S信号 · P组合 · R风控 · E执行 · V验证 · O运维",
+      sub_en: "D Data/Sim · S Signal · P Portfolio · R Risk · E Execution · V Validation · O Operations",
+      opts: [
+        ["D", "D Data · 数据/仿真"],
+        ["S", "S Signal · 信号"],
+        ["P", "P Portfolio · 组合"],
+        ["R", "R Risk · 风控"],
+        ["E", "E Execution · 执行"],
+        ["V", "V Validation · 验证"],
+        ["O", "O Ops · 运维"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    form: {
+      zh: "主要贡献形式 (form)",
+      en: "Primary Contribution Form",
+      sub_zh: "M新方法 · R基准/数据集/仿真器 · T理论 · H机理洞察 · G新指标 · P立场 · S综述",
+      sub_en: "M Method · R Resource · T Theory · H Insight · G Metric · P Position · S Review",
+      opts: [
+        ["M", "M Method · 方法"],
+        ["R", "R Resource · 资源"],
+        ["T", "T Theory · 理论"],
+        ["H", "H Insight · 机理"],
+        ["G", "G Metric · 指标"],
+        ["P", "P Position · 立场"],
+        ["S", "S Review · 综述"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    endpoint: {
+      zh: "最高评估终点 (endpoint)",
+      en: "Primary Evaluation Endpoint",
+      sub_zh: "N纯理论 · F纯预测 · O拟合/演示 · B静态回测 · X盘口吃单 · I共享撮合 · L模拟盘 · A实盘账户",
+      sub_en: "N None · F Forecast · O Fit · B Offline replay · X Mechanical fill · I Shared book · L Online/Paper · A Account",
+      opts: [
+        ["N", "N None · 无实证"],
+        ["F", "F Forecast · 纯预测"],
+        ["O", "O Fit · 拟合/演示"],
+        ["B", "B Replay · 静态回测"],
+        ["X", "X MechFill · 盘口吃单"],
+        ["I", "I SharedBook · 共享撮合"],
+        ["L", "L Online/Paper · 模拟盘"],
+        ["A", "A Account · 实盘账户"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    quantity_changes_unit_cost_or_fill: {
+      zh: "下单量改变单位成本或成交率 (quantity_changes_unit_cost_or_fill)",
+      en: "Quantity Changes Unit Cost or Fill Fraction",
+      sub_zh: "不含固定比例佣金；需明确规模越大冲击/滑点或未成交率越高",
+      sub_en: "Beyond flat percentage fees; size-dependent unit cost, LOB walk, or fill rate",
+      opts: [
+        ["positive", "positive · 明确存在"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    later_market_state: {
+      zh: "己方动作改变后续市场状态 (later_market_state)",
+      en: "Focal Action Alters Subsequent Market State",
+      sub_zh: "己方订单消耗深度或改变后续参与者看到的价格/盘口",
+      sub_en: "Order depletes liquidity or alters prices/book observed by subsequent orders",
+      opts: [
+        ["positive", "positive · 明确存在"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    matched_other_execution: {
+      zh: "配对反事实检验对手方成交 (matched_other_execution)",
+      en: "Matched With/Without-Order Counterparty Test",
+      sub_zh: "同一市场起点下比较“有/无己方订单”对另一交易者成交的影响",
+      sub_en: "Compares another participant's fill with vs. without focal order from a matched state",
+      opts: [
+        ["positive", "positive · 明确存在"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    llm_control: {
+      zh: "LLM 直接/代理控制下单或规则 (llm_control)",
+      en: "LLM Controls Orders, Allocation, or Standing Rules",
+      sub_zh: "含直接交易动作、规则生成或迭代反馈优化；不含一次性特征提取",
+      sub_en: "Direct action, delegated agent, or iteratively refined rule (excludes static features)",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    shared_matching: {
+      zh: "评估运行中存在共享订单撮合 (shared_matching)",
+      en: "Shared Matching Engine in Evaluated Agent Run",
+      sub_zh: "多参与者共享订单簿撮合并互相影响成交机会",
+      sub_en: "Competing participants clear against a shared order book in the evaluated run",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    economic_return: {
+      zh: "评估了经济收益/组合回报 (economic_return)",
+      en: "Economic Return / Portfolio PnL Evaluated",
+      sub_zh: "含因子组合、多空收益、夏普或模拟账户盈亏",
+      sub_en: "Includes factor portfolios, backtest PnL, Sharpe ratio, or simulated account returns",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    matched_other_fill: {
+      zh: "智能体测试含配对对手方成交对比 (matched_other_fill)",
+      en: "Agent Run Includes Paired Counterparty Fill Check",
+      sub_zh: "须有实际评估对比，非仅软件功能描述",
+      sub_en: "Evaluated with/without focal agent intervention on rival fills (not merely a software feature claim)",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    capital_verified: {
+      zh: "可核验真实实盘资金规模与出入金 (capital_verified)",
+      en: "Verifiable Funded Capital & Cash Flows",
+      sub_zh: "披露真实券商期初/期末余额与出入金流（仅声称数额无台账选 not_located 或 unclear）",
+      sub_en: "Discloses real brokerage opening/closing balances and external cash flows",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+    net_cash_pnl_verified: {
+      zh: "可核验净现金收益与逐笔成交台账 (net_cash_pnl_verified)",
+      en: "Verifiable Net Cash PnL & Dated Fill Ledger",
+      sub_zh: "含逐笔日期成交、费用与净现金对账（仅给相对指数百分比选 not_located）",
+      sub_en: "Dated brokerage fills, fees, and reconciled net cash PnL (not index-relative % alone)",
+      opts: [
+        ["yes", "yes · 是"],
+        ["unclear", "unclear · 边界不明"],
+        ["not_located", "not_located · 未见披露"],
+        ["na", "na · 不适用"],
+      ],
+    },
+  };
+
+  let activeTab = "papers";
+  let selectedIdx = 0;
+  let paperState = {};   // record -> { field: val }
+  let metricState = {};  // check -> { field: val }
+  let irrFiles = { a: null, b: null };
+
+  const STORAGE_PREFIX = "qtagentbench_human_verdict_v1::";
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  function storageKey() {
+    const code = (document.getElementById("reviewerCode").value || "DEFAULT").trim() || "DEFAULT";
+    return STORAGE_PREFIX + code;
+  }
+
+  function saveDraft() {
+    try {
+      const payload = {
+        reviewer_code: document.getElementById("reviewerCode").value.trim(),
+        review_date: document.getElementById("reviewDate").value.trim(),
+        paperState,
+        metricState,
+        savedAt: new Date().toISOString(),
+      };
+      localStorage.setItem(storageKey(), JSON.stringify(payload));
+      localStorage.setItem(STORAGE_PREFIX + "__LAST_REVIEWER__", payload.reviewer_code);
+      const t = new Date().toTimeString().slice(0, 8);
+      document.getElementById("saveStatus").textContent = `本地已自动保存 / Autosaved ${t}`;
+    } catch (e) {
+      document.getElementById("saveStatus").textContent = "本地存储不可用 / LocalStorage unavailable";
+    }
+  }
+
+  function loadDraftForReviewer(code) {
+    paperState = {};
+    metricState = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + (code || "DEFAULT"));
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d.paperState) paperState = d.paperState;
+        if (d.metricState) metricState = d.metricState;
+        if (d.review_date) document.getElementById("reviewDate").value = d.review_date;
+      }
+    } catch (e) {}
+  }
+
+  function paperStatus(rec) {
+    const st = paperState[rec] || {};
+    const filled = REQUIRED_PAPER_FIELDS.filter((f) => (st[f] || "").trim() !== "").length;
+    if (filled === 0) return { code: "todo", filled };
+    if (filled === REQUIRED_PAPER_FIELDS.length) return { code: "done", filled };
+    return { code: "partial", filled };
+  }
+
+  function metricDone(chk) {
+    const st = metricState[chk] || {};
+    return Boolean((st.independent_result || "").trim() && (st.method_or_script || "").trim());
+  }
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateProgress() {
+    let pDone = 0;
+    PAPERS.forEach((p) => { if (paperStatus(p.record).code === "done") pDone++; });
+    const pPct = Math.round((100 * pDone) / PAPERS.length);
+    document.getElementById("papersProgressText").textContent =
+      `已完成 ${pDone} / ${PAPERS.length} 篇 · ${pDone} / ${PAPERS.length} done`;
+    document.getElementById("papersPctText").textContent = `${pPct}%`;
+    document.getElementById("papersProgressFill").style.width = `${pPct}%`;
+    document.getElementById("tabPapersCount").textContent = `(${pDone}/${PAPERS.length})`;
+
+    let mDone = 0;
+    METRICS.forEach((m) => { if (metricDone(m.check)) mDone++; });
+    const mPct = Math.round((100 * mDone) / METRICS.length);
+    document.getElementById("metricsProgressText").textContent =
+      `已完成 ${mDone} / ${METRICS.length} 项 · ${mDone} / ${METRICS.length} done`;
+    document.getElementById("metricsPctText").textContent = `${mPct}%`;
+    document.getElementById("metricsProgressFill").style.width = `${mPct}%`;
+    document.getElementById("tabMetricsCount").textContent = `(${mDone}/${METRICS.length})`;
+  }
+
+  function filteredIndices() {
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const sf = document.getElementById("statusFilter").value;
+    const vf = document.getElementById("venueFilter").value;
+    const out = [];
+    PAPERS.forEach((p, idx) => {
+      if (vf !== "all" && p.venue !== vf) return;
+      const st = paperStatus(p.record).code;
+      if (sf !== "all" && st !== sf) return;
+      if (q) {
+        const hay = `${p.record} ${p.title} ${p.venue} ${p.year} ${p.authors}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+      out.push(idx);
+    });
+    return out;
+  }
+
+  function renderSidebar() {
+    const list = document.getElementById("paperList");
+    const idxs = filteredIndices();
+    if (idxs.length === 0) {
+      list.innerHTML = `<div style="padding:18px;color:var(--muted);text-align:center">无匹配论文 / No matching papers</div>`;
+      return;
+    }
+    list.innerHTML = idxs.map((idx) => {
+      const p = PAPERS[idx];
+      const st = paperStatus(p.record);
+      const pillCls = st.code === "done" ? "pill-done" : st.code === "partial" ? "pill-part" : "pill-todo";
+      const pillTxt = st.code === "done" ? "14/14 ✓" : `${st.filled}/14`;
+      return `
+        <div class="paper-item ${idx === selectedIdx ? "selected" : ""}" data-idx="${idx}">
+          <div class="paper-item-head">
+            <span><span class="rec-id">${escHtml(p.record)}</span> · ${escHtml(p.venue)} ${escHtml(p.year)}</span>
+            <span class="pill ${pillCls}">${pillTxt}</span>
+          </div>
+          <div class="paper-item-title">${escHtml(p.title)}</div>
+        </div>`;
+    }).join("");
+    list.querySelectorAll(".paper-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        selectedIdx = Number(el.dataset.idx);
+        renderSidebar();
+        renderDetail();
+      });
+    });
+  }
+
+  function renderFieldControl(rec, fieldName) {
+    const def = FIELD_DEFS[fieldName];
+    const cur = ((paperState[rec] || {})[fieldName] || "").trim();
+    const btns = def.opts.map(([val, txt]) => `
+      <button type="button" class="opt-btn ${cur === val ? "active" : ""}" data-field="${fieldName}" data-val="${val}">
+        ${escHtml(txt)}
+      </button>`).join("");
+    return `
+      <div class="field">
+        <label>
+          ${escHtml(def.zh)}
+          <span class="en-title">${escHtml(def.en)}</span>
+          <span class="sub">${escHtml(def.sub_zh)}</span>
+          <span class="sub-en">${escHtml(def.sub_en)}</span>
+        </label>
+        <div class="opt-group">${btns}</div>
+      </div>`;
+  }
+
+  function renderDetail() {
+    const p = PAPERS[selectedIdx];
+    const st = paperState[p.record] || {};
+    const rubricHtml = `
+      <ul>
+        <li>
+          <strong>1. 纳入标准 / Eligibility (<code>included</code> vs <code>text_excluded</code>)：</strong>
+          2023–2026 顶会发表，研究对象为可交易金融资产、交易决策、组合/执行或交易市场仿真；若仅为通用时序预测或无交易目标的金融文本可视化 Demo，选 <code>text_excluded</code>。
+          <span class="rubric-en">Include 2023–2026 conference reports on tradable assets, trading decisions, execution, or market environments; exclude generic time-series demos or visualization-only tools without trading targets (<code>text_excluded</code>).</span>
+        </li>
+        <li>
+          <strong>2. 市场反馈三轴（独立判定）/ Market Feedback (3 Independent Axes)：</strong>
+          仅靠固定比例手续费不计为 <code>positive</code>；须明确下单量增大导致单位成本/滑点上升或成交率下降（轴 1），己方订单改变后续盘口/价格状态（轴 2），或从同一市场起点对比有/无己方订单对另一交易者成交的影响（轴 3）。
+          <span class="rubric-en">Flat percentage commissions do not count as <code>positive</code>. Code size-dependent own cost/fill (Axis 1), focal orders altering later market state (Axis 2), and matched with/without-order counterparty fill comparison (Axis 3) independently.</span>
+        </li>
+        <li>
+          <strong>3. LLM 智能体四轴（非互斥）/ Nested LLM Agent Flags (4 Non-Exclusive Axes)：</strong>
+          需 LLM 实际参与工具/订单选择、依据反馈迭代优化或向交易阶段移交结构化决策；单纯用 LLM 提情感特征或一次性生成脚本交给固定规则不计为 <code>llm_control=yes</code>。
+          <span class="rubric-en">Require evaluated LLM tool/order choice, feedback-driven revision, or structured decision handoff. Exclude static text embeddings/features or one-pass code generation fed into a fixed allocator.</span>
+        </li>
+        <li>
+          <strong>4. 实盘资金与净现金核验 / Live Funded Account Verification：</strong>
+          需同时披露真实券商期初/期末余额、逐笔成交日期、费用与出入金流才算 <code>yes</code>；仅报告相对指数超额收益率或模拟资金比赛一律选 <code>not_located</code>。
+          <span class="rubric-en">Require opening/closing brokerage balances, dated fills, fees, and external cash flows for <code>yes</code>; index-relative excess percentages or paper-money contests are <code>not_located</code>.</span>
+        </li>
+      </ul>`;
+
+    const absBlock = p.abstract
+      ? `<details class="abstract-box"><summary>查看公开摘要（如索引可用） / View Public Abstract (if indexed)</summary><p style="margin:6px 0 0">${escHtml(p.abstract)}</p></details>`
+      : "";
+
+    const container = document.getElementById("paperDetail");
+    container.innerHTML = `
+      <div class="paper-header">
+        <div class="paper-meta">
+          <span class="meta-chip" style="background:var(--accent-soft);color:var(--accent)">${escHtml(p.record)}</span>
+          <span class="meta-chip">${escHtml(p.venue)} ${escHtml(p.year)}</span>
+          ${p.pages ? `<span class="meta-chip">${escHtml(p.pages)} 页 / pp.</span>` : ""}
+          ${p.doi ? `<span class="meta-chip mono">DOI: ${escHtml(p.doi)}</span>` : ""}
+          <span class="meta-chip">第 ${selectedIdx + 1} / ${PAPERS.length} 篇 · #${selectedIdx + 1} / ${PAPERS.length}</span>
+        </div>
+        <h2>${escHtml(p.title)}</h2>
+        ${p.authors ? `<div class="authors">${escHtml(p.authors)}</div>` : ""}
+        <div class="link-row">
+          <a class="link-btn pdf" href="${escHtml(p.pdf_url)}" target="_blank" rel="noopener noreferrer">打开论文全文 PDF / Open Full-Text PDF ↗</a>
+          <a class="link-btn" href="${escHtml(p.publication)}" target="_blank" rel="noopener noreferrer">打开出版商页面 / Open Publisher Record ↗</a>
+          <button type="button" id="quickNonAgentBtn">快捷补齐非LLM/无实盘默认项 / Quick Fill Non-LLM Defaults</button>
+          <button type="button" id="clearPaperBtn" class="danger">清空本篇 / Clear This Paper</button>
+        </div>
+        ${absBlock}
+        <details class="rubric-box"><summary>展开双语编码准则与边界定义 / Show Bilingual Coding Rubric &amp; Decision Boundaries</summary>${rubricHtml}</details>
+      </div>
+
+      <div class="section-card">
+        <h3>
+          <span>A. 纳入资格与基础分类 / Eligibility &amp; Core Classification</span>
+          <span class="section-hint">阅读全文（含附录）后独立判定主阶段、贡献形式与评估终点 · Read full text (incl. appendices) before coding function, form, and endpoint</span>
+        </h3>
+        <div class="field-grid">
+          ${renderFieldControl(p.record, "eligibility")}
+          ${renderFieldControl(p.record, "step")}
+          ${renderFieldControl(p.record, "form")}
+          ${renderFieldControl(p.record, "endpoint")}
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>
+          <span>B. 市场反馈机制审计（3 项独立轴） / Market Feedback Mechanisms (3 Independent Axes)</span>
+          <span class="section-hint">纯预测或纯理论无交易仿真选 na；其余按全文证据判定 · Choose na if pure forecast/theory without simulated fills; otherwise judge from full text</span>
+        </h3>
+        <div class="field-grid">
+          ${renderFieldControl(p.record, "quantity_changes_unit_cost_or_fill")}
+          ${renderFieldControl(p.record, "later_market_state")}
+          ${renderFieldControl(p.record, "matched_other_execution")}
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>
+          <span>C. LLM 智能体授权与重叠指标（4 项非互斥） / Nested LLM Agent Delegation &amp; Overlap (4 Non-Exclusive Axes)</span>
+          <span class="section-hint">须有 LLM 评估期决策/迭代/移交；非 LLM 论文选 not_located 或 na · Requires evaluated LLM action/revision/handoff; non-LLM papers choose not_located or na</span>
+        </h3>
+        <div class="field-grid">
+          ${renderFieldControl(p.record, "llm_control")}
+          ${renderFieldControl(p.record, "shared_matching")}
+          ${renderFieldControl(p.record, "economic_return")}
+          ${renderFieldControl(p.record, "matched_other_fill")}
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>
+          <span>D. 实盘资金与净现金收益核验 / Operational &amp; Live Funded Account Verification</span>
+          <span class="section-hint">须披露期初/期末余额、逐笔成交日期、费用与出入金流 · Require opening/closing balances, dated fills, fees, and external flows</span>
+        </h3>
+        <div class="field-grid">
+          ${renderFieldControl(p.record, "capital_verified")}
+          ${renderFieldControl(p.record, "net_cash_pnl_verified")}
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>
+          <span>E. 页码证据定位（必填） / Evidence Page Locators (Required)</span>
+          <span class="section-hint">记录支持上述判定的 PDF 页码与章节 · Record PDF pages &amp; sections supporting your judgments (e.g., pp. 2, 6–7; Sec. 4.2)</span>
+        </h3>
+        <input id="pageLocatorsInput" class="text-input" type="text"
+          placeholder="例如 / e.g. pp. 2, 5–7; Sec. 4.2, Table 2（简要证据页码与理由 / page locators &amp; brief rationale）"
+          value="${escHtml(st.page_locators || "")}" />
+      </div>
+
+      <div class="nav-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="prevPaperBtn">← 上一篇 / Prev (K)</button>
+          <button type="button" id="nextPaperBtn" class="blue">下一篇 / Next (J) →</button>
+        </div>
+        <button type="button" id="nextTodoBtn">跳至下一篇未完成 / Jump to Next Incomplete</button>
+      </div>
+    `;
+
+    container.querySelectorAll(".opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.field;
+        const v = btn.dataset.val;
+        if (!paperState[p.record]) paperState[p.record] = {};
+        paperState[p.record][f] = (paperState[p.record][f] === v) ? "" : v;
+        saveDraft();
+        updateProgress();
+        renderSidebar();
+        renderDetail();
+      });
+    });
+
+    document.getElementById("pageLocatorsInput").addEventListener("input", (e) => {
+      if (!paperState[p.record]) paperState[p.record] = {};
+      paperState[p.record].page_locators = e.target.value;
+      saveDraft();
+      updateProgress();
+      renderSidebar();
+    });
+
+    document.getElementById("prevPaperBtn").addEventListener("click", () => stepPaper(-1));
+    document.getElementById("nextPaperBtn").addEventListener("click", () => stepPaper(1));
+    document.getElementById("nextTodoBtn").addEventListener("click", () => {
+      for (let off = 1; off <= PAPERS.length; off++) {
+        const i = (selectedIdx + off) % PAPERS.length;
+        if (paperStatus(PAPERS[i].record).code !== "done") {
+          selectedIdx = i;
+          renderSidebar();
+          renderDetail();
+          return;
+        }
+      }
+      showToast("全部 50 篇已完成！ / All 50 papers completed!");
+    });
+
+    document.getElementById("quickNonAgentBtn").addEventListener("click", () => {
+      if (!paperState[p.record]) paperState[p.record] = {};
+      const defaults = {
+        llm_control: "not_located",
+        shared_matching: "not_located",
+        matched_other_fill: "not_located",
+        capital_verified: "not_located",
+        net_cash_pnl_verified: "not_located",
+      };
+      Object.entries(defaults).forEach(([k, v]) => {
+        if (!paperState[p.record][k]) paperState[p.record][k] = v;
+      });
+      saveDraft();
+      updateProgress();
+      renderSidebar();
+      renderDetail();
+    });
+
+    document.getElementById("clearPaperBtn").addEventListener("click", () => {
+      delete paperState[p.record];
+      saveDraft();
+      updateProgress();
+      renderSidebar();
+      renderDetail();
+    });
+  }
+
+  function stepPaper(delta) {
+    const idxs = filteredIndices();
+    if (!idxs.length) return;
+    const pos = idxs.indexOf(selectedIdx);
+    const nextPos = pos === -1 ? 0 : (pos + delta + idxs.length) % idxs.length;
+    selectedIdx = idxs[nextPos];
+    renderSidebar();
+    renderDetail();
+  }
+
+  function renderMetrics() {
+    const wrap = document.getElementById("metricsList");
+    wrap.innerHTML = METRICS.map((m, idx) => {
+      const st = metricState[m.check] || {};
+      const done = metricDone(m.check);
+      return `
+        <div class="metric-card" data-check="${escHtml(m.check)}">
+          <div class="metric-card-head">
+            <h4>#${idx + 1}. ${escHtml(m.check_zh)} <span style="color:var(--accent);font-weight:600">/ ${escHtml(m.check)}</span></h4>
+            <span class="pill ${done ? "pill-done" : "pill-todo"}">${done ? "已记录 / Recorded" : "待复算 / Pending"}</span>
+          </div>
+          <div class="mono">原始输入 / Inputs: ${escHtml(m.inputs)}</div>
+          <div style="margin-top:5px;font-size:13px">${escHtml(m.task_zh)}</div>
+          <div class="en-line">${escHtml(m.task)}</div>
+          <div class="metric-inputs">
+            <input class="text-input m-in" data-field="independent_result" placeholder="独立复算结果 / Independent result" value="${escHtml(st.independent_result || "")}" />
+            <input class="text-input m-in" data-field="unit" placeholder="单位 / Unit (%, ticks/lot)" value="${escHtml(st.unit || "")}" />
+            <input class="text-input m-in" data-field="denominator" placeholder="分母或样本量 / Denominator" value="${escHtml(st.denominator || "")}" />
+            <input class="text-input m-in" data-field="method_or_script" placeholder="复算脚本或方法 / Method or script" value="${escHtml(st.method_or_script || "")}" />
+            <input class="text-input m-in" data-field="discrepancy" placeholder="差异说明（无填 none）/ Discrepancy" value="${escHtml(st.discrepancy || "")}" />
+          </div>
+        </div>`;
+    }).join("");
+
+    wrap.querySelectorAll(".metric-card").forEach((card) => {
+      const chk = card.dataset.check;
+      card.querySelectorAll(".m-in").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          if (!metricState[chk]) metricState[chk] = {};
+          metricState[chk][inp.dataset.field] = inp.value;
+          saveDraft();
+          updateProgress();
+          const pill = card.querySelector(".pill");
+          const ok = metricDone(chk);
+          pill.className = "pill " + (ok ? "pill-done" : "pill-todo");
+          pill.textContent = ok ? "已记录 / Recorded" : "待复算 / Pending";
+        });
+      });
+    });
+  }
+
+  // RFC-4180 CSV serialization & parsing
+  function csvCell(v) {
+    const s = String(v ?? "");
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  function toCsv(columns, rows) {
+    const lines = [columns.map(csvCell).join(",")];
+    rows.forEach((r) => lines.push(columns.map((c) => csvCell(r[c] ?? "")).join(",")));
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  function parseCsv(text) {
+    const clean = text.replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [], cell = "", inQuotes = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i], nxt = clean[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && nxt === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cell += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\r" && nxt === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else { cell += ch; }
+      }
+    }
+    if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+    const header = rows.shift() || [];
+    const objs = rows.filter((r) => r.some((x) => x.trim() !== "")).map((r) => {
+      const o = {};
+      header.forEach((h, idx) => { o[h] = r[idx] ?? ""; });
+      return o;
+    });
+    return { header, rows: objs };
+  }
+
+  function downloadFile(filename, content) {
+    const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function ensureReviewerMeta() {
+    const codeEl = document.getElementById("reviewerCode");
+    const dateEl = document.getElementById("reviewDate");
+    const code = codeEl.value.trim();
+    const date = dateEl.value.trim();
+    codeEl.classList.toggle("req-empty", !code);
+    dateEl.classList.toggle("req-empty", !date);
+    if (!code || !date) {
+      showToast("请先填写右上角评审员代号与日期！ / Please enter Reviewer Code and Date first!");
+      codeEl.focus();
+      return null;
+    }
+    return { code, date };
+  }
+
+  function exportPapersCsv() {
+    const meta = ensureReviewerMeta();
+    if (!meta) return;
+    const rows = PAPERS.map((p) => {
+      const st = paperState[p.record] || {};
+      const anyFilled = REQUIRED_PAPER_FIELDS.some((f) => (st[f] || "").trim() !== "");
+      const row = {
+        record: p.record,
+        stratum: p.stratum,
+        title: p.title,
+        year: p.year,
+        venue: p.venue,
+        publication: p.publication,
+      };
+      REQUIRED_PAPER_FIELDS.forEach((f) => { row[f] = (st[f] || "").trim(); });
+      row.reviewer_code = anyFilled ? meta.code : "";
+      row.review_date = anyFilled ? meta.date : "";
+      return row;
+    });
+    const safeCode = meta.code.replace(/[^A-Za-z0-9_-]+/g, "_");
+    downloadFile(`conference_priority_${safeCode}.csv`, toCsv(PRI_COLS, rows));
+    showToast(`已导出 / Exported: conference_priority_${safeCode}.csv`);
+  }
+
+  function exportMetricsCsv() {
+    const meta = ensureReviewerMeta();
+    if (!meta) return;
+    const mFields = ["independent_result", "unit", "denominator", "method_or_script", "discrepancy"];
+    const rows = METRICS.map((m) => {
+      const st = metricState[m.check] || {};
+      const anyFilled = mFields.some((f) => (st[f] || "").trim() !== "");
+      const row = { check: m.check, inputs: m.inputs, task: m.task };
+      mFields.forEach((f) => { row[f] = (st[f] || "").trim(); });
+      row.reviewer_code = anyFilled ? meta.code : "";
+      row.review_date = anyFilled ? meta.date : "";
+      return row;
+    });
+    const safeCode = meta.code.replace(/[^A-Za-z0-9_-]+/g, "_");
+    downloadFile(`metrics_${safeCode}.csv`, toCsv(MET_COLS, rows));
+    showToast(`已导出 / Exported: metrics_${safeCode}.csv`);
+  }
+
+  // Exact unweighted nominal Cohen's kappa and Krippendorff's alpha matching adjudication_irr.py
+  function computePairStats(pairs) {
+    const n = pairs.length;
+    if (n === 0) return { n: 0, agree: 0, pct: null, kappa: null, alpha: null };
+    let agree = 0;
+    const ca = {}, cb = {}, ct = {};
+    pairs.forEach(([x, y]) => {
+      if (x === y) agree++;
+      ca[x] = (ca[x] || 0) + 1;
+      cb[y] = (cb[y] || 0) + 1;
+      ct[x] = (ct[x] || 0) + 1;
+      ct[y] = (ct[y] || 0) + 1;
+    });
+    const po = agree / n;
+    const cats = new Set([...Object.keys(ca), ...Object.keys(cb)]);
+    let pe = 0;
+    cats.forEach((k) => { pe += ((ca[k] || 0) * (cb[k] || 0)) / (n * n); });
+    const kappa = Math.abs(1 - pe) < 1e-12 ? null : (po - pe) / (1 - pe);
+
+    const nVals = 2 * n;
+    const do_ = (n - agree) / n;
+    let sumSq = 0;
+    Object.values(ct).forEach((v) => { sumSq += v * v; });
+    const de = (nVals * nVals - sumSq) / (nVals * (nVals - 1));
+    const alpha = Math.abs(de) < 1e-12 ? null : 1 - do_ / de;
+    return { n, agree, pct: (100 * agree) / n, kappa, alpha };
+  }
+
+  function renderIrr() {
+    const out = document.getElementById("irrOutput");
+    if (!irrFiles.a || !irrFiles.b) {
+      out.innerHTML = "";
+      return;
+    }
+    const fa = irrFiles.a, fb = irrFiles.b;
+    if (fa.header.join(",") !== PRI_COLS.join(",") || fb.header.join(",") !== PRI_COLS.join(",")) {
+      out.innerHTML = `<p style="color:var(--bad);font-weight:600">CSV 表头必须与 conference_priority.csv（${PRI_COLS.length} 列）完全一致。 / CSV headers must exactly match conference_priority.csv (${PRI_COLS.length} columns).</p>`;
+      return;
+    }
+    const mapA = Object.fromEntries(fa.rows.map((r) => [r.record, r]));
+    const mapB = Object.fromEntries(fb.rows.map((r) => [r.record, r]));
+    const recIds = Object.keys(mapA).filter((id) => mapB[id]).sort();
+
+    const pooledPairs = [];
+    const diffs = [];
+    const fieldSummaries = [];
+    const completedRecs = new Set();
+
+    NOMINAL_FIELDS.forEach((field) => {
+      const pairs = [];
+      recIds.forEach((rid) => {
+        const va = (mapA[rid][field] || "").trim();
+        const vb = (mapB[rid][field] || "").trim();
+        if (va && vb) {
+          pairs.push([va, vb]);
+          pooledPairs.push([va, vb]);
+          completedRecs.add(rid);
+          if (va !== vb) {
+            diffs.push({
+              record: rid,
+              title: mapA[rid].title,
+              field,
+              va,
+              vb,
+              locA: mapA[rid].page_locators || "",
+              locB: mapB[rid].page_locators || "",
+            });
+          }
+        }
+      });
+      fieldSummaries.push({ field, ...computePairStats(pairs) });
+    });
+
+    const pooled = computePairStats(pooledPairs);
+    const fmt = (v, d = 3) => (v === null ? "n/a" : v.toFixed(d));
+    const codesA = [...new Set(fa.rows.map((r) => r.reviewer_code.trim()).filter(Boolean))].join(", ") || "RaterA";
+    const codesB = [...new Set(fb.rows.map((r) => r.reviewer_code.trim()).filter(Boolean))].join(", ") || "RaterB";
+
+    out.innerHTML = `
+      <div class="stat-grid">
+        <div class="stat-card"><div class="k">配对评审员 / Raters</div><div class="v" style="font-size:16px">${escHtml(codesA)} vs ${escHtml(codesB)}</div></div>
+        <div class="stat-card"><div class="k">重叠编码篇数 / Paired Papers</div><div class="v">${completedRecs.size} / ${recIds.length}</div></div>
+        <div class="stat-card"><div class="k">总配对一致率 / Pooled Agreement</div><div class="v">${pooled.agree}/${pooled.n} (${pooled.pct === null ? "n/a" : pooled.pct.toFixed(1) + "%"})</div></div>
+        <div class="stat-card"><div class="k">名义 Cohen's κ</div><div class="v">${fmt(pooled.kappa, 4)}</div></div>
+        <div class="stat-card"><div class="k">名义 Krippendorff's α</div><div class="v">${fmt(pooled.alpha, 4)}</div></div>
+      </div>
+
+      <h3 style="margin:14px 0 6px;font-size:14px">各字段一致性明细 / Per-Field Reliability Breakdown</h3>
+      <table class="data-tbl">
+        <thead><tr>
+          <th>字段 / Field</th>
+          <th>配对数 / Paired N</th>
+          <th>一致数 / Agree</th>
+          <th>一致率 / Agreement %</th>
+          <th>Cohen's κ</th>
+          <th>Krippendorff's α</th>
+        </tr></thead>
+        <tbody>
+          ${fieldSummaries.map((s) => `
+            <tr>
+              <td><span class="mono">${escHtml(s.field)}</span><span class="en-line">${escHtml(FIELD_DEFS[s.field].zh.replace(/\s*\([^)]*\)$/, ""))} / ${escHtml(FIELD_DEFS[s.field].en)}</span></td>
+              <td>${s.n}</td>
+              <td>${s.agree}</td>
+              <td>${s.pct === null ? "n/a" : s.pct.toFixed(1) + "%"}</td>
+              <td>${fmt(s.kappa, 4)}</td>
+              <td>${fmt(s.alpha, 4)}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+
+      <h3 style="margin:16px 0 6px;font-size:14px">分歧清单（${diffs.length} 处） / Disagreements Requiring Consensus (${diffs.length})</h3>
+      ${diffs.length === 0
+        ? `<p style="color:var(--ok);font-weight:600">所有已配对单元格 100% 一致，无分歧。 / 100% agreement across all paired cells.</p>`
+        : `<table class="data-tbl">
+            <thead><tr>
+              <th>编号 / Record</th>
+              <th>字段 / Field</th>
+              <th>${escHtml(codesA)}</th>
+              <th>${escHtml(codesB)}</th>
+              <th>页码证据 / Page Locators (A | B)</th>
+            </tr></thead>
+            <tbody>
+              ${diffs.map((x) => `
+                <tr>
+                  <td class="mono">${escHtml(x.record)}</td>
+                  <td class="mono">${escHtml(x.field)}</td>
+                  <td style="color:var(--accent);font-weight:600">${escHtml(x.va)}</td>
+                  <td style="color:var(--purple);font-weight:600">${escHtml(x.vb)}</td>
+                  <td>${escHtml(x.locA)} | ${escHtml(x.locB)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`}
+
+      <h3 style="margin:16px 0 6px;font-size:14px">回写论文 Table 3 的离线 CLI 命令 / CLI Command to Regenerate Manuscript Table 3</h3>
+      <div class="code-box">python3 -B scripts/adjudication_irr.py --rater-a ${escHtml(fa.name)} --rater-b ${escHtml(fb.name)} --write-tex</div>
+    `;
+  }
+
+  function renderAll() {
+    updateProgress();
+    renderSidebar();
+    renderDetail();
+    renderMetrics();
+    renderIrr();
+  }
+
+  // Event bindings
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      ["papers", "metrics", "irr"].forEach((t) => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== activeTab);
+      });
+    });
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderSidebar);
+  document.getElementById("statusFilter").addEventListener("change", renderSidebar);
+  document.getElementById("venueFilter").addEventListener("change", renderSidebar);
+
+  document.getElementById("reviewerCode").addEventListener("change", (e) => {
+    const code = e.target.value.trim();
+    e.target.classList.toggle("req-empty", !code);
+    if (code) {
+      loadDraftForReviewer(code);
+      saveDraft();
+      renderAll();
+      showToast(`已切换评审员草稿 / Switched draft profile: ${code}`);
+    }
+  });
+  document.getElementById("reviewDate").addEventListener("change", saveDraft);
+
+  document.getElementById("exportPapersBtn").addEventListener("click", exportPapersCsv);
+  document.getElementById("exportMetricsBtn").addEventListener("click", exportMetricsCsv);
+
+  document.getElementById("clearStorageBtn").addEventListener("click", () => {
+    const msg = "确定清空当前评审员代号下的本地草稿吗？（已导出的 CSV 不受影响）\n\nReset local draft for the current reviewer code? (Exported CSVs are unaffected.)";
+    if (!confirm(msg)) return;
+    paperState = {};
+    metricState = {};
+    saveDraft();
+    renderAll();
+    showToast("草稿已清空 / Draft cleared");
+  });
+
+  document.getElementById("importCsvInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseCsv(String(reader.result || ""));
+      if (parsed.header.join(",") === PRI_COLS.join(",")) {
+        let loaded = 0;
+        let revCode = "", revDate = "";
+        parsed.rows.forEach((r) => {
+          const obj = {};
+          let any = false;
+          REQUIRED_PAPER_FIELDS.forEach((f) => {
+            const v = (r[f] || "").trim();
+            if (v) { obj[f] = v; any = true; }
+          });
+          if (any) { paperState[r.record] = obj; loaded++; }
+          if (!revCode && (r.reviewer_code || "").trim()) revCode = r.reviewer_code.trim();
+          if (!revDate && (r.review_date || "").trim()) revDate = r.review_date.trim();
+        });
+        if (revCode && !document.getElementById("reviewerCode").value.trim()) {
+          document.getElementById("reviewerCode").value = revCode;
+        }
+        if (revDate) document.getElementById("reviewDate").value = revDate;
+        saveDraft();
+        renderAll();
+        showToast(`已导入 ${loaded} 篇论文裁决 / Imported ${loaded} coded papers`);
+      } else if (parsed.header.join(",") === MET_COLS.join(",")) {
+        const mFields = ["independent_result", "unit", "denominator", "method_or_script", "discrepancy"];
+        let loaded = 0;
+        parsed.rows.forEach((r) => {
+          const obj = {};
+          let any = false;
+          mFields.forEach((f) => {
+            const v = (r[f] || "").trim();
+            if (v) { obj[f] = v; any = true; }
+          });
+          if (any) { metricState[r.check] = obj; loaded++; }
+        });
+        saveDraft();
+        renderAll();
+        showToast(`已导入 ${loaded} 项指标复算 / Imported ${loaded} metric checks`);
+      } else {
+        showToast("CSV 表头与标准模板不匹配 / CSV header does not match standard template");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  function bindIrrUpload(inputId, slot, statusId) {
+    document.getElementById(inputId).addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseCsv(String(reader.result || ""));
+        irrFiles[slot] = { name: file.name, ...parsed };
+        document.getElementById(statusId).textContent = `${file.name} (${parsed.rows.length} 行 / rows)`;
+        renderIrr();
+      };
+      reader.readAsText(file, "utf-8");
+    });
+  }
+  bindIrrUpload("raterAFile", "a", "raterAStatus");
+  bindIrrUpload("raterBFile", "b", "raterBStatus");
+
+  // Keyboard shortcuts J/K for next/prev paper when not typing inside an input
+  document.addEventListener("keydown", (e) => {
+    if (activeTab !== "papers") return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+    if (e.key === "j" || e.key === "ArrowRight") stepPaper(1);
+    else if (e.key === "k" || e.key === "ArrowLeft") stepPaper(-1);
+  });
+
+  // Init
+  document.getElementById("reviewDate").value = todayISO();
+  try {
+    const last = localStorage.getItem(STORAGE_PREFIX + "__LAST_REVIEWER__");
+    if (last) {
+      document.getElementById("reviewerCode").value = last;
+      loadDraftForReviewer(last);
+    }
+  } catch (e) {}
+  renderAll();
+})();
+</script>
+</body>
+</html>
