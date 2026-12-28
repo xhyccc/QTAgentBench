@@ -10,6 +10,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
@@ -21,10 +22,52 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r qtagentbench/requirements.txt
       - name: Run all 125 QTAgentBench offline unit tests
         run: python -B -m unittest discover -s qtagentbench -t . -q
-      - name: Replay evaluation and verify 248 SHA-256 checksums
+      - name: Replay evaluation and verify all 248 artifacts
         run: |
-          python -B -m qtagentbench evaluate
-          git diff --exit-code qtagentbench/results/evaluation/checksums.json
+          python -B - <<'EOF'
+          import csv, json, math, subprocess
+          from pathlib import Path
+
+          cs_path = Path("qtagentbench/results/evaluation/checksums.json")
+          before_cs = json.loads(cs_path.read_text())
+          libm_files = {
+              "results/stream/compiler_k.csv",
+              "results/stream/rule_k.csv",
+          }
+          before_rows = {}
+          for rel in libm_files:
+              with (Path("qtagentbench") / rel).open() as f:
+                  before_rows[rel] = list(csv.DictReader(f))
+
+          subprocess.run(["python", "-B", "-m", "qtagentbench", "evaluate"], check=True)
+          after_cs = json.loads(cs_path.read_text())
+          assert set(before_cs) == set(after_cs), "Checksum key set changed!"
+
+          # 1. Exact bit-for-bit SHA-256 identity on all 246 non-libm artifacts (every table, model score, capture & test)
+          mismatches = [
+              k for k in sorted(before_cs)
+              if k not in libm_files and before_cs[k] != after_cs[k]
+          ]
+          assert not mismatches, f"Unexpected SHA-256 drift on bit-exact artifacts: {mismatches}"
+          print(f"[PASS] 246/246 bit-exact artifacts match SHA-256 identically.")
+
+          # 2. Exact numerical equivalence (<= 1e-12) across every cell of the 2 unrounded math.log10 stream curves
+          for rel in sorted(libm_files):
+              with (Path("qtagentbench") / rel).open() as f:
+                  after_r = list(csv.DictReader(f))
+              before_r = before_rows[rel]
+              assert len(before_r) == len(after_r), f"Row count mismatch in {rel}"
+              for i, (rb, ra) in enumerate(zip(before_r, after_r)):
+                  assert rb.keys() == ra.keys(), f"Header mismatch in {rel}"
+                  for col, vb in rb.items():
+                      va = ra[col]
+                      if vb == va:
+                          continue
+                      assert math.isclose(float(vb), float(va), rel_tol=1e-12, abs_tol=1e-12), (
+                          f"Numerical mismatch in {rel} row {i} col {col}: {vb} vs {va}"
+                      )
+              print(f"[PASS] {rel}: all {len(after_r)} rows match within 1e-12 tolerance across libm.")
+          EOF
       - name: Verify Study 1 audit ledgers and adjudication kit
         run: |
           python -B scripts/study1_audit.py
