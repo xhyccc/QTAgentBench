@@ -667,7 +667,7 @@ def build_audit_protocol_tex(
         lines.append(
             f"Independent human adjudication & {pri_tot} priority & "
             f"{pri_filled}/{pri_tot} (0.0\\%) & Pending (blank kit) & "
-            f"6-conference kit ({n_pri} reports incl.\\ all 16 agents + {n_met} metrics; archive 356 retained); IRR CLI ready \\\\"
+            f"6-conference kit ({n_pri} reports incl.\\ all 17 agents + {n_met} metrics; archive 356 retained); IRR CLI ready \\\\"
         )
     else:
         hp = human_summary["pooled"]

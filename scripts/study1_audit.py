@@ -193,11 +193,11 @@ def validate_invariants(t: dict[str, list[dict[str, str]]]) -> None:
     rec_ids = {r["id"] for r in rec}
     rec3_ids = {r["id"] for r in rec3}
     require(len(rec_ids) == 8 and rec_ids == set(RECOVERED_ENDPOINTS), "Wave-1 recovered count mismatch")
-    require(len(rec3_ids) == 15 and rec_ids.isdisjoint(rec3_ids), "Wave-2 recovered_v3 count/disjointness mismatch")
+    require(len(rec3_ids) == 28 and rec_ids.isdisjoint(rec3_ids), "Wave-2/3 recovered_v3 count/disjointness mismatch")
     all_rec_ids = rec_ids | rec3_ids
     require(
         all(scr_by_id[i]["venue"] in CONFERENCE_SET for i in all_rec_ids),
-        "Expected all 23 recovered papers to belong to the 6 flagship conferences",
+        "Expected all 36 recovered papers to belong to the 6 flagship conferences",
     )
     require(
         all(len(r["sha256"]) == 64 for r in rec3),
@@ -205,14 +205,10 @@ def validate_invariants(t: dict[str, list[dict[str, str]]]) -> None:
     )
 
     c_still_miss = [r for r in c_init_miss if r["id"] not in all_rec_ids]
-    require(len(c_still_miss) == 13, f"Expected 13 still-missing conf papers, got {len(c_still_miss)}")
-    require(
-        Counter(r["venue"] for r in c_still_miss) == {"KDD": 13},
-        "Expected still-missing conference papers solely in KDD (13)",
-    )
+    require(len(c_still_miss) == 0, f"Expected 0 still-missing conf papers (122/122 = 100%), got {len(c_still_miss)}")
 
-    # Confirm 100% retrieval on 5 of 6 conferences: NeurIPS, ICML, ICLR, IJCAI, AAAI.
-    expected_complete = {"NeurIPS": 12, "ICML": 12, "ICLR": 10, "IJCAI": 21, "AAAI": 25}
+    # Confirm 100% retrieval on ALL 6 flagship conferences (122/122 sought full texts).
+    expected_complete = {"NeurIPS": 12, "ICML": 12, "ICLR": 10, "IJCAI": 21, "AAAI": 25, "KDD": 42}
     for venue, exp_n in expected_complete.items():
         v_sought = [r for r in c_sought if r["venue"] == venue]
         v_miss = [r for r in c_still_miss if r["venue"] == venue]
@@ -296,11 +292,11 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
     p_tex = sum(r["status"] == "text excluded" for r in c_scr)
     p_init_miss = sum(r["status"] == "not retrieved" for r in c_scr)
     p_n = len(c_ev)
-    rec_n = len(all_rec_ids)  # 8 Wave-1 + 15 Wave-2 = 23
-    rec3_tex = sum(r["eligibility"] == "text_excluded" for r in rec3)  # 1 (ID 107)
-    rec3_elig = sum(r["eligibility"] == "included" for r in rec3)  # 14
-    total_ret = p_assessed + rec_n  # 86 + 23 = 109
-    still_miss = p_init_miss - rec_n  # 36 - 23 = 13 (KDD only)
+    rec_n = len(all_rec_ids)  # 8 Wave-1 + 28 Wave-2/3 = 36
+    rec3_tex = sum(r["eligibility"] == "text_excluded" for r in rec3)  # 2 (IDs 107, 206)
+    rec3_elig = sum(r["eligibility"] == "included" for r in rec3)  # 26
+    total_ret = p_assessed + rec_n  # 86 + 36 = 122 (100.0%)
+    still_miss = p_init_miss - rec_n  # 36 - 36 = 0
 
     fb_c = [r for r in fb if r["id"] in c_ids]
     p_fb = len(fb_c)
@@ -316,7 +312,7 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
     unm_c_rec = sum(r["id"] in rec1_ids for r in unm_c)
 
     a_n = len(ag)
-    rec3_agents = [r for r in rec3 if r["llm_agent"] == "yes"]
+    rec3_agents = [r for r in rec3 if r["llm_agent"] == "yes"]  # 2 (IDs 90, 200)
     rec3_agents_shared = sum(r["shared_matching"] == "yes" for r in rec3_agents)
     e_nlp = len(nlp)
     e_venues_base = len(ve)
@@ -327,29 +323,30 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
     e_boundary = len(tgt)
     e_catalog = len(cat)
 
-    # Tightened conference missingness bounds across all 102 retrieved eligible + 13 unretrieved KDD = 115.
+    # Complete 100%-retrieved conference census: 80 + 8 + 26 = 114 eligible (+ 8 text-excluded = 122/122).
     p_fob = sum(r["eval"] in {"F", "O", "B"} for r in c_ev)  # 66
     p_theory = sum(r["eval"] == "N" for r in c_ev)  # 2
     rec1_fob = sum(v in {"F", "O", "B"} for v in RECOVERED_ENDPOINTS.values())  # 7
     rec1_theory = sum(v == "N" for v in RECOVERED_ENDPOINTS.values())  # 1
-    rec3_fob = sum(r["eval"] in {"F", "O", "B"} for r in rec3 if r["eligibility"] == "included")  # 12
+    rec3_fob = sum(r["eval"] in {"F", "O", "B"} for r in rec3 if r["eligibility"] == "included")  # 22
     rec3_x = sum(r["eval"] == "X" for r in rec3 if r["eligibility"] == "included")  # 1 (ID 93)
     rec3_i = sum(r["eval"] == "I" for r in rec3 if r["eligibility"] == "included")  # 1 (ID 105)
-    tot_elig_ret = p_n + len(rec1_ids) + rec3_elig  # 80 + 8 + 14 = 102
-    tot_fob_ret = p_fob + rec1_fob + rec3_fob  # 66 + 7 + 12 = 85
-    denom_conf = tot_elig_ret + still_miss  # 102 + 13 = 115 (122 sought - 7 text excl)
+    rec3_l = sum(r["eval"] == "L" for r in rec3 if r["eligibility"] == "included")  # 2 (IDs 123, 202)
+    tot_elig_ret = p_n + len(rec1_ids) + rec3_elig  # 80 + 8 + 26 = 114
+    tot_fob_ret = p_fob + rec1_fob + rec3_fob  # 66 + 7 + 22 = 95
+    denom_conf = tot_elig_ret + still_miss  # 114 + 0 = 114 (exact census!)
     require(
-        (p_fob, p_theory, rec1_fob, rec1_theory, rec3_fob, rec3_x, rec3_i, rec3_tex, tot_elig_ret, tot_fob_ret, denom_conf)
-        == (66, 2, 7, 1, 12, 1, 1, 1, 102, 85, 115),
-        "Conference offline bound invariant failed",
+        (p_fob, p_theory, rec1_fob, rec1_theory, rec3_fob, rec3_x, rec3_i, rec3_l, rec3_tex, tot_elig_ret, tot_fob_ret, denom_conf)
+        == (66, 2, 7, 1, 22, 1, 1, 2, 2, 114, 95, 114),
+        "Conference complete census invariant failed",
     )
 
     shared_yes = sum(r["shared_matching"] == "yes" for r in ov) + rec3_agents_shared  # 2 + 0 = 2
-    tot_agents_ret = a_n + len(rec3_agents)  # 15 + 1 = 16 (adds AAAI-26 ID 90)
-    denom_shared = tot_agents_ret + still_miss  # 16 + 13 = 29
+    tot_agents_ret = a_n + len(rec3_agents)  # 15 + 2 = 17 (adds AAAI-26 ID 90, KDD-26 ID 200)
+    denom_shared = tot_agents_ret + still_miss  # 17 + 0 = 17 (exact census!)
     require(
-        (shared_yes, tot_agents_ret, denom_shared) == (2, 16, 29),
-        "Shared-matching bound invariant failed",
+        (shared_yes, tot_agents_ret, denom_shared) == (2, 17, 17),
+        "Shared-matching complete census invariant failed",
     )
 
     rows = [
@@ -363,27 +360,27 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
             r"$P_{\mathrm{sought}}$",
             "Full texts sought",
             p_sought,
-            f"Qualified conference titles ({p_init_miss} initially unretrieved; {rec_n} recovered in 2 waves, {still_miss} remain in KDD)",
+            f"Qualified conference titles ({p_init_miss} initially unretrieved; all {rec_n} recovered, 0 remain unretrieved)",
         ),
         (
             r"$P_{\mathrm{assessed}}$",
             "First-pass texts assessed",
             p_assessed,
-            f"First-pass retrieved conference PDFs ({p_tex} text-excluded; {total_ret}/{p_sought} = {pct_tex(total_ret, p_sought)} retrieved with recovery)",
+            f"First-pass retrieved conference PDFs ({p_tex} text-excluded; {total_ret}/{p_sought} = 100.0\\% retrieved with recovery)",
         ),
         (
             "$P$",
             "Included conference corpus",
             p_n,
-            f"Frozen first-pass benchmark audit ({p_fob}/{p_n} offline; 100\\% retrieval on 5/6 conferences incl.\\ AAAI)",
+            f"Frozen first-pass benchmark audit ({p_fob}/{p_n} offline; 100.0\\% sought-text retrieval across all 6 conferences)",
         ),
         (
             r"$P_{\mathrm{rec}}$",
             "Recovered conference PDFs",
             rec_n,
             (
-                f"8 Wave-1 $+$ 15 Wave-2 PDFs (all 13 AAAI $+$ 2 KDD; {rec3_tex} text-excl., "
-                f"{tot_fob_ret}/{tot_elig_ret} = {pct_tex(tot_fob_ret, tot_elig_ret)} offline overall)"
+                f"8 Wave-1 $+$ 28 Wave-2/3 PDFs (all 13 AAAI $+$ all 15 KDD; {rec3_tex} text-excl., "
+                f"{tot_fob_ret}/{tot_elig_ret} = {pct_tex(tot_fob_ret, tot_elig_ret)} offline across all {tot_elig_ret} eligible)"
             ),
         ),
         (
@@ -402,7 +399,7 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
             (
                 f"$P$ ({p_n}) $+$ Wave-1 recovered texts ({len(rec1_ids)}); "
                 f"{early_c} early, {late_c} late-only, {a_unmarked} unmarked "
-                f"(+15 Wave-2 texts audited: 1 agent, ID 90)"
+                f"(+28 Wave-2/3 PDFs audited: 2 offline agents, IDs 90 \\& 200)"
             ),
         ),
         (
@@ -421,7 +418,7 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
             (
                 r"13 from $P$ $+$ 2 Wave-1 ICLR 2026 papers "
                 r"(AlphaBench \cite{p249}, AlphaAgentEvo \cite{p255}); "
-                r"Wave-2 confirms 16th agent (AAAI-26 ID 90, offline)"
+                r"Wave-2/3 adds 2 offline agents (IDs 90, 200 $\Rightarrow$ 2/17 shared)"
             ),
         ),
         (
@@ -473,9 +470,9 @@ def build_cohorts_and_bounds(t: dict[str, list[dict[str, str]]]) -> dict[str, ob
     print(
         f"Conference flow: hits={p_hits}, screen-out={p_screen_out}, sought={p_sought}, "
         f"1st-pass assessed={p_assessed} (P={p_n}, text-excl={p_tex}), "
-        f"recovered={rec_n} (8 W1 + 15 W2; {rec3_tex} W2 text-excl), "
+        f"recovered={rec_n} (8 W1 + 28 W2/3; {rec3_tex} W2/3 text-excl), "
         f"total retrieved={total_ret}/{p_sought} ({pct_plain(total_ret, p_sought)}), "
-        f"still unretrieved={still_miss} (13 KDD; 5/6 conferences at 100%)"
+        f"still unretrieved={still_miss} (all 6 conferences at 100.0%)"
     )
     print(
         f"Offline (F/O/B) share: P={p_fob}/{p_n} ({pct_plain(p_fob, p_n)}); "
@@ -864,24 +861,20 @@ def build_venue_retrieval(t: dict[str, list[dict[str, str]]]) -> None:
             "still_miss": len(still_miss),
         }
 
-    # Verify forensic HTTP failure codes for the 13 still-unretrieved KDD papers (13 x 403).
-    miss_kdd = [
+    # Verify 0 still-missing conference papers across all 6 flagship venues (122/122 = 100.0%).
+    miss_conf = [
         r["id"]
         for r in scr
-        if r["venue"] == "KDD" and r["status"] == "not retrieved" and r["id"] not in rec_ids
+        if r["venue"] in CONFERENCE_SET and r["status"] == "not retrieved" and r["id"] not in rec_ids
     ]
-    require(len(miss_kdd) == 13, f"Unexpected still-missing KDD count: {len(miss_kdd)}")
-    require(
-        all(statuses_by_id[i] == ["403"] for i in miss_kdd),
-        "Unexpected HTTP failure status for still-missing KDD papers",
-    )
+    require(len(miss_conf) == 0, f"Expected 0 still-missing conference papers, got {len(miss_conf)}")
 
     conf_notes = {
         "NeurIPS": "Complete (open proceedings)",
         "ICML": "Complete (PMLR open proceedings)",
         "ICLR": "Complete (1 text-excl.; 6 recovered via proceedings)",
         "IJCAI": "Complete (1 text-excl.; open proceedings)",
-        "KDD": "4 text-excl.; 3 recovered (author/arXiv); 13 ACM DL access limit",
+        "KDD": "Complete (5 text-excl.; 16 recovered via ACM Open/author/arXiv)",
         "AAAI": "Complete (14 recovered via OJS/arXiv; 1 demo text-excl.)",
     }
 
@@ -906,7 +899,7 @@ def build_venue_retrieval(t: dict[str, list[dict[str, str]]]) -> None:
     c_tot = venue_stats(CONFERENCE_SET)
     require(
         (c_tot["hits"], c_tot["sought"], c_tot["assessed"], c_tot["included"], c_tot["recovered"], c_tot["retrieved"], c_tot["still_miss"])
-        == (214, 122, 86, 80, 23, 109, 13),
+        == (214, 122, 86, 80, 36, 122, 0),
         "Conference total retrieval mismatch",
     )
     print(

@@ -1,16 +1,16 @@
 % Columns (llrY): Symbol & Cohort & n & Scope and relationship
 \multicolumn{4}{@{}l}{\textit{Flagship conference audit (6 AI/ML/DM proceedings, 2023--2026)}} \\
 $P_{\mathrm{hits}}$ & Conference title hits & 214 & Deduplicated 2023--2026 titles across AAAI, IJCAI, NeurIPS, ICML, ICLR, and KDD (92 screen-outs) \\
-$P_{\mathrm{sought}}$ & Full texts sought & 122 & Qualified conference titles (36 initially unretrieved; 23 recovered in 2 waves, 13 remain in KDD) \\
-$P_{\mathrm{assessed}}$ & First-pass texts assessed & 86 & First-pass retrieved conference PDFs (6 text-excluded; 109/122 = 89.3\% retrieved with recovery) \\
-$P$ & Included conference corpus & 80 & Frozen first-pass benchmark audit (66/80 offline; 100\% retrieval on 5/6 conferences incl.\ AAAI) \\
-$P_{\mathrm{rec}}$ & Recovered conference PDFs & 23 & 8 Wave-1 $+$ 15 Wave-2 PDFs (all 13 AAAI $+$ 2 KDD; 1 text-excl., 85/102 = 83.3\% offline overall) \\
+$P_{\mathrm{sought}}$ & Full texts sought & 122 & Qualified conference titles (36 initially unretrieved; all 36 recovered, 0 remain unretrieved) \\
+$P_{\mathrm{assessed}}$ & First-pass texts assessed & 86 & First-pass retrieved conference PDFs (6 text-excluded; 122/122 = 100.0\% retrieved with recovery) \\
+$P$ & Included conference corpus & 80 & Frozen first-pass benchmark audit (66/80 offline; 100.0\% sought-text retrieval across all 6 conferences) \\
+$P_{\mathrm{rec}}$ & Recovered conference PDFs & 36 & 8 Wave-1 $+$ 28 Wave-2/3 PDFs (all 13 AAAI $+$ all 15 KDD; 2 text-excl., 95/114 = 83.3\% offline across all 114 eligible) \\
 $P_{\mathrm{fb}}$ & Conference feedback audit & 59 & All $P$ reports with offline replay (50), mechanical-fill (5), or shared-book (4) endpoints \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Nested LLM agent screen}} \\
-$A_{\mathrm{screen}}$ & Agent full-text screen & 88 & $P$ (80) $+$ Wave-1 recovered texts (8); 29 early, 14 late-only, 45 unmarked (+15 Wave-2 texts audited: 1 agent, ID 90) \\
+$A_{\mathrm{screen}}$ & Agent full-text screen & 88 & $P$ (80) $+$ Wave-1 recovered texts (8); 29 early, 14 late-only, 45 unmarked (+28 Wave-2/3 PDFs audited: 2 offline agents, IDs 90 \& 200) \\
 $A_{\mathrm{unmarked}}$ & Unmarked full-text audit & 45 & Zero-marker conference and Wave-1 texts (42 in $P$, 3 recovered; 1 possible: SpotlightTrader \cite{p140}; 4 moved journals outside) \\
-$A$ & Included nested agents & 15 & 13 from $P$ $+$ 2 Wave-1 ICLR 2026 papers (AlphaBench \cite{p249}, AlphaAgentEvo \cite{p255}); Wave-2 confirms 16th agent (AAAI-26 ID 90, offline) \\
+$A$ & Included nested agents & 15 & 13 from $P$ $+$ 2 Wave-1 ICLR 2026 papers (AlphaBench \cite{p249}, AlphaAgentEvo \cite{p255}); Wave-2/3 adds 2 offline agents (IDs 90, 200 $\Rightarrow$ 2/17 shared) \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{External comparison \& open software cohorts}} \\
 $E_{\mathrm{nlp}}$ & ACL Anthology comparison & 18 & 2024--2026 NLP finance and trading agent reports outside the six flagship conferences \\

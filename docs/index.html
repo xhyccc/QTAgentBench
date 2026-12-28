@@ -482,14 +482,14 @@ footer a:hover { text-decoration: underline; }
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-val blue">109 / 122 (89.3%)</div>
+        <div class="kpi-val blue">122 / 122 (100%)</div>
         <div class="kpi-label">
           <span class="en">Flagship Conference Full-Text Retrieval</span>
           <span class="zh">六大顶会全文检索覆盖率</span>
         </div>
         <div class="kpi-sub">
-          <span class="en">100% on NeurIPS, ICML, ICLR, IJCAI &amp; AAAI; 82.5% stop at offline replay (bound 73.9–85.2%).</span>
-          <span class="zh">NeurIPS / ICML / ICLR / IJCAI / AAAI 五会 100% 获取；82.5% 止步于离线回测（缺失界 73.9–85.2%）。</span>
+          <span class="en">100% of sought full texts across all 6 venues (incl. KDD); 95/114 (83.3%) offline, zero retrieval gap.</span>
+          <span class="zh">NeurIPS / ICML / ICLR / IJCAI / AAAI / KDD 六大顶会全部 100% 获取；95/114（83.3%）止步于离线回测，零缺失界。</span>
         </div>
       </div>
       <div class="kpi-card">
@@ -585,16 +585,16 @@ footer a:hover { text-decoration: underline; }
       <span class="zh">六大 AI/ML/DM 顶会评测实践与开源生态实证审计</span>
     </h2>
     <p class="sec-lead">
-      <span class="en">We audited 214 deduplicated title hits across six flagship conferences (NeurIPS, ICML, ICLR, IJCAI, AAAI, KDD; 2023–2026), retrieving <strong>109/122 (89.3%)</strong> sought full texts across two recovery waves (100% on five of six venues), alongside 15 nested LLM-agent studies, external ACL/journal comparisons, and 66 open software resources.</span>
-      <span class="zh">我们系统审计了 2023–2026 年六大顶会（NeurIPS、ICML、ICLR、IJCAI、AAAI、KDD）的 214 条去重文献命中，经两轮公开会议卷/arXiv/作者版补采后获得 <strong>109/122（89.3%）</strong> 全文（其中 5 个顶会达到 100%），并同步核查 15 篇嵌套 LLM 智能体论文、外部 ACL/期刊对照及 66 个开源量化资源。</span>
+      <span class="en">We audited 214 deduplicated title hits across six flagship conferences (NeurIPS, ICML, ICLR, IJCAI, AAAI, KDD; 2023–2026), retrieving <strong>122/122 (100.0%)</strong> sought full texts across all six venues (zero unretrieved conference records), alongside all 17 conference LLM-agent studies (15 core + 2 recovered offline alpha miners), external ACL/journal comparisons, and 66 open software resources.</span>
+      <span class="zh">我们系统审计了 2023–2026 年六大顶会（NeurIPS、ICML、ICLR、IJCAI、AAAI、KDD）的 214 条去重文献命中，完成全部 <strong>122/122（100.0%）</strong> 目标全文获取（六大顶会零缺失），并同步核查全部 17 篇顶会 LLM 智能体论文（15 篇核心 + 2 篇补采离线因子挖掘智能体）、外部 ACL/期刊对照及 66 个开源量化资源。</span>
     </p>
 
     <div class="grid-3">
       <div class="card">
         <h3><span class="en">Offline Dominance &amp; Missing Execution</span><span class="zh">静态回测占主导，执行与风控萎缩</span></h3>
         <p>
-          <span class="en"><strong class="metric">82.5% (66/80)</strong> of primary conference papers stop at forecasts, offline fits, or frozen replay (<strong class="metric">85/102 = 83.3%</strong> across all retrieved eligible texts; worst-case bound <strong class="metric">73.9–85.2%</strong>). While two-thirds of agent papers arrived in 2026, primary Execution &amp; Risk papers dropped to zero in 2026.</span>
-          <span class="zh">主框架中 <strong class="metric">82.5%（66/80）</strong> 止步于预测、离线拟合或静态回测（纳入全部补采有效全文后为 <strong class="metric">85/102 = 83.3%</strong>，最坏缺失界收窄至 <strong class="metric">73.9–85.2%</strong>）。三分之二的智能体论文集中在 2026 年发表，而 2026 年执行与风控主题降至 0 篇。</span>
+          <span class="en"><strong class="metric">82.5% (66/80)</strong> of frozen first-pass conference papers stop at forecasts, offline fits, or frozen replay—and across the complete 114-paper eligible conference census, exactly <strong class="metric">95/114 (83.3%)</strong> are offline (zero retrieval gap) and only <strong class="metric">2/17 (11.8%)</strong> conference LLM agents clear competing orders. While two-thirds of agent papers arrived in 2026, primary Execution &amp; Risk papers dropped to zero in 2026.</span>
+          <span class="zh">冻结首轮主框架中 <strong class="metric">82.5%（66/80）</strong> 止步于预测、离线拟合或静态回测；在全部 114 篇有效顶会论文完整普查中，精确占比为 <strong class="metric">95/114（83.3%）</strong>（零检索缺失），且全部 17 篇顶会 LLM 智能体中仅 <strong class="metric">2/17（11.8%）</strong> 采用共享撮合。三分之二的智能体论文集中在 2026 年发表，而 2026 年执行与风控主题降至 0 篇。</span>
         </p>
       </div>
       <div class="card">
@@ -617,8 +617,8 @@ footer a:hover { text-decoration: underline; }
       <figure class="plate" style="margin:0;">
         <img src="assets/selection.png" alt="Study 1 six-conference screening and recovery funnel" loading="lazy" />
         <figcaption>
-          <span class="en"><strong>Figure 2 — Study 1 Retrieval Funnel.</strong> 109/122 (89.3%) flagship conference texts retrieved across two waves, achieving 100% coverage on 5 of 6 venues (leaving 13 KDD publisher-restricted texts).</span>
-          <span class="zh"><strong>图 2 — 研究一文献检索与筛选漏斗。</strong>两轮检索获得 109/122（89.3%）顶会全文，6 个会议中 5 个达到 100% 覆盖（仅余 13 篇 KDD 出版商访问受限文献）。</span>
+          <span class="en"><strong>Figure 2 — Study 1 Complete Retrieval Funnel.</strong> All 122/122 (100.0%) sought flagship conference texts retrieved across all six venues (zero unretrieved records), yielding 114 eligible papers (95/114 = 83.3% offline) and 0 paired counterparty fill tests.</span>
+          <span class="zh"><strong>图 2 — 研究一全覆盖检索筛选漏斗。</strong>全部 122/122（100.0%）六大顶会目标全文已全部获取（零缺失），共计 114 篇有效论文（95/114 = 83.3% 为离线评估），0 篇开展配对对手方成交反事实检验。</span>
         </figcaption>
       </figure>
       <figure class="plate" style="margin:0;">
@@ -629,41 +629,36 @@ footer a:hover { text-decoration: underline; }
         </figcaption>
       </figure>
     </div>
-
     <details class="coverage-box" style="margin-top:20px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);">
       <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink);">
-        <span class="en">Coverage &amp; Retrieval Boundaries: Remaining 13 Unretrieved KDD Papers &amp; External Cohorts (click to expand)</span>
-        <span class="zh">覆盖范围与检索边界：剩余 13 篇未获取 KDD 文献及外部对照说明（点击展开明细）</span>
+        <span class="en">Complete 6-Conference Census (122/122 = 100.0%) &amp; External Scope Boundaries (click to expand)</span>
+        <span class="zh">六大顶会 100% 全文普查明细（122/122）与外部检索边界说明（点击展开）</span>
       </summary>
       <p style="margin:10px 0 12px;font-size:13.8px;color:var(--muted);">
-        <span class="en">Five of six flagship conferences achieved <strong>100% full-text retrieval</strong> (NeurIPS 12/12, ICML 12/12, ICLR 10/10, IJCAI 21/21, AAAI 25/25). All <strong>13 remaining unretrieved papers</strong> belong to KDD (29/42 = 69.0%, ACM Digital Library HTTP 403 without public arXiv/author copies; accounted for at worst-case extremes in the 73.9–85.2% offline bound). Outside the 6-conference primary frame, 19/26 paywalled journal hits (TKDE 14, JASA 2, TKDD 2, AIJ 1), 18 ACL Anthology comparisons, and 31 adjacent-venue comparisons (E<sub>venues</sub>) are tracked separately (search cutoff: 16 December 2026).</span>
-        <span class="zh">六大顶会中已有五个达到 <strong>100% 全文覆盖</strong>（NeurIPS 12/12、ICML 12/12、ICLR 10/10、IJCAI 21/21、AAAI 25/25）。尚未获取的 <strong>13 篇文献全部集中在 KDD</strong>（29/42 = 69.0%，托管于 ACM Digital Library，无公开 arXiv/作者副本；离线占比缺失界 73.9–85.2% 已将这 13 篇按最极端情况全部纳入）。主框架之外，9 本付费期刊中的 19 篇付费墙文献（TKDE 14、JASA 2、TKDD 2、AIJ 1）、18 篇 ACL Anthology 对照与 31 篇跨领域期刊/会议对照（E<sub>venues</sub>）均单独归档不混入主池（检索截止：2026 年 12 月 16 日）。</span>
+        <span class="en">All <strong>122/122 (100.0%)</strong> sought full texts across the six flagship conferences were retrieved and audited (<strong>zero missing conference PDFs</strong>): 80 frozen first-pass inclusions (<em>P</em>), 6 first-pass text exclusions, and all 36 initially unretrieved texts recovered across 3 waves (34 eligible + 2 text-excluded: AAAI-26 news-timeline demo ID 107 and KDD-26 electricity-battery arbitrage AlphaSearch ID 206). Across all <strong>114 eligible conference papers</strong>, exactly <strong>95/114 (83.3%)</strong> are offline, <strong>0/114</strong> test paired counterparty fills, and <strong>0/114</strong> publish a reconciled live cash ledger (notably, KDD-26 AlphaMaster ID 200 titles Section 4.4 <em>"Live Trading Performance"</em> while running a 2022–2025 historical replay with fixed 0.13% cost; KDD-23 DRPO ID 123 and KDD-26 Chat2Trade ID 202 report NDA signal-usage or bond RFQ-parsing workflow deployments without reconciled cash PnL ledgers). Scope boundaries outside the 6-conference frame: search cutoff 16 December 2026 (NeurIPS 2026 main proceedings not yet online; KDD Crossref capped at 1,000 rows/year), plus 19/26 paywalled journal hits, 18 ACL Anthology comparisons, and 31 adjacent-venue records tracked separately.</span>
+        <span class="zh">六大顶会全部 <strong>122/122（100.0%）</strong> 目标全文已全部获取并完成逐篇全文核查（<strong>顶会零缺失</strong>）：含 80 篇冻结首轮纳入文献（<em>P</em>）、6 篇首轮全文排除，以及 36 篇补采全文（34 篇有效 + 2 篇全文排除：AAAI-26 新闻时间轴演示 ID 107 与 KDD-26 电力储能套利 AlphaSearch ID 206）。在全部 <strong>114 篇有效顶会论文</strong>中，精确有 <strong>95/114（83.3%）</strong> 为离线评估，<strong>0/114</strong> 检验配对对手方成交，<strong>0/114</strong> 披露可对账实盘现金台账（其中 KDD-26 AlphaMaster ID 200 第 4.4 节虽题为 <em>“Live Trading Performance”</em>，正文仍为固定 0.13% 成本的 2022–2025 历史回测；KDD-23 DRPO ID 123 与 KDD-26 Chat2Trade ID 202 为保密协议下信号使用率或债券 RFQ 文本解析上线系统，无对账现金 PnL 台账）。主框架外边界：检索截止 2026 年 12 月 16 日（当时 NeurIPS 2026 主卷尚未上线、KDD Crossref 单年上限 1,000 条），另 19/26 篇付费期刊、18 篇 ACL Anthology 与 31 篇跨领域对照单独归档。</span>
       </p>
       <div class="tbl-wrap" style="margin:0;">
         <table class="bench">
           <thead>
             <tr>
-              <th class="num">#</th>
-              <th class="num">ID</th>
-              <th><span class="en">Venue</span><span class="zh">会议年份</span></th>
-              <th><span class="en">Title</span><span class="zh">论文标题</span></th>
-              <th>DOI</th>
+              <th><span class="en">Conference</span><span class="zh">顶会名称</span></th>
+              <th class="num"><span class="en">Title Hits</span><span class="zh">标题命中</span></th>
+              <th class="num"><span class="en">Sought</span><span class="zh">待检全文</span></th>
+              <th class="num"><span class="en">1st Pass</span><span class="zh">首轮获取</span></th>
+              <th class="num"><span class="en">Recovered</span><span class="zh">补采全文</span></th>
+              <th class="num"><span class="en">Retrieved</span><span class="zh">最终获取率</span></th>
+              <th class="num"><span class="en">Missing</span><span class="zh">缺失</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td class="num">1</td><td class="num">123</td><td>KDD 2023</td><td>Efficient Continuous Space Policy Optimization for High-frequency Trading</td><td><a href="https://doi.org/10.1145/3580305.3599813" target="_blank" rel="noopener noreferrer">10.1145/3580305.3599813</a></td></tr>
-            <tr><td class="num">2</td><td class="num">149</td><td>KDD 2024</td><td>Money Never Sleeps: Maximizing Liquidity Mining Yields in Decentralized Finance</td><td><a href="https://doi.org/10.1145/3637528.3671942" target="_blank" rel="noopener noreferrer">10.1145/3637528.3671942</a></td></tr>
-            <tr><td class="num">3</td><td class="num">169</td><td>KDD 2025</td><td>Enhancer: A Distribution-Aware Framework with Temporal-Relational Meta-Learning for Stock Prediction</td><td><a href="https://doi.org/10.1145/3711896.3736934" target="_blank" rel="noopener noreferrer">10.1145/3711896.3736934</a></td></tr>
-            <tr><td class="num">4</td><td class="num">173</td><td>KDD 2025</td><td>CryptoMixer: Fine-grained market information-aware MLP Networks for Individual Cryptocurrency Trading Prediction</td><td><a href="https://doi.org/10.1145/3711896.3736900" target="_blank" rel="noopener noreferrer">10.1145/3711896.3736900</a></td></tr>
-            <tr><td class="num">5</td><td class="num">177</td><td>KDD 2025</td><td>Progressive Dependency Representation Learning for Stock Ranking in Uncertain Risk Contrasting</td><td><a href="https://doi.org/10.1145/3690624.3709189" target="_blank" rel="noopener noreferrer">10.1145/3690624.3709189</a></td></tr>
-            <tr><td class="num">6</td><td class="num">199</td><td>KDD 2026</td><td>FinBench: A Benchmarking Framework for Stock Market Prediction and Portfolio Allocation</td><td><a href="https://doi.org/10.1145/3770855.3817595" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817595</a></td></tr>
-            <tr><td class="num">7</td><td class="num">200</td><td>KDD 2026</td><td>AlphaMaster: Dual-Chain Feedback for Scalable and Diverse Alpha Factor Discovery</td><td><a href="https://doi.org/10.1145/3770855.3818120" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818120</a></td></tr>
-            <tr><td class="num">8</td><td class="num">201</td><td>KDD 2026</td><td>Causal-DFM: Diffusion-Based Causal-Invariant Dynamic Factor Model for Stock Return Prediction</td><td><a href="https://doi.org/10.1145/3770855.3818050" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818050</a></td></tr>
-            <tr><td class="num">9</td><td class="num">202</td><td>KDD 2026</td><td>Chat2Trade: Automating Financial RFQ Parsing with Fine-Tuned LLMs</td><td><a href="https://doi.org/10.1145/3770854.3783923" target="_blank" rel="noopener noreferrer">10.1145/3770854.3783923</a></td></tr>
-            <tr><td class="num">10</td><td class="num">206</td><td>KDD 2026</td><td>AlphaSearch: Agentic AI for Price Arbitrage in Energy Systems</td><td><a href="https://doi.org/10.1145/3770855.3818957" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818957</a></td></tr>
-            <tr><td class="num">11</td><td class="num">212</td><td>KDD 2026</td><td>ResDIF: A Residual Disentanglement Framework for Interpretable Financial Time Series Forecasting via Spectrally-Enhanced Temporal Encoding</td><td><a href="https://doi.org/10.1145/3770855.3818080" target="_blank" rel="noopener noreferrer">10.1145/3770855.3818080</a></td></tr>
-            <tr><td class="num">12</td><td class="num">219</td><td>KDD 2026</td><td>Lifting the Veil of Non-Stationarity in Financial Market</td><td><a href="https://doi.org/10.1145/3770855.3817881" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817881</a></td></tr>
-            <tr><td class="num">13</td><td class="num">220</td><td>KDD 2026</td><td>Disentangled Dual-Granularity Learning for Market-Adaptive Stock Return Forecasting under Non-Stationary Environments</td><td><a href="https://doi.org/10.1145/3770855.3817765" target="_blank" rel="noopener noreferrer">10.1145/3770855.3817765</a></td></tr>
+            <tr><td>NeurIPS</td><td class="num">20</td><td class="num">12</td><td class="num">12</td><td class="num">0</td><td class="num pos">12/12 (100.0%)</td><td class="num">0</td></tr>
+            <tr><td>ICML</td><td class="num">21</td><td class="num">12</td><td class="num">12</td><td class="num">0</td><td class="num pos">12/12 (100.0%)</td><td class="num">0</td></tr>
+            <tr><td>ICLR</td><td class="num">17</td><td class="num">10</td><td class="num">4</td><td class="num">6</td><td class="num pos">10/10 (100.0%)</td><td class="num">0</td></tr>
+            <tr><td>IJCAI</td><td class="num">29</td><td class="num">21</td><td class="num">21</td><td class="num">0</td><td class="num pos">21/21 (100.0%)</td><td class="num">0</td></tr>
+            <tr><td>AAAI</td><td class="num">68</td><td class="num">25</td><td class="num">11</td><td class="num">14</td><td class="num pos">25/25 (100.0%)</td><td class="num">0</td></tr>
+            <tr><td>KDD</td><td class="num">59</td><td class="num">42</td><td class="num">26</td><td class="num">16</td><td class="num pos">42/42 (100.0%)</td><td class="num">0</td></tr>
+            <tr class="sep"><td><span class="en">Total (6 Flagship Conferences)</span><span class="zh">合计（六大顶会）</span></td><td class="num">214</td><td class="num">122</td><td class="num">86</td><td class="num">36</td><td class="num pos">122/122 (100.0%)</td><td class="num">0</td></tr>
           </tbody>
         </table>
       </div>

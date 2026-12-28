@@ -498,3 +498,18 @@ Forensic alignment and zero-API-cost diagnostics:
 - Replaced faculty publication links (njit, ntu) in Sec 2.1 with Crossref-verified monographs
   (Harris 2003, Kissell 2014, Chan 2009), added \cite[Appendix E, p. 23]{liveoption} in App A.1,
   and unified Table 10 (removing colliding Box 1 numbering).
+
+28 December 2026 | Wave-3 KDD completion (122/122 = 100.0%) and public release (MITNC-1.0)
+
+Complete 6-conference full-text retrieval (data/recovered_v3.psv -> 28 rows):
+- Retrieved all 13 remaining KDD PDFs (ID 123 via Wayback Machine; IDs 149, 169, 173, 177,
+  199, 200, 201, 202, 206, 212, 219, 220 via browser-authenticated ACM Digital Library PDF
+  downloads), bringing flagship 6-conference sought full-text retrieval to 122/122 (100.0%)
+  across NeurIPS (12/12), ICML (12/12), ICLR (10/10), IJCAI (21/21), AAAI (25/25), and KDD (42/42).
+- Exact complete-census totals across all 114 eligible conference papers (80 P + 8 W1 + 26 W2/3;
+  8 text-excluded including ID 107 news-timeline demo and ID 206 electricity battery arbitrage):
+  95/114 (83.3%) offline (F/O/B), 0/114 paired counterparty fill tests, 0/114 reconciled live
+  cash PnL ledgers, and 2/17 (11.8%) shared-book matching across all 17 conference LLM agents
+  (adding offline alpha-mining agents AAAI-26 ID 90 and KDD-26 ID 200 AlphaMaster).
+- Published QTAgentBench v1.0.0 at https://github.com/xhyccc/QTAgentBench and bilingual website
+  at https://xhyccc.github.io/QTAgentBench/ under MIT + NO CLAUDE License (MITNC-1.0).
